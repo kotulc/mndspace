@@ -18,32 +18,33 @@ A documentation site is easy ground for mndsite. A home page with a moving stage
 ## One set of blocks
 
 The home page has a single drawing with 48 blocks. They start scattered. As you scroll they become a model,
-a slide, a page, a grid of learning units and, last, the mnd mark. No block is added or removed along the
-way, though a couple hide behind others at the end.
+a slide, a page and, last, the mnd mark. No block is added or removed along the way, though a few hide when
+a shape has no use for them.
 
 The idea comes from mndmap, where a block that stays between two slides moves to its new place. The home
-page applies it to the whole story. The drawing is a canvas that reads its colors from the shared theme, so
-it changes with the rest of the page when you switch themes.
+page applies it to the whole story. [How it was made](/this-site/how-it-was-made) explains the drawing,
+including the first version that looked like confetti.
 
-If your system asks for reduced motion, the blocks stop drifting and change places at once. There is also a
-pause button in the corner of the stage.
+## A page you can edit as text
 
-## A deck you can edit
+The home page is a Markdown file. Each heading starts a section, and a few lines of settings say which shape
+the blocks should take. You can even draw a shape by typing it. [Configure it](/this-site/configure) lists
+everything that can change.
 
-Further down is a text box beside a deck. The text box holds the entire source, and mndmap reads it again as
+Visitors can edit something too. Further down is a text box beside a deck, and mndmap reads the text again as
 you type. If you make a mistake, the last good deck stays up and the problem is named by its section.
-
-It took one small component, because the reader and the player are already separate parts of mndmap.
 
 ## What it changed in mndsite
 
-Three things were missing, and each one went into mndsite instead of being worked around here:
+Several things were missing, and each one went into mndsite instead of being worked around here:
 
-- **Landing pages.** `layout: landing` gives a page the full width, with only its own components.
+- **Landing pages.** A page can take the full width, and its sections can be written in Markdown.
+- **Your own colors.** A site can set the exact colors and corners of each theme in its config.
 - **Text links in the navbar.** Until now it only took icons.
-- **A page index for components.** The home page lists recent posts from it when the site is built.
+- **A page index for components.** The gallery and the list of recent posts are read from it when the site is
+  built.
 
-Using it this way also turned up two smaller problems, now fixed: a font in a site's components folder broke
+Using it this way also turned up two smaller problems, now fixed. A font in a site's components folder broke
 the build, and several links to GitHub all looked the same in the sidebar.
 
 Any mndsite project can use these. That is the arrangement from here on: when this site needs something, the
