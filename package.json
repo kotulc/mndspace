@@ -1,0 +1,10 @@
+{
+  "name": "mndspace",
+  "private": true,
+  "description": "The hub for the mnd projects, built with mndsite",
+  "scripts": {
+    "dev": "node ${MNDSITE:-../mndsite-landing}/scripts/cli.js dev",
+    "build": "node ${MNDSITE:-../mndsite-landing}/scripts/cli.js build",
+    "preview": "npx serve dist"
+  }
+}

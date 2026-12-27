@@ -1,0 +1,48 @@
+---
+title: mndmap
+description: Presentations that move, written as Markdown pages
+tags: [presentations, motion]
+related:
+  - title: Edit a deck on the home page
+    url: /#try
+---
+
+# mndmap
+
+import Deck from '@site/Deck'
+
+**mndmap plays a Markdown page as a presentation.** Each section is a slide, and a fenced `mndmap` block
+is its drawing. Read the file and it is a page; play it and the blocks move.
+
+<Deck src="/_assets/decks/suite.md" />
+
+## What a slide looks like
+
+````markdown
+## Markdown in, a static site out
+
+One build turns a folder into pages.
+
+```mndmap
+nodes: [{ id: content, label: Markdown folder }, { id: site, label: Static site }]
+edges: [{ from: content, to: site }]
+builds:
+  - show: [site, content->site]
+    text: Any static host can serve what it makes.
+```
+````
+
+## What makes it different
+
+- **Movement carries meaning.** A block that appears on two slides glides to its new place. Only what is
+  new fades in.
+- **One point at a time.** Each key press reveals or marks one thing, and the camera eases to it.
+- **It checks your deck.** `mndmap check` lists every problem by its place in the file, which helps an
+  agent write one and fix it.
+- **It goes where you need it.** Use it as a React component, a static app or a command.
+
+mndmap also holds the look all three tools share: the colors, the four themes and the card.
+
+## Try it
+
+[Edit a deck](/#try) on the home page, or open the [player](https://kotulc.github.io/mndmap/).

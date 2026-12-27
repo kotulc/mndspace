@@ -1,0 +1,21 @@
+# Publish this site to GitHub Pages on every push to main.
+# Setup: Settings → Pages → Source: GitHub Actions.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    # The branch with `layout: landing`; move to @main or a release tag once it is merged
+    uses: kotulc/mndsite/.github/workflows/pages.yml@landing-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

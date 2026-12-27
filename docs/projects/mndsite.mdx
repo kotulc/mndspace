@@ -1,0 +1,39 @@
+---
+title: mndsite
+description: Static sites from a folder of Markdown
+tags: [publishing, static-site]
+related:
+  - title: How mndspace is built
+    url: /blog/how-mndspace-is-built
+---
+
+# mndsite
+
+import Deck from '@site/Deck'
+
+**mndsite turns a folder of Markdown into a website.** The folders become the navigation, and one build
+gives you search, a feed, a cards view of the whole site and decks that play in the page. You are
+reading a site it built.
+
+<Deck src="/_assets/decks/mndsite.md" />
+
+## What makes it different
+
+- **The folder is the structure.** Move a file and its URL and place in the navigation follow.
+- **Nothing is made up for you.** mndsite shows the titles, labels and descriptions you wrote, and never
+  generates its own.
+- **Your components, when you want them.** The home page here is a few React components in this site's own
+  repository.
+- **Static output.** Any host that serves files will do.
+
+## Try it
+
+You need Node 20 or later.
+
+```bash
+npx github:kotulc/mndsite init     # a config, a first page and a GitHub Pages workflow
+npx github:kotulc/mndsite dev      # serve it, rebuilding on save
+```
+
+The [docs](https://kotulc.github.io/mndsite/) cover the rest. To see every page here as a card, use the
+grid button in the navbar.

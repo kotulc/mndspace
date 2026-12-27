@@ -1,0 +1,42 @@
+---
+title: mndflow
+description: Rapid visual modeling for understanding complex systems
+tags: [modeling, diagrams]
+related:
+  - title: How it fits
+    url: /how-it-fits
+---
+
+# mndflow
+
+import Deck from '@site/Deck'
+
+**mndflow turns a system into blocks you can explore.** The system can be code, a set of documents,
+hardware, or something not built yet. You see each layer as a block diagram and move through the same
+model from several sides.
+
+Below is an online shop like mndflow's example, played as a deck by [mndmap](/projects/mndmap).
+
+<Deck src="/_assets/decks/shop.deck.yaml" />
+
+## What makes it different
+
+- **One model, many diagrams.** A diagram is a view of the model. Rename a part once and every view follows.
+- **Everything is a block.** What a block means comes from a definition in a package, so the same model can
+  read as plain blocks to one person and as SysML to another.
+- **Agents work on it too.** Elements, packages and workspaces are JSON. The command line does what the
+  app does, without a browser.
+- **No server.** Your work stays in your browser, and you export it to a file.
+
+## Try it
+
+mndflow runs from its repository. You need Node 18 or later.
+
+```bash
+git clone https://github.com/kotulc/mndflow
+cd mndflow
+npm install
+npm run dev        # http://localhost:5173
+```
+
+A fresh browser opens on the example shop.

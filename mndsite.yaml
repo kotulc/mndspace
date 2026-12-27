@@ -1,0 +1,38 @@
+# mndspace: the hub for the mnd projects, built with mndsite.
+title: mndspace
+description: The home of mnd, open-source tools that turn a complex system into a model, a presentation and a site
+icon: /assets/mnd.svg
+icon_mono: true
+repo_url: https://github.com/kotulc/mndspace
+
+content: ./docs
+output: ./dist
+components: ./site/components
+assets: ./site/assets
+
+nav_order:
+  "": [projects, how-it-fits, blog]
+  projects: [mndflow, mndmap, mndsite, model-arlu]
+
+# The blog: every dated page under blog/
+feed:
+  path: /blog/
+  include: [blog/]
+rss:
+  site_url: https://mndspace.io/
+
+display:
+  crumbs: false
+  header: [date, facets]
+  navbar:
+    - { title: Projects, url: /projects/ }
+    - { title: Blog, url: /blog/ }
+    - browse
+    - github
+    - theme
+
+theme:
+  default: dark
+  navbar: background
+  footer: background
+footer: mndspace · MIT Licensed
