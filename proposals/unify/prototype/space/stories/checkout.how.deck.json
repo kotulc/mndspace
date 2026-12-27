@@ -1,0 +1,1063 @@
+{
+ "title": "How a checkout works",
+ "pace": 0,
+ "slides": [
+  {
+   "title": "The parts, and the way through them",
+   "text": "A request enters at one door and leaves as a payment and a parcel.",
+   "nodes": [
+    {
+     "id": "shop",
+     "label": "Shop",
+     "size": 18,
+     "at": [
+      309,
+      12
+     ],
+     "w": 961,
+     "h": 271,
+     "portrait": {
+      "at": [
+       20,
+       151
+      ],
+      "w": 452,
+      "h": 516
+     }
+    },
+    {
+     "id": "customer",
+     "label": "Customer",
+     "role": "actor",
+     "size": 20,
+     "at": [
+      12,
+      173
+     ],
+     "w": 150,
+     "h": 60,
+     "portrait": {
+      "at": [
+       247,
+       12
+      ],
+      "w": 150,
+      "h": 60
+     }
+    },
+    {
+     "id": "gateway",
+     "label": "Gateway",
+     "size": 20,
+     "parent": "shop",
+     "at": [
+      331,
+      173
+     ],
+     "w": 150,
+     "h": 60,
+     "portrait": {
+      "at": [
+       247,
+       211
+      ],
+      "w": 150,
+      "h": 60
+     }
+    },
+    {
+     "id": "storefront",
+     "label": "Storefront",
+     "size": 20,
+     "parent": "shop",
+     "at": [
+      579,
+      173
+     ],
+     "w": 163,
+     "h": 60,
+     "portrait": {
+      "at": [
+       241,
+       333
+      ],
+      "w": 163,
+      "h": 60
+     }
+    },
+    {
+     "id": "payments",
+     "label": "Payments",
+     "size": 20,
+     "parent": "shop",
+     "at": [
+      840,
+      72
+     ],
+     "w": 150,
+     "h": 60,
+     "portrait": {
+      "at": [
+       42,
+       455
+      ],
+      "w": 150,
+      "h": 60
+     }
+    },
+    {
+     "id": "orders",
+     "label": "Orders",
+     "size": 20,
+     "parent": "shop",
+     "at": [
+      840,
+      183
+     ],
+     "w": 150,
+     "h": 60,
+     "portrait": {
+      "at": [
+       275,
+       455
+      ],
+      "w": 150,
+      "h": 60
+     }
+    },
+    {
+     "id": "inventory",
+     "label": "Inventory",
+     "size": 20,
+     "parent": "shop",
+     "at": [
+      1096,
+      113
+     ],
+     "w": 152,
+     "h": 60,
+     "portrait": {
+      "at": [
+       128,
+       577
+      ],
+      "w": 152,
+      "h": 60
+     }
+    },
+    {
+     "id": "shipping",
+     "label": "Shipping",
+     "size": 20,
+     "parent": "shop",
+     "at": [
+      1097,
+      193
+     ],
+     "w": 150,
+     "h": 60,
+     "portrait": {
+      "at": [
+       300,
+       577
+      ],
+      "w": 150,
+      "h": 60
+     }
+    },
+    {
+     "id": "card",
+     "label": "Card processor",
+     "size": 20,
+     "at": [
+      1385,
+      72
+     ],
+     "w": 209,
+     "h": 60,
+     "portrait": {
+      "at": [
+       12,
+       746
+      ],
+      "w": 209,
+      "h": 60
+     }
+    },
+    {
+     "id": "carrier",
+     "label": "Carrier",
+     "size": 20,
+     "at": [
+      1385,
+      196
+     ],
+     "w": 150,
+     "h": 60,
+     "portrait": {
+      "at": [
+       300,
+       746
+      ],
+      "w": 150,
+      "h": 60
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "customer->gateway",
+     "from": "customer",
+     "to": "gateway",
+     "label": "checks out",
+     "points": [
+      [
+       162,
+       203
+      ],
+      [
+       331,
+       203
+      ]
+     ],
+     "label_at": [
+      233,
+      223
+     ],
+     "portrait": {
+      "points": [
+       [
+        322,
+        72
+       ],
+       [
+        322,
+        146
+       ],
+       [
+        322,
+        211
+       ]
+      ],
+      "label_at": [
+       269,
+       109
+      ]
+     }
+    },
+    {
+     "id": "gateway->storefront",
+     "from": "gateway",
+     "to": "storefront",
+     "label": "routes",
+     "points": [
+      [
+       481,
+       203
+      ],
+      [
+       579,
+       203
+      ]
+     ],
+     "label_at": [
+      530,
+      217
+     ],
+     "portrait": {
+      "points": [
+       [
+        322,
+        271
+       ],
+       [
+        322,
+        333
+       ]
+      ],
+      "label_at": [
+       291,
+       302
+      ]
+     }
+    },
+    {
+     "id": "storefront->payments",
+     "from": "storefront",
+     "to": "payments",
+     "label": "pay",
+     "points": [
+      [
+       742,
+       193
+      ],
+      [
+       752,
+       193
+      ],
+      [
+       752,
+       102
+      ],
+      [
+       840,
+       102
+      ]
+     ],
+     "label_at": [
+      791,
+      88
+     ],
+     "portrait": {
+      "points": [
+       [
+        295,
+        393
+       ],
+       [
+        295,
+        403
+       ],
+       [
+        117,
+        403
+       ],
+       [
+        117,
+        455
+       ]
+      ],
+      "label_at": [
+       98,
+       424
+      ]
+     }
+    },
+    {
+     "id": "storefront->orders",
+     "from": "storefront",
+     "to": "orders",
+     "label": "placed",
+     "points": [
+      [
+       742,
+       213
+      ],
+      [
+       840,
+       213
+      ]
+     ],
+     "label_at": [
+      791,
+      227
+     ],
+     "portrait": {
+      "points": [
+       [
+        350,
+        393
+       ],
+       [
+        350,
+        455
+       ]
+      ],
+      "label_at": [
+       382,
+       424
+      ]
+     }
+    },
+    {
+     "id": "orders->inventory",
+     "from": "orders",
+     "to": "inventory",
+     "label": "reserve",
+     "points": [
+      [
+       990,
+       203
+      ],
+      [
+       1000,
+       203
+      ],
+      [
+       1000,
+       143
+      ],
+      [
+       1096,
+       143
+      ]
+     ],
+     "label_at": [
+      1043,
+      157
+     ],
+     "portrait": {
+      "points": [
+       [
+        325,
+        515
+       ],
+       [
+        325,
+        525
+       ],
+       [
+        204,
+        525
+       ],
+       [
+        204,
+        577
+       ]
+      ],
+      "label_at": [
+       169,
+       546
+      ]
+     }
+    },
+    {
+     "id": "orders->shipping",
+     "from": "orders",
+     "to": "shipping",
+     "label": "ship",
+     "points": [
+      [
+       990,
+       223
+      ],
+      [
+       1097,
+       223
+      ]
+     ],
+     "label_at": [
+      1043,
+      237
+     ],
+     "portrait": {
+      "points": [
+       [
+        375,
+        515
+       ],
+       [
+        375,
+        577
+       ]
+      ],
+      "label_at": [
+       352,
+       546
+      ]
+     }
+    },
+    {
+     "id": "payments->card",
+     "from": "payments",
+     "to": "card",
+     "label": "charge",
+     "points": [
+      [
+       990,
+       102
+      ],
+      [
+       1385,
+       102
+      ]
+     ],
+     "label_at": [
+      1330,
+      82
+     ],
+     "portrait": {
+      "points": [
+       [
+        117,
+        515
+       ],
+       [
+        117,
+        746
+       ]
+      ],
+      "label_at": [
+       80,
+       709
+      ]
+     }
+    },
+    {
+     "id": "shipping->carrier",
+     "from": "shipping",
+     "to": "carrier",
+     "label": "book",
+     "points": [
+      [
+       1247,
+       223
+      ],
+      [
+       1369,
+       223
+      ],
+      [
+       1369,
+       226
+      ],
+      [
+       1385,
+       226
+      ]
+     ],
+     "label_at": [
+      1330,
+      243
+     ],
+     "portrait": {
+      "points": [
+       [
+        375,
+        637
+       ],
+       [
+        375,
+        672
+       ],
+       [
+        375,
+        746
+       ]
+      ],
+      "label_at": [
+       405,
+       709
+      ]
+     }
+    }
+   ],
+   "focus": [
+    "shop",
+    "customer",
+    "gateway",
+    "storefront",
+    "payments",
+    "orders",
+    "inventory",
+    "shipping",
+    "card",
+    "carrier",
+    "customer->gateway",
+    "gateway->storefront",
+    "storefront->payments",
+    "storefront->orders",
+    "orders->inventory",
+    "orders->shipping",
+    "payments->card",
+    "shipping->carrier"
+   ],
+   "transition": "fade",
+   "builds": [
+    {
+     "mark": [
+      "customer->gateway",
+      "customer",
+      "gateway"
+     ],
+     "focus": [
+      "customer",
+      "gateway",
+      "storefront"
+     ],
+     "text": "The customer checks out through the gateway."
+    },
+    {
+     "mark": [
+      "gateway->storefront",
+      "gateway",
+      "storefront"
+     ],
+     "focus": [
+      "customer",
+      "gateway",
+      "storefront",
+      "payments",
+      "orders"
+     ],
+     "text": "The gateway hands the cart to the storefront."
+    },
+    {
+     "mark": [
+      "storefront->payments",
+      "storefront",
+      "payments"
+     ],
+     "focus": [
+      "gateway",
+      "storefront",
+      "payments",
+      "orders",
+      "card"
+     ],
+     "text": "The storefront asks Payments for the money."
+    },
+    {
+     "mark": [
+      "payments->card",
+      "payments",
+      "card"
+     ],
+     "focus": [
+      "storefront",
+      "payments",
+      "card"
+     ],
+     "text": "Payments charges the card processor."
+    },
+    {
+     "mark": [
+      "storefront->orders",
+      "storefront",
+      "orders"
+     ],
+     "focus": [
+      "gateway",
+      "storefront",
+      "payments",
+      "orders",
+      "inventory",
+      "shipping"
+     ],
+     "text": "The storefront writes the order to Orders."
+    },
+    {
+     "mark": [
+      "orders->inventory",
+      "orders",
+      "inventory"
+     ],
+     "focus": [
+      "storefront",
+      "orders",
+      "inventory",
+      "shipping"
+     ],
+     "text": "Orders tells Inventory to reserve the stock."
+    },
+    {
+     "mark": [
+      "orders->shipping",
+      "orders",
+      "shipping"
+     ],
+     "focus": [
+      "storefront",
+      "orders",
+      "inventory",
+      "shipping",
+      "carrier"
+     ],
+     "text": "Orders tells Shipping to send it."
+    },
+    {
+     "mark": [
+      "shipping->carrier",
+      "shipping",
+      "carrier"
+     ],
+     "focus": [
+      "orders",
+      "shipping",
+      "carrier"
+     ],
+     "text": "Shipping books the carrier."
+    }
+   ]
+  },
+  {
+   "title": "The same checkout, message by message",
+   "text": "Read down: each row happens after the one above it.",
+   "nodes": [
+    {
+     "id": "Customer",
+     "label": "Customer",
+     "role": "actor",
+     "size": 17,
+     "at": [
+      0,
+      0
+     ],
+     "w": 170,
+     "h": 56
+    },
+    {
+     "id": "Gateway",
+     "label": "Gateway",
+     "size": 17,
+     "at": [
+      230,
+      0
+     ],
+     "w": 170,
+     "h": 56
+    },
+    {
+     "id": "Storefront",
+     "label": "Storefront",
+     "size": 17,
+     "at": [
+      460,
+      0
+     ],
+     "w": 170,
+     "h": 56
+    },
+    {
+     "id": "Payments",
+     "label": "Payments",
+     "size": 17,
+     "at": [
+      690,
+      0
+     ],
+     "w": 170,
+     "h": 56
+    },
+    {
+     "id": "Inventory",
+     "label": "Inventory",
+     "size": 17,
+     "at": [
+      920,
+      0
+     ],
+     "w": 170,
+     "h": 56
+    },
+    {
+     "id": "Customer.foot",
+     "label": "",
+     "at": [
+      85,
+      416
+     ],
+     "w": 1,
+     "h": 1
+    },
+    {
+     "id": "Gateway.foot",
+     "label": "",
+     "at": [
+      315,
+      416
+     ],
+     "w": 1,
+     "h": 1
+    },
+    {
+     "id": "Storefront.foot",
+     "label": "",
+     "at": [
+      545,
+      416
+     ],
+     "w": 1,
+     "h": 1
+    },
+    {
+     "id": "Payments.foot",
+     "label": "",
+     "at": [
+      775,
+      416
+     ],
+     "w": 1,
+     "h": 1
+    },
+    {
+     "id": "Inventory.foot",
+     "label": "",
+     "at": [
+      1005,
+      416
+     ],
+     "w": 1,
+     "h": 1
+    }
+   ],
+   "edges": [
+    {
+     "id": "Customer.life",
+     "from": "Customer",
+     "to": "Customer.foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dotted",
+     "points": [
+      [
+       85,
+       56
+      ],
+      [
+       85,
+       416
+      ]
+     ]
+    },
+    {
+     "id": "Gateway.life",
+     "from": "Gateway",
+     "to": "Gateway.foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dotted",
+     "points": [
+      [
+       315,
+       56
+      ],
+      [
+       315,
+       416
+      ]
+     ]
+    },
+    {
+     "id": "Storefront.life",
+     "from": "Storefront",
+     "to": "Storefront.foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dotted",
+     "points": [
+      [
+       545,
+       56
+      ],
+      [
+       545,
+       416
+      ]
+     ]
+    },
+    {
+     "id": "Payments.life",
+     "from": "Payments",
+     "to": "Payments.foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dotted",
+     "points": [
+      [
+       775,
+       56
+      ],
+      [
+       775,
+       416
+      ]
+     ]
+    },
+    {
+     "id": "Inventory.life",
+     "from": "Inventory",
+     "to": "Inventory.foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dotted",
+     "points": [
+      [
+       1005,
+       56
+      ],
+      [
+       1005,
+       416
+      ]
+     ]
+    },
+    {
+     "id": "Customer->Gateway: check out",
+     "from": "Customer",
+     "to": "Gateway",
+     "label": "check out",
+     "points": [
+      [
+       85,
+       96
+      ],
+      [
+       315,
+       96
+      ]
+     ],
+     "label_at": [
+      200,
+      83
+     ]
+    },
+    {
+     "id": "Gateway->Storefront: start",
+     "from": "Gateway",
+     "to": "Storefront",
+     "label": "start",
+     "points": [
+      [
+       315,
+       160
+      ],
+      [
+       545,
+       160
+      ]
+     ],
+     "label_at": [
+      430,
+      147
+     ]
+    },
+    {
+     "id": "Storefront->Payments: charge",
+     "from": "Storefront",
+     "to": "Payments",
+     "label": "charge",
+     "points": [
+      [
+       545,
+       224
+      ],
+      [
+       775,
+       224
+      ]
+     ],
+     "label_at": [
+      660,
+      211
+     ]
+    },
+    {
+     "id": "Payments->Inventory: reserve",
+     "from": "Payments",
+     "to": "Inventory",
+     "label": "reserve",
+     "points": [
+      [
+       775,
+       288
+      ],
+      [
+       1005,
+       288
+      ]
+     ],
+     "label_at": [
+      890,
+      275
+     ]
+    },
+    {
+     "id": "Inventory->Storefront: reserved",
+     "from": "Inventory",
+     "to": "Storefront",
+     "label": "reserved",
+     "points": [
+      [
+       1005,
+       352
+      ],
+      [
+       545,
+       352
+      ]
+     ],
+     "label_at": [
+      775,
+      339
+     ]
+    }
+   ],
+   "focus": [
+    "Customer",
+    "Gateway",
+    "Storefront",
+    "Payments",
+    "Inventory",
+    "Customer.foot",
+    "Gateway.foot",
+    "Storefront.foot",
+    "Payments.foot",
+    "Inventory.foot",
+    "Customer.life",
+    "Gateway.life",
+    "Storefront.life",
+    "Payments.life",
+    "Inventory.life",
+    "Customer->Gateway: check out",
+    "Gateway->Storefront: start",
+    "Storefront->Payments: charge",
+    "Payments->Inventory: reserve",
+    "Inventory->Storefront: reserved"
+   ],
+   "transition": "fade",
+   "builds": [
+    {
+     "mark": [
+      "Customer->Gateway: check out",
+      "Customer",
+      "Gateway"
+     ],
+     "text": "Customer → Gateway: check out"
+    },
+    {
+     "mark": [
+      "Gateway->Storefront: start",
+      "Gateway",
+      "Storefront"
+     ],
+     "text": "Gateway → Storefront: start"
+    },
+    {
+     "mark": [
+      "Storefront->Payments: charge",
+      "Storefront",
+      "Payments"
+     ],
+     "text": "Storefront → Payments: charge"
+    },
+    {
+     "mark": [
+      "Payments->Inventory: reserve",
+      "Payments",
+      "Inventory"
+     ],
+     "text": "Payments → Inventory: reserve"
+    },
+    {
+     "mark": [
+      "Inventory->Storefront: reserved",
+      "Inventory",
+      "Storefront"
+     ],
+     "text": "Inventory → Storefront: reserved"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# A space: one banner over a list of projects. A project is a folder here or the address of a live site.
+title: mnd space
+description: Every mnd project under one banner, built from a list
+theme: { default: dark, navbar: background, footer: background }
+projects:
+  - ../../../../../mndflow
+  - ../../../../../mndmap
+  - ./checkout
+  - https://mndspace.io/
+  - https://kotulc.github.io/mndsite/
+  - at: https://kotulc.github.io/model-arlu/
+    description: One kind of local learning node, for scenes, puzzles and memory on any graph
