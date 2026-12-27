@@ -1,14 +1,15 @@
 /**
  * The home page's stage: one set of blocks, drawn on a canvas that stays put while the words
- * scroll past, taking each step's formation as its words reach the middle of the window
- * (`formations.js`). Its colours are the suite's tokens, so it follows the theme.
+ * scroll past, taking each scene's shape as its words reach the middle of the window
+ * (`formations.js`). Blocks keep to a lattice and move along it, one axis and then the other. The
+ * colours are the suite's tokens, so the drawing follows the theme.
  *
- * Children are the steps, one per formation, in order. The drawing is decoration: everything it
- * says, the steps say in words. It rests off screen, in a hidden tab, when paused, and for a
- * reader who asks for less motion (formations then change at once and nothing drifts).
+ * Children are the scenes' words, in the order of `scenes`. The drawing is decoration: everything
+ * it says, the words say. It rests off screen, in a hidden tab, when paused, and for a reader who
+ * asks for less motion (shapes then change at once and nothing moves by itself).
  */
-import { Children, useEffect, useRef, useState } from 'react'
-import { COUNT, NAMES, formations } from './formations'
+import { Children, useEffect, useMemo, useRef, useState } from 'react'
+import { PITCH, drifts, formations, plan } from './formations'
 import css from './home.module.css'
 
 // The tokens a drawing needs, by the name used here
@@ -23,7 +24,11 @@ const HOLD = .3
 
 const mix = (a, b, t) => a + (b - a) * t
 const clamp = t => Math.max(0, Math.min(1, t))
-const ease = t => t * t * t * (t * (6 * t - 15) + 10)
+const ease = t => 1 - (1 - t) ** 4
+const smooth = t => t * t * (3 - 2 * t)
+
+// What a block carries from one shape to the next
+const CARRIED = ['x', 'y', 'w', 'h', 'tone', 'hot', 'fade', 'wave', 'beat']
 
 
 function palette(host) {
@@ -34,7 +39,7 @@ function palette(host) {
     probe.style.color = `var(${token})`
     colours[name] = getComputedStyle(probe).color
   }
-  probe.style.font = '600 13px var(--mnd-font)'
+  probe.style.font = '600 13px var(--mnd-mono)'
   colours.font = getComputedStyle(probe).fontFamily
   probe.remove()
   return colours
@@ -57,7 +62,33 @@ function reached(steps) {
 }
 
 
-export default function Voyage({ children }) {
+function reach(ctx, points) {
+  /** A line through these points. */
+  ctx.beginPath()
+  ctx.moveTo(points[0], points[1])
+  for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1])
+  ctx.stroke()
+}
+
+
+function along(points, t) {
+  /** The place `t` of the way (0 to 1) along a line of points. */
+  const parts = []
+  for (let i = 2; i < points.length; i += 2) parts.push(Math.hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]))
+  let left = t * parts.reduce((a, b) => a + b, 0)
+  for (const [i, part] of parts.entries()) {
+    if (left <= part || i === parts.length - 1) {
+      const u = part ? Math.min(left / part, 1) : 0
+      return [mix(points[i * 2], points[i * 2 + 2], u), mix(points[i * 2 + 1], points[i * 2 + 3], u)]
+    }
+    left -= part
+  }
+}
+
+
+export default function Voyage({ scenes, options = {}, children }) {
+  const { blocks: asked, palette: paint = 'accent', drift = true, lattice = true } = options
+  const cast = useMemo(() => plan(scenes, asked), [scenes, asked])
   const host = useRef(null)
   const canvas = useRef(null)
   const still = useRef(false)
@@ -93,131 +124,160 @@ export default function Voyage({ children }) {
       surface.width = Math.round(width * ratio)
       surface.height = Math.round(height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      places = formations(width, height)
+      places = formations(cast, width, height)
       wake.current()
     }
 
     function block(i, from, to, share) {
-      /** Block `i` on its way between two formations: later blocks leave later, along a curve. */
+      /** Block `i` on its way between two shapes: each leaves in its turn, along one axis and then
+       *  the other. */
       const a = places[from].blocks[i]
       const b = places[to].blocks[i]
-      const t = ease(clamp((share - (i * 29 % COUNT) / COUNT * .4) / .6))
-      const out = { t }
-      for (const key of ['x', 'y', 'w', 'h', 'r', 'tint', 'fade', 'card', 'unit']) out[key] = mix(a[key] || 0, b[key] || 0, t)
-      const bend = Math.sin(t * Math.PI) * .12 * (i % 2 ? 1 : -1)
-      out.x += (b.y - a.y) * bend
-      out.y -= (b.x - a.x) * bend
+      const t = clamp((share - (i * 29 % cast.count) / cast.count * .4) / .6)
+      const out = {}
+      for (const key of CARRIED) out[key] = mix(a[key] || 0, b[key] || 0, smooth(t))
+      const first = ease(clamp(t / .55))
+      const second = ease(clamp((t - .45) / .55))
+      out.x = mix(a.x, b.x, i % 2 ? first : second)
+      out.y = mix(a.y, b.y, i % 2 ? second : first)
+      // The name of the shape it is nearer to, shown once it is nearly there
+      const near = t < .5 ? a : b
+      out.name = near.name
+      out.said = near.name ? clamp(Math.abs(t - .5) * 6 - 2) : 0
 
-      // Loose blocks drift, and make way for the pointer
-      const free = (from ? 0 : 1 - t)
-      out.x += Math.sin(clock * .00035 + i * 1.7) * 9 * free
-      out.y += Math.cos(clock * .00042 + i * 2.3) * 11 * free
-      out.turn = Math.sin(clock * .0002 + i) * .35 * free + Math.sin(t * Math.PI) * .5 * (i % 2 ? 1 : -1) * (1 - out.card)
-      const dx = out.x - pointer.x
-      const dy = out.y - pointer.y
-      const near = Math.hypot(dx, dy) || 1
-      const push = Math.max(0, 1 - near / 150) ** 2 * mix(12, 70, free)
-      out.x += dx / near * push
-      out.y += dy / near * push
+      // Loose blocks step a cell now and then, round a small square and home again
+      const free = scenes[from].shape === 'loose' ? 1 - smooth(t) : scenes[to].shape === 'loose' ? smooth(t) : 0
+      if (free && drift && drifts(i)) {
+        const beat = clock / 1400 + i * .37
+        const corner = Math.floor(beat) % 4
+        const step = ease(clamp((beat % 1) * 5))
+        const [x, y] = [[step, 0], [1, step], [1 - step, 1], [0, 1 - step]][corner]
+        out.x += x * PITCH * free
+        out.y += y * PITCH * free
+      }
+      out.x = Math.round(out.x)
+      out.y = Math.round(out.y)
       return out
+    }
+
+    function draw_lattice() {
+      /** Small crosses at every fourth crossing, and the cells round the pointer lit in steps. */
+      ctx.fillStyle = colours.line
+      ctx.globalAlpha = 1
+      for (let x = PITCH * 2; x < width; x += PITCH * 4) {
+        for (let y = PITCH * 2; y < height; y += PITCH * 4) {
+          ctx.fillRect(x - 3, y, 7, 1)
+          ctx.fillRect(x, y - 3, 1, 7)
+        }
+      }
+      ctx.fillStyle = colours.accent
+      const [px, py] = [Math.floor(pointer.x / PITCH), Math.floor(pointer.y / PITCH)]
+      for (let i = -3; i <= 3; i++) {
+        for (let j = -3; j <= 3; j++) {
+          const lit = 4 - Math.abs(i) - Math.abs(j)
+          if (lit <= 0) continue
+          ctx.globalAlpha = lit * .045
+          ctx.fillRect((px + i) * PITCH + 1, (py + j) * PITCH + 1, PITCH - 2, PITCH - 2)
+        }
+      }
     }
 
     function draw_frames(formation, shown) {
       for (const f of formation.frames) {
+        const x = Math.round(f.x - f.w / 2) + .5
+        const y = Math.round(f.y - f.h / 2) + .5
         ctx.globalAlpha = shown
         ctx.fillStyle = colours.ground
+        ctx.fillRect(x, y, f.w, f.h)
         ctx.strokeStyle = colours.stroke
         ctx.lineWidth = 1
-        ctx.beginPath()
-        ctx.roundRect(f.x - f.w / 2, f.y - f.h / 2, f.w, f.h, f.r)
-        ctx.fill()
-        ctx.stroke()
+        ctx.strokeRect(x, y, Math.round(f.w), Math.round(f.h))
         ctx.fillStyle = colours.line
-        for (const rule of f.rules || []) ctx.fillRect(rule.x, rule.y, rule.w, rule.h)
+        for (const rule of f.rules || []) ctx.fillRect(Math.round(rule.x), Math.round(rule.y), Math.max(1, rule.w), Math.max(1, rule.h))
       }
     }
 
     function draw_edges(formation, blocks, shown) {
-      ctx.lineWidth = 1.5
-      for (const [n, edge] of formation.edges.entries()) {
+      ctx.lineWidth = 1
+      const flows = formation.edges.filter(edge => edge.flow)
+      for (const edge of formation.edges) {
         const a = blocks[edge.from]
         const b = blocks[edge.to]
+        // Side to side, or top to bottom, whichever way the two lie; one square corner each way
         const across = Math.abs(b.x - a.x) > Math.abs(b.y - a.y)
-        // From side to side, or top to bottom, whichever way the two lie
         const sx = across ? Math.sign(b.x - a.x) : 0
         const sy = across ? 0 : Math.sign(b.y - a.y)
-        const x1 = a.x + sx * (a.w / 2 + 3)
-        const y1 = a.y + sy * (a.h / 2 + 3)
-        const x2 = b.x - sx * (b.w / 2 + 5)
-        const y2 = b.y - sy * (b.h / 2 + 5)
-        const mx = (x1 + x2) / 2
-        const my = (y1 + y2) / 2
-        const c = across ? [mx, y1, mx, y2] : [x1, my, x2, my]
+        const gap = edge.flow ? 4 : 0
+        const [x1, y1] = [a.x + sx * a.w / 2, a.y + sy * a.h / 2].map(v => Math.round(v) + .5)
+        const [x2, y2] = [b.x - sx * (b.w / 2 + gap), b.y - sy * (b.h / 2 + gap)].map(v => Math.round(v) + .5)
+        const mx = Math.round((x1 + x2) / 2) + .5
+        const my = Math.round((y1 + y2) / 2) + .5
+        const line = across ? [x1, y1, mx, y1, mx, y2, x2, y2] : [x1, y1, x1, my, x2, my, x2, y2]
         ctx.globalAlpha = shown
-        ctx.strokeStyle = colours.stroke
-        ctx.beginPath()
-        ctx.moveTo(x1, y1)
-        ctx.bezierCurveTo(...c, x2, y2)
-        ctx.stroke()
+        ctx.strokeStyle = edge.faint ? colours.line : colours.stroke
+        reach(ctx, line)
         if (!edge.flow) continue
 
-        ctx.fillStyle = colours.stroke
+        ctx.fillStyle = colours.dim
         ctx.beginPath()
-        ctx.moveTo(x2 + sx * 3, y2 + sy * 3)
-        ctx.lineTo(x2 - sx * 5 + sy * 4, y2 - sy * 5 + sx * 4)
-        ctx.lineTo(x2 - sx * 5 - sy * 4, y2 - sy * 5 - sx * 4)
+        ctx.moveTo(x2 + sx * 4, y2 + sy * 4)
+        ctx.lineTo(x2 - sx * 4 + sy * 4, y2 - sy * 4 + sx * 4)
+        ctx.lineTo(x2 - sx * 4 - sy * 4, y2 - sy * 4 - sx * 4)
         ctx.fill()
 
         // One datum, handed along the relations in turn
-        const t = clock / 900 % formation.edges.length - n
+        const t = clock / 900 % flows.length - flows.indexOf(edge)
         if (t < 0 || t > 1) continue
-        const u = 1 - t
-        const px = u ** 3 * x1 + 3 * u * u * t * c[0] + 3 * u * t * t * c[2] + t ** 3 * x2
-        const py = u ** 3 * y1 + 3 * u * u * t * c[1] + 3 * u * t * t * c[3] + t ** 3 * y2
+        const [x, y] = along(line, t)
         ctx.fillStyle = colours.accent
-        ctx.beginPath()
-        ctx.arc(px, py, 4, 0, 7)
-        ctx.fill()
+        ctx.fillRect(Math.round(x) - 4, Math.round(y) - 4, 8, 8)
       }
     }
 
     function draw_block(b, i) {
-      const hue = colours[`id${i % 4 + 1}`]
-      let tint = b.tint
-      if (b.unit) {
-        // Units light as a wave passes: each one answers its neighbours a moment later
-        const wave = Math.sin(clock * .0016 - Math.hypot(i % 8 - 2, Math.floor(i / 8) - 3) * .9)
-        tint += Math.max(0, wave) ** 3 * .75 * b.unit
+      const { w, h } = b
+      const x = Math.round(b.x - w / 2)
+      const y = Math.round(b.y - h / 2)
+      let { tone, hot } = b
+      if (b.wave > .02) {
+        // A wave in four steps: each block answers its neighbours a moment later
+        const wave = Math.max(0, Math.sin(clock * .0018 - b.beat * .9)) ** 2
+        const level = Math.round(wave * 4) / 4 * b.wave
+        tone += level * .88
+        hot = Math.max(hot, level === 1 ? 1 : 0)
       }
-      ctx.save()
-      ctx.translate(b.x, b.y)
-      ctx.rotate(b.turn)
-      ctx.beginPath()
-      ctx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, Math.min(b.r, b.w / 2, b.h / 2))
+      const hue = paint === 'identity' ? colours[`id${i % 4 + 1}`] : colours.accent
       ctx.globalAlpha = b.fade
-      ctx.fillStyle = b.tint < .05 ? colours.dim : colours.fill
-      ctx.fill()
-      ctx.globalAlpha = b.fade * clamp(tint)
-      ctx.fillStyle = hue
-      ctx.fill()
-      if (b.card > .02) {
-        // The suite's card: a hair of border, its hue down the left edge, its name
-        ctx.globalAlpha = b.card
-        ctx.strokeStyle = colours.stroke
-        ctx.lineWidth = 1
-        ctx.stroke()
-        ctx.save()
-        ctx.clip()
-        ctx.fillStyle = hue
-        ctx.fillRect(-b.w / 2, -b.h / 2, 3, b.h)
+      ctx.fillStyle = colours.fill
+      ctx.fillRect(x, y, w, h)
+      const ink = paint === 'identity' ? 0 : 1 - hot
+      if (tone && ink) {
+        ctx.globalAlpha = b.fade * tone * ink * .92
         ctx.fillStyle = colours.ink
-        ctx.globalAlpha = clamp(b.card * 3 - 2)
-        ctx.font = `600 ${b.w < 110 ? 11 : 14}px ${colours.font}`
-        ctx.textBaseline = 'middle'
-        ctx.fillText(NAMES[i], -b.w / 2 + (b.w < 110 ? 9 : 14), b.h > 60 ? -b.h * .16 : -4)
-        ctx.restore()
+        ctx.fillRect(x, y, w, h)
       }
-      ctx.restore()
+      if (tone && ink < 1) {
+        ctx.globalAlpha = b.fade * tone * (1 - ink)
+        ctx.fillStyle = hue
+        ctx.fillRect(x, y, w, h)
+      }
+      if (h > 9 && tone < .3) {
+        ctx.globalAlpha = b.fade
+        ctx.strokeStyle = b.name && hot > .5 ? hue : colours.stroke
+        ctx.lineWidth = 1
+        ctx.strokeRect(x + .5, y + .5, Math.round(w) - 1, Math.round(h) - 1)
+      }
+      if (b.said) {
+        // A card: a bar down its left edge, its name in the suite's mono
+        const small = w < 110
+        ctx.globalAlpha = b.fade * b.said
+        ctx.fillStyle = hot > .5 || paint === 'identity' ? hue : colours.dim
+        ctx.fillRect(x, y, 3, h)
+        ctx.fillStyle = colours.ink
+        ctx.font = `600 ${small ? 10.5 : 13}px ${colours.font}`
+        ctx.textBaseline = 'middle'
+        ctx.fillText(b.name, x + (small ? 9 : 14), y + h * (h > 60 ? .34 : .4), w - (small ? 13 : 22))
+      }
     }
 
     function draw(now) {
@@ -230,18 +290,20 @@ export default function Voyage({ children }) {
       at = calm ? (reduced.matches ? Math.round(goal) : goal) : at + (goal - at) * (1 - Math.exp(-lapse / 110))
       if (Math.abs(goal - at) < .0005) at = goal
 
-      const from = Math.min(Math.floor(at), places.length - 2)
+      const from = Math.max(0, Math.min(Math.floor(at), places.length - 2))
+      const to = Math.min(from + 1, places.length - 1)
       const share = clamp((at - from - HOLD) / (1 - 2 * HOLD))
       ctx.clearRect(0, 0, width, height)
-      const blocks = Array.from({ length: COUNT }, (_, i) => block(i, from, from + 1, share))
+      if (lattice) draw_lattice()
+      const blocks = Array.from({ length: cast.count }, (_, i) => block(i, from, to, share))
       const leaving = clamp(1 - share * 4)
       const arriving = clamp(share * 4 - 3)
       if (leaving) draw_frames(places[from], leaving)
-      if (arriving) draw_frames(places[from + 1], arriving)
+      if (arriving) draw_frames(places[to], arriving)
       if (leaving) draw_edges(places[from], blocks, leaving)
-      if (arriving) draw_edges(places[from + 1], blocks, arriving)
-      // Named blocks first: their parts sit on them
-      blocks.forEach((b, i) => { if (b.fade > .01) draw_block(b, i) })
+      if (arriving) draw_edges(places[to], blocks, arriving)
+      // Large blocks first: small ones are their parts, and sit on them
+      blocks.map((b, i) => [b, i]).sort(([a], [b]) => b.w * b.h - a.w * a.h).forEach(([b, i]) => { if (b.fade > .01) draw_block(b, i) })
       if (!calm) wake.current()
     }
 
@@ -277,7 +339,7 @@ export default function Voyage({ children }) {
       document.removeEventListener('visibilitychange', nudge)
       reduced.removeEventListener('change', nudge)
     }
-  }, [])
+  }, [cast, scenes, paint, drift, lattice])
 
   return (
     <div ref={host} className={css.voyage}>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTheme } from 'next-themes'
+import config from '@mndsite/config'
 import css from './home.module.css'
 
 const THEMES = { light: 'Light', dark: 'Dark', modern: 'Modern', neo: 'Neo' }
@@ -11,7 +12,24 @@ const STILL = `html.home-theming::view-transition-old(root), html.home-theming::
   animation: none; mix-blend-mode: normal; }`
 
 
-export default function Themes() {
+// A swatch shows its theme whatever the page's: theme.css's values, then what the site sets
+const { tokens, hue, saturation } = config.theme
+const HUE = typeof hue === 'object' ? hue : { light: hue, dark: hue }
+const LOOKS = {
+  light: { ground: '#fff', ink: '#111827', accent: `hsl(${HUE.light} ${saturation}% 42%)` },
+  dark: { ground: '#111', ink: '#ededed', accent: `hsl(${HUE.dark} ${saturation}% 60%)` },
+  modern: { ground: 'oklch(.225 .0225 245)', ink: 'oklch(.945 .04 245)', accent: 'oklch(.86 .13 230)' },
+  neo: { ground: 'oklch(.145 .015 160)', ink: 'oklch(.88 .05 160)', accent: 'oklch(.8 .19 150)' },
+}
+
+
+function swatch(name) {
+  const look = { ...LOOKS[name], ...tokens?.all, ...tokens?.[name] }
+  return { '--g': look.ground, '--k': look.ink, '--a': look.accent }
+}
+
+
+export default function Themes({ label }) {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
@@ -42,11 +60,12 @@ export default function Themes() {
 
   return (
     <div className={css.themes} role="group" aria-label="Theme">
+      {label && <p>{label}</p>}
       <style dangerouslySetInnerHTML={{ __html: STILL }} />
       {Object.entries(THEMES).map(([name, label]) => (
         <button key={name} type="button" data-swatch={name} aria-pressed={mounted && theme === name}
           onClick={event => pick(event, name)}>
-          <span className={css.swatch} aria-hidden="true"><i /><i /><i /></span>
+          <span className={css.swatch} style={swatch(name)} aria-hidden="true"><i /><i /><i /></span>
           {label}
         </button>
       ))}

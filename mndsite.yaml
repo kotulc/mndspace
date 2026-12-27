@@ -11,8 +11,10 @@ components: ./site/components
 assets: ./site/assets
 
 nav_order:
-  "": [projects, how-it-fits, blog]
-  projects: [mndflow, mndmap, mndsite, model-arlu]
+  "": [projects, how-it-fits, gallery, blog, this-site]
+  projects: [mndflow, mndmap, mndsite]
+  gallery: [drl-similarity, model-arlu]
+  this-site: [configure, how-it-was-made]
 
 # The blog: every dated page under blog/
 feed:
@@ -26,6 +28,7 @@ display:
   header: [date, facets]
   navbar:
     - { title: Projects, url: /projects/ }
+    - { title: Gallery, url: /gallery/ }
     - { title: Blog, url: /blog/ }
     - browse
     - github
@@ -35,4 +38,8 @@ theme:
   default: dark
   navbar: background
   footer: background
+  # The colour scheme: any of the suite's tokens, for all themes or for one (dark, light, modern, neo)
+  tokens:
+    all: { radius-sm: 1px, radius: 2px, radius-lg: 3px }
+    dark: { ground: "#0c0e11", surface: "#13161a" }
 footer: mndspace · MIT Licensed
