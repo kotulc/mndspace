@@ -3,7 +3,7 @@ title: model-arlu
 description: How far can one kind of node get by learning only from its own error?
 cover:
   url: /_assets/gallery/model-arlu.jpg
-  alt: A circuit of small cells joined by orange and purple lines, beside charts of each cell's output and weights
+  alt: A drawing of a neuron with its weights as a grid of purple and orange squares, beside charts of its weights, error and bias
 tags: [research, local-learning]
 related:
   - title: Project site
@@ -16,7 +16,7 @@ related:
 Each unit sees only its neighbors and its own memory, forecasts what comes next, and learns from its own
 error.
 
-![The circuit dashboard, with a cell's output and weights charted as it learns](/_assets/gallery/model-arlu.jpg)
+![The cell dashboard: one cell drawn as a neuron, with its weights, error and bias charted as it learns](/_assets/gallery/model-arlu.jpg)
 
 ## The question
 
@@ -31,5 +31,5 @@ The project publishes its models, studies and archive with mndsite, along with d
 page.
 
 - [Open the project site](https://kotulc.github.io/model-arlu/)
-- [Watch a circuit learn](https://kotulc.github.io/model-arlu/dashboards/circuit/)
+- [Watch one cell learn](https://kotulc.github.io/model-arlu/dashboards/cell/)
 - [See the code](https://github.com/kotulc/model-arlu)

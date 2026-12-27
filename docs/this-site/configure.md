@@ -49,7 +49,7 @@ adds something under the words.
 |---|---|---|
 | none | The words alone; a table becomes rows | |
 | `deck` | A deck beside its text, to edit | `deck`, `start` |
-| `gallery` | A folder's pages as pictures | `folder`, `limit` |
+| `gallery` | Pages with a `cover`, as pictures, from one folder or a list of them | `folder`, `limit` |
 | `posts` | A folder's latest dated pages | `folder`, `limit` |
 | `themes` | The theme picker | `label` |
 
@@ -123,7 +123,7 @@ the theme picker all follow. Quote colors that start with `#`. You can set `grou
 
 - **A blog post** is a file in `docs/blog/` with a `title`, a `description` and a `date`.
 - **A gallery entry** is a file in `docs/gallery/` with a `title`, a `description` and a `cover` image kept
-  in `docs/_assets/gallery/`.
+  in `docs/_assets/gallery/`. A page in `docs/projects/` joins the gallery when it has a `cover`.
 - **The order** of pages in a folder is `nav_order` in `mndsite.yaml`.
 - `status: draft` keeps any page unpublished.
 
