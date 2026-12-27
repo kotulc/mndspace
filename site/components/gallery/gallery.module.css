@@ -1,4 +1,4 @@
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 50% - .75rem)), 1fr)); gap: 2.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .gallery a { display: block; color: var(--mnd-ink); text-decoration: none; }
 
 .cover {

@@ -55,7 +55,7 @@ A mistake stops the build and names the section it is in.
 | `site/components/home/Voyage.jsx` | The canvas: scroll position to blocks, edges and frames |
 | `site/components/home/formations.js` | Where every block stands in each shape |
 | `site/components/home/` | Also the editable deck (`Playground`), `Themes`, `Posts` and the styles |
-| `site/components/gallery/` | A folder's pages as pictures |
+| `site/components/gallery/` | Pages with a `cover`, as pictures |
 | `site/components/Deck.jsx` | An mndmap deck in a page |
 
 ## Publish
