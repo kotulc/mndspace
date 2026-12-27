@@ -1,6 +1,7 @@
 # One package from the mnd projects
 
-Status: agreed in outline on 2026-12-27, with working prototypes. Nothing here is published or merged.
+Status: agreed in outline on 2026-12-27, with working prototypes. Nothing here is published or merged. The features the
+projects share, and their order, are in [the roadmap](ROADMAP.md).
 
 ## The proposal in short
 
@@ -27,11 +28,14 @@ Status: agreed in outline on 2026-12-27, with working prototypes. Nothing here i
 - Plots and images are the next visuals.
 - Every card has a one-sentence summary.
 - The next example deck is about model-arlu, with real content.
+- Projects are shown on a stage, with the ribbon following. Studies have their own, apart from the projects.
+- MndSpace in the ribbon is always the marketing page.
+- Names are written MndSpace, MndFlow, MndMap and MndSite. Commands and repositories stay in lower case.
+- The navbar holds the brand, search and icons. Text links go in the ribbon.
 
 ### Set aside for now
 
-- **The hub's look.** The list of projects reads as a table, and project pages with little on them look empty.
-- **The shop and checkout examples.** They say nothing of value, and give way to real subjects.
+- **The shop and checkout examples.** They say nothing of value. They give way to real subjects.
 - **The embedded player.** It often looks blank and is awkward to use in a page. One way forward: a person writes the
   cards, and ready-made visual templates and themes present them.
 
@@ -127,25 +131,25 @@ mndflow, because syncing both ways is where this would get hard.
 ## A space from a list
 
 ```yaml
-title: mnd space
+home: ../mndspace                               # the marketing site, at the root
 projects:
-  - ../mndflow                              # a folder on this machine
-  - ./checkout                              # a folder of Markdown, with no setup at all
-  - https://kotulc.github.io/model-arlu/    # a site that is already live
+  - ../mndflow                                  # a folder on this machine
+  - at: https://kotulc.github.io/mndsite/       # a site that is already live
+studies:
+  - at: https://kotulc.github.io/model-arlu/
 ```
 
-![The hub the prototype builds](images/space-hub.png)
+![The projects stage](images/space-hub.png)
 
-From six projects, three local and three live, the prototype built:
+From this list the prototype joins six sites, three local and three live:
 
-- **a hub** with a page for each project, its stories, what it links to and what mentions it
-- **one banner:** every local site gets the space's theme and a ribbon of all the projects, without changing the project's folder
-- **a map of the links** between projects, found in the pages themselves (20 links over 147 pages)
-- **one search** over all six, in mndsite's existing search bar ([screenshot](images/space-search.png))
+- **the real home page at the root**, with the three tools on a stage at `/projects/` and the research on its own at
+  `/studies/`. Decks sit under them as stacks that open full screen. Both are blocks any mndsite page can use
+- **one banner:** every local site gets the home's theme, and each site's config lists the same ribbon
+- **one search** over all of them, in mndsite's existing search bar ([screenshot](images/space-search.png))
 
-Apart from the ribbon, this needed no change to mndsite. Every site already publishes its pages, links and search text, and its "search all
-sites" button accepts any service that answers in the same format. Locally the space answers it. Once published,
-mndfeed does.
+Every site already publishes its pages, links and search text, and mndsite's "search all sites" button accepts any
+service that answers in the same format. Locally the space answers it. Once published, mndfeed does.
 
 The commands I would ship, as one `mnd` tool:
 
@@ -168,9 +172,9 @@ The commands I would ship, as one `mnd` tool:
 
 ![The ribbon under the navbar](images/ribbon.png)
 
-The ribbon you asked for is in mndsite as an option, on the `app-chrome` branch. `display.ribbon: pages` shows a site's
-main sections. A list of links shows anything else, and the space uses it for its projects. The header keeps the search,
-theme and GitHub icons.
+The ribbon is in mndsite as an option, on the `app-chrome` branch. `display.ribbon: pages` shows a site's
+main sections. A list of links shows anything else, and the space uses it for its projects. The header keeps the brand,
+search and icons. On an app's page the ribbon also carries the app's title and controls.
 
 ### Themes and templates
 
@@ -220,8 +224,7 @@ node space.mjs serve                            # http://localhost:4200
 For cards and visuals, open http://localhost:4200/mndmap/play/?deck=../samples/shop/deck.md and press **Edit**. This
 needs mndmap on its `card-visuals` branch, with `npm run build:site` run once.
 
-For the tour, start at **Stories › Tour the shop** and press Present. After a fresh build, the part links under a story open
-mndflow at its first screen until [the patch](prototype/mndflow-open.patch) is applied and mndflow's app is rebuilt.
+The space no longer shows the generated stories, as both are about the invented shop. Their files are still in `stories/`.
 
 To regenerate the stories, from the mndflow folder:
 

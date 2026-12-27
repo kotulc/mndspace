@@ -1,7 +1,7 @@
 # mndspace
 
 The hub for the mnd projects, at [mndspace.io](https://mndspace.io): a home page that rearranges itself as you
-scroll, a page per project, a gallery and a blog. A static site built with
+scroll, a stage of projects, another of studies, and a blog. A static site built with
 [mndsite](https://github.com/kotulc/mndsite), with decks played by [mndmap](https://github.com/kotulc/mndmap).
 
 ## Run it
@@ -25,7 +25,7 @@ The words, sections, shapes and colors are all text. The full guide is
 | The home page's sections, their order and shapes | `docs/index.md`, `docs/_parts/` |
 | Colors, corners, starting theme, navbar, page order | `mndsite.yaml` |
 | The deck visitors can edit | `docs/_assets/decks/thought.md` |
-| A project, gallery entry or post | A Markdown file in `docs/projects/`, `docs/gallery/` or `docs/blog/` |
+| A project, study or post | A Markdown file in `docs/projects/`, `docs/studies/` or `docs/blog/` |
 
 On the home page each `##` is a section, and a fenced block holds its settings:
 

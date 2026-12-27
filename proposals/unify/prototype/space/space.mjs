@@ -1,15 +1,15 @@
 /** **A space from a list**: reads `mnd.yaml`, builds each project's site under one address and theme,
- *  finds how they link to each other, and writes a hub over them.
+ *  finds how they link to each other, with the home site at the root.
  *
  *    node space.mjs add <folder or address>   put a project in the list
- *    node space.mjs build [name ...]          build all, or only the projects named, then the hub
+ *    node space.mjs build [name ...]          build all, or only the projects named, with the home
  *    node space.mjs serve [port]              the space at one address, with one search over all of it
  *
  *  A project's own folder is only read. Everything written goes in `.space/`, ignored by Git. mndsite
  *  is the checkout MNDSITE names, else the one beside mndspace. */
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,7 +54,12 @@ function project(item) {
            title: config.title, description: config.description, ...said };
 }
 
-const space = () => { const map = yaml.load(readFileSync(LIST, "utf8")); return { ...map, projects: map.projects.map(project) }; };
+/** The list read: the home, served at the root, and every site in the space, it first. */
+const space = () => {
+  const map = yaml.load(readFileSync(LIST, "utf8"));
+  const home = { ...project(map.home), at: `${HOME}/` };
+  return { home, all: [home, ...[...(map.projects ?? []), ...(map.studies ?? [])].map(project)] };
+};
 
 
 // ── Building ──
@@ -66,22 +71,15 @@ const run = (args, env) => new Promise((done, fail) => {
   child.on("close", (code) => code ? fail(new Error(said.slice(-1500))) : done(said));
 });
 
-/** What every site in the space shares: its look, its way home, its search. */
-const banner = (s) => ({ theme: s.theme, search: { global: `${HOME}/api/mndsearch`, ping: "none" } });
-
-/** The row under every site's navbar: the hub, then each project. */
-const ribbon = (s, here) => [{ title: s.title, url: here ? `${HOME}/` : "/" }, ...s.projects.map((p) => ({ title: p.title ?? p.name, url: p === here ? "/" : p.at }))];
-
-/** A project's site, from its own config with the space's banner over it. */
+/** A folder's site, from its own config with the home's theme and the space's search over it. */
 async function site(s, p) {
   const paths = Object.fromEntries(["content", "components", "assets"].filter((k) => p.config[k] && p.config[k] !== "none")
     .map((k) => [k, resolve(p.folder, p.config[k])]));
-  const navbar = (p.config.display?.navbar ?? ["browse", "theme"]).filter((x) => x?.title !== "mndspace");
-  const config = { ...p.config, ...paths, output: join(OUT, p.name), ...banner(s), rss: undefined,
-                   display: { ...p.config.display, navbar, ribbon: ribbon(s, p) } };
+  const config = { ...p.config, title: p.title, ...paths, output: join(OUT, p.name), theme: s.home.config.theme,
+                   search: { global: `${HOME}/api/mndsearch`, ping: "none" }, rss: undefined };
   const file = join(WORK, "sites", p.name, "mndsite.yaml");
   write(file, yaml.dump(JSON.parse(JSON.stringify(config))));
-  await run([join(MNDSITE, "scripts/cli.js"), "build", "--config", file], { BASE_PATH: `/${p.name}` });
+  await run([join(MNDSITE, "scripts/cli.js"), "build", "--config", file], { BASE_PATH: p === s.home ? "" : `/${p.name}` });
 }
 
 /** What a site says of itself: the files every mndsite site publishes. */
@@ -92,8 +90,8 @@ async function known(p) {
     if (!r.ok) throw new Error(`${p.live}${name}: ${r.status}`);
     return r.json();
   };
-  const [meta, search, cards] = await Promise.all(["site-meta.json", "search-index.json", "cards.json"].map(get));
-  return { ...p, title: p.title ?? cards.title, pages: meta.pages, search,
+  const [meta, search, cards] = await Promise.all([get("site-meta.json"), get("search-index.json"), get("cards.json").catch(() => ({}))]);
+  return { ...p, title: p.title ?? cards.title ?? p.name, pages: meta.pages, search,
            description: p.description ?? meta.pages.find((x) => x.url === "/")?.desc ?? meta.pages.find((x) => x.desc)?.desc ?? "" };
 }
 
@@ -108,75 +106,20 @@ function links(all) {
 }
 
 
-// ── The hub ──
-
-/** Links from a story to each part it draws, in the app of the project it is from (`mndflow-open.patch`). */
-const explore = ({ of, parts }) => of?.pages.some((x) => x.url === "/app") && parts.length
-  ? `\n## Explore the parts in ${of.title}\n\n${parts.map((n) => `- [${n.label}](${of.at}app/?open=${encodeURIComponent(n.id)})`).join("\n")}\n` : "";
-
-/** A story's title, and the parts it draws: each can be opened where its project has an app that opens parts. */
-const told_of = (deck) => ({ title: deck.title, parts: (deck.nodes ?? []).filter((n) => !deck.nodes.some((o) => o.parent === n.id)) });
-
-const row = (cells) => `| ${cells.join(" | ")} |`;
-const table = (head, rows) => [row(head), row(head.map(() => "---")), ...rows.map(row)].join("\n");
-const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ");
-const front = (o) => `---\n${yaml.dump(o)}---\n\n`;
-
-async function hub(s, all, found) {
-  const dir = join(WORK, "hub");
-  rmSync(join(dir, "docs"), { recursive: true, force: true });
-  const page = (name, text) => write(join(dir, "docs", name), text);
-  const by = (name) => all.find((p) => p.name === name);
-  const pairs = [...new Set(found.map((l) => `${l.from} ${l.to}`))].map((k) => k.split(" "))
-    .map(([from, to]) => ({ from, to, n: found.filter((l) => l.from === from && l.to === to).length }));
-
-  // Stories: the decks in `stories/`; each is about the projects its name starts with
-  const stories = existsSync(join(HERE, "stories")) ? readdirSync(join(HERE, "stories")).filter((f) => f.endsWith(".deck.json"))
-    .map((file) => ({ file, name: file.replace(".deck.json", ""), ...told_of(read(join(HERE, "stories", file))), of: all.find((p) => file.startsWith(`${p.name}.`)) })) : [];
-  for (const t of stories) cpSync(join(HERE, "stories", t.file), join(dir, "assets/stories", t.file));
-
-  // The map of the space: what links to what, drawn from the links themselves
-  write(join(dir, "assets/stories/space.deck.json"), JSON.stringify({ title: s.title, slides: [{ title: "What links to what",
-    text: "Drawn from the links in the pages.", nodes: all.map((p) => ({ id: p.name, label: p.title })),
-    edges: pairs.map((x) => ({ from: x.from, to: x.to, label: `${x.n} link${x.n > 1 ? "s" : ""}` })) }] }));
-
-  page("index.mdx", `${front({ title: "Overview", description: s.description })}# ${s.title}\n\n${s.description}.\n\nimport Deck from '@site/Deck'\n\n`
-    + table(["Project", "What it is", "Pages", "Where"], all.map((p) => [`[${cell(p.title)}](/projects/${p.name})`, cell(p.description), p.pages.length, p.folder ? "this machine" : "live site"]))
-    + (pairs.length ? `\n\n## How they connect\n\n<Deck src="/assets/stories/space.deck.json" />\n` : "\n"));
-  for (const p of all) {
-    const said = found.filter((l) => l.to === p.name);
-    const says = [...new Set(found.filter((l) => l.from === p.name).map((l) => l.to))];
-    const told = stories.filter((t) => t.of === p);
-    page(`projects/${p.name}.md`, `${front({ title: p.title, description: p.description })}# ${p.title}\n\n${p.description}\n\n[Open ${p.title}](${p.at})\n`
-      + (told.length ? `\n## Stories\n\n${told.map((t) => `- [${t.title}](/stories/${slug(t.name)})`).join("\n")}\n` : "")
-      + (says.length ? `\n## Links to\n\n${says.map((n) => `- [${by(n).title}](/projects/${n})`).join("\n")}\n` : "")
-      + (said.length ? `\n## Mentioned by\n\n${[...new Set(said.map((l) => `- [${by(l.from).title}: ${l.page}](${l.url})`))].join("\n")}\n` : ""));
-  }
-  for (const t of stories) page(`stories/${slug(t.name)}.mdx`, `${front({ title: t.title, ...(t.of ? { description: `A story from ${t.of.title}` } : {}) })}# ${t.title}\n\nimport Deck from '@site/Deck'\n\n`
-    + `<Deck src="/assets/stories/${t.file}" />\n` + explore(t) + (t.of ? `\nFrom [${t.of.title}](/projects/${t.of.name}).\n` : ""));
-
-  cpSync(join(HERE, "../../../../site/components/Deck.jsx"), join(dir, "components/Deck.jsx"));
-  write(join(dir, "mndsite.yaml"), yaml.dump({ title: s.title, description: s.description, content: "./docs", output: OUT + "/hub", components: "./components",
-    assets: "./assets", ...banner(s), nav_order: { "": ["projects", "stories"], projects: all.map((p) => p.name) },
-    display: { crumbs: false, navbar: ["browse", "theme"], ribbon: ribbon(s) }, footer: s.title }));
-  await run([join(MNDSITE, "scripts/cli.js"), "build", "--config", join(dir, "mndsite.yaml")], { BASE_PATH: "" });
-}
-
 async function build(only) {
   const s = space();
   write(join(WORK, ".gitignore"), "*\n");
-  for (const p of s.projects.filter((x) => x.folder && (!only.length || only.includes(x.name) || !existsSync(join(OUT, x.name))))) {
+  await Promise.all(s.all.filter((x) => x.folder && (!only.length || only.includes(x.name) || !existsSync(join(OUT, x.name)))).map(async (p) => {
     const from = Date.now();
     await site(s, p);
     console.log(`  built    ${p.name}  ${Math.round((Date.now() - from) / 1000)}s`);
-  }
-  const all = await Promise.all(s.projects.map(known));
+  }));
+  const all = await Promise.all(s.all.map(known));
   const found = links(all);
-  await hub(s, all, found);
-  write(join(OUT, "space.json"), JSON.stringify({ version: 1, title: s.title, description: s.description,
+  write(join(OUT, "space.json"), JSON.stringify({ version: 1, title: s.home.title, description: s.home.description,
     projects: all.map(({ name, title, description, live, at, pages }) => ({ name, title, description, live, at, pages: pages.length })), links: found }, null, 1));
   write(join(WORK, "known.json"), JSON.stringify(all.map(({ name, title, at, live, folder, pages, search }) => ({ name, title, at, live, local: !!folder, pages: pages.map(({ name, url, desc }) => ({ name, url, desc })), search }))));
-  console.log(`  hub      ${all.length} projects, ${all.reduce((n, p) => n + p.pages.length, 0)} pages, ${found.length} links between them`);
+  console.log(`  space    ${all.length} sites, ${all.reduce((n, p) => n + p.pages.length, 0)} pages, ${found.length} links between them`);
 }
 
 
@@ -206,6 +149,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 function serve(port) {
   const all = read(join(WORK, "known.json"));
+  const home = space().home.name;
   /** Here, a link to a project's live site opens the copy on this machine. */
   const here = all.filter((p) => p.local && p.live).map((p) => [p.live, p.at]);
   const homing = `<script>addEventListener("click",(e)=>{const a=e.target.closest?.("a[href]");if(!a)return;for(const [l,h] of ${JSON.stringify(here)})if(a.href.startsWith(l))a.href=h+a.href.slice(l.length)},true)</script>`;
@@ -215,8 +159,8 @@ function serve(port) {
     if (url.pathname === "/api/mndsearch") return send(200, "application/json", JSON.stringify({ version: 1,
       results: search(all, url.searchParams.get("q") ?? "", Math.min(50, Number(url.searchParams.get("limit")) || 20)) }));
     const path = decodeURIComponent(url.pathname);
-    const mine = all.some((p) => p.local && (path === `/${p.name}` || path.startsWith(`/${p.name}/`))) || path === "/space.json";
-    const root = mine ? OUT : join(OUT, "hub");
+    const mine = all.some((p) => p.local && p.name !== home && (path === `/${p.name}` || path.startsWith(`/${p.name}/`))) || path === "/space.json";
+    const root = mine ? OUT : join(OUT, home);
     let file = join(root, path);
     if (file !== root && !file.startsWith(root + sep)) return send(403, "text/plain", "no");
     if (existsSync(file) && statSync(file).isDirectory()) {
@@ -234,8 +178,8 @@ const [command, ...args] = process.argv.slice(2);
 if (command === "add" && args[0]) {
   const entry = remote(args[0]) ? args[0] : relative(HERE, resolve(args[0])).replace(/^(?!\.)/, "./");
   const p = project(entry);
-  if (space().projects.some((x) => x.name === p.name)) throw new Error(`${p.name} is in the list already`);
-  appendFileSync(LIST, `  - ${entry}\n`);
+  if (space().all.some((x) => x.name === p.name)) throw new Error(`${p.name} is in the list already`);
+  writeFileSync(LIST, readFileSync(LIST, "utf8").replace(/^projects:\n(?: .*\n)*/m, (held) => `${held}  - ${entry}\n`));
   console.log(`added ${p.name}`);
 } else if (command === "build") await build(args);
 else if (command === "serve") serve(Number(args[0] ?? PORT));
