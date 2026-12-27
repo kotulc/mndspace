@@ -13,8 +13,7 @@ concurrency:
 
 jobs:
   publish:
-    # The branch with `layout: landing`; move to @main or a release tag once it is merged
-    uses: kotulc/mndsite/.github/workflows/pages.yml@landing-pages
+    uses: kotulc/mndsite/.github/workflows/pages.yml@main
     permissions:
       contents: read
       pages: write
