@@ -30,7 +30,7 @@ publish it. Everything you write stays plain text.
 shape: loose
 ```
 
-## mndflow draws the system
+## MndFlow draws the system
 
 Say what the parts are and how they relate. mndflow lays them out, and you look at the same model
 from any side. It is all JSON, so an agent can build a model that you explore.
@@ -56,7 +56,7 @@ edges:
   - Orders -> Shipping
 ```
 
-## mndmap tells it in order
+## MndMap tells it in order
 
 A Markdown page becomes a deck: each section a slide, each key press one more thing. A block that
 stays between slides moves to its new place, so nobody loses the thread.
@@ -69,7 +69,7 @@ nodes: [Customer, Gateway, Storefront]
 mark: Gateway
 ```
 
-## mndsite gives it an address
+## MndSite gives it an address
 
 Point it at a folder of Markdown and get a site with navigation, search, a feed and decks that play in
 the page. The output is static files that any host can serve.

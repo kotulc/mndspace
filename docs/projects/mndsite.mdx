@@ -1,21 +1,25 @@
 ---
-title: mndsite
+title: MndSite
 description: Static sites from a folder of Markdown
+cover:
+  url: /_assets/gallery/mndsite.jpg
+  alt: A documentation page built by mndsite, with its sections down the left and related pages down the right
 tags: [publishing, static-site]
 related:
   - title: How mndspace is built
     url: /blog/how-mndspace-is-built
 ---
 
-# mndsite
+# MndSite
 
-import Deck from '@site/Deck'
+```stack
+deck: /_assets/decks/mndsite.md
+text: From a folder of Markdown to a static site, in one pass
+```
 
 **mndsite turns a folder of Markdown into a website.** The folders become the navigation, and one build
-gives you search, a feed, a cards view of the whole site and decks that play in the page. You are
+gives you search, a feed, stacks of cards, and decks that play in the page. You are
 reading a site it built.
-
-<Deck src="/_assets/decks/mndsite.md" />
 
 ## What makes it different
 
@@ -35,5 +39,5 @@ npx github:kotulc/mndsite init     # a config, a first page and a GitHub Pages w
 npx github:kotulc/mndsite dev      # serve it, rebuilding on save
 ```
 
-The [docs](https://kotulc.github.io/mndsite/) cover the rest. To see every page here as a card, use the
-grid button in the navbar.
+The [docs](https://kotulc.github.io/mndsite/) cover the rest. To see every page here, use the grid
+button in the navbar.

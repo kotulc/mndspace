@@ -1,5 +1,5 @@
 # mndspace: the hub for the mnd projects, built with mndsite.
-title: mndspace
+title: MndSpace
 description: The home of mnd, open-source tools that turn a complex system into a model, a presentation and a site
 icon: /assets/mnd.svg
 icon_mono: true
@@ -11,9 +11,9 @@ components: ./site/components
 assets: ./site/assets
 
 nav_order:
-  "": [projects, how-it-fits, gallery, blog, this-site]
+  "": [projects, how-it-fits, studies, blog, this-site]
   projects: [mndflow, mndmap, mndsite]
-  gallery: [drl-similarity, model-arlu]
+  studies: [model-arlu, drl-similarity]
   this-site: [configure, how-it-was-made]
 
 # The blog: every dated page under blog/
@@ -26,11 +26,15 @@ rss:
 display:
   crumbs: false
   header: [date, facets]
-  navbar:
+  ribbon:
+    - { title: About, url: / }
     - { title: Projects, url: /projects/ }
-    - { title: Gallery, url: /gallery/ }
+    - { title: Studies, url: /studies/ }
+    - { title: Docs, url: /how-it-fits/ }
     - { title: Blog, url: /blog/ }
+  navbar:
     - browse
+    - feed
     - github
     - theme
 
@@ -42,4 +46,4 @@ theme:
   tokens:
     all: { radius-sm: 1px, radius: 2px, radius-lg: 3px }
     dark: { ground: "#0c0e11", surface: "#13161a" }
-footer: mndspace · MIT Licensed
+footer: MndSpace · MIT Licensed

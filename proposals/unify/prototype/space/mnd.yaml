@@ -1,0 +1,10 @@
+# A space: a home site, and the projects and studies it joins. Each is a folder here or the address of a live
+# site. The home's theme and search are shared with every folder; `mndsite` is the checkout that builds the space.
+home: ../../../..
+projects:
+  - ../../../../../mndflow
+  - ../../../../../mndmap
+  - { at: mndsite, name: mndsite }
+studies:
+  - { at: https://kotulc.github.io/model-arlu/, title: Model-ARLU }
+  - { at: https://kotulc.github.io/drl-similarity/, title: DRL Similarity }

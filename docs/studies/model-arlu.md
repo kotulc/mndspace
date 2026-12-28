@@ -12,6 +12,11 @@ related:
 
 # model-arlu
 
+```stack
+deck: /_assets/decks/model-arlu.deck.yaml
+text: How one neuron learns on a budget
+```
+
 **model-arlu asks how much learning can stay local.** It repeats one small unit at every place in a graph.
 Each unit sees only its neighbors and its own memory, forecasts what comes next, and learns from its own
 error.

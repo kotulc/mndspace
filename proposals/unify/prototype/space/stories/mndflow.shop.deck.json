@@ -1,0 +1,1646 @@
+{
+ "title": "Tour the shop",
+ "pace": 0,
+ "nodes": [
+  {
+   "id": "yaml.overview.shop",
+   "label": "Shop",
+   "hue": 195,
+   "size": 18,
+   "at": [
+    269,
+    12
+   ],
+   "w": 961,
+   "h": 271,
+   "portrait": {
+    "at": [
+     20,
+     151
+    ],
+    "w": 452,
+    "h": 516
+   }
+  },
+  {
+   "id": "yaml.overview:customer",
+   "label": "Customer",
+   "role": "actor",
+   "size": 20,
+   "at": [
+    12,
+    173
+   ],
+   "w": 150,
+   "h": 60,
+   "portrait": {
+    "at": [
+     247,
+     12
+    ],
+    "w": 150,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview.shop:customer-facing:gateway",
+   "label": "Gateway",
+   "size": 20,
+   "parent": "yaml.overview.shop",
+   "at": [
+    291,
+    173
+   ],
+   "w": 150,
+   "h": 60,
+   "portrait": {
+    "at": [
+     247,
+     211
+    ],
+    "w": 150,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview.shop.back-office.payments",
+   "label": "Payments",
+   "colour": 6,
+   "size": 20,
+   "parent": "yaml.overview.shop",
+   "at": [
+    800,
+    72
+   ],
+   "w": 150,
+   "h": 60,
+   "portrait": {
+    "at": [
+     42,
+     455
+    ],
+    "w": 150,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview:card-processor",
+   "label": "Card processor",
+   "colour": 8,
+   "size": 20,
+   "at": [
+    1353,
+    72
+   ],
+   "w": 209,
+   "h": 60,
+   "portrait": {
+    "at": [
+     12,
+     746
+    ],
+    "w": 209,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview.shop:back-office:shipping",
+   "label": "Shipping",
+   "colour": 5,
+   "size": 20,
+   "parent": "yaml.overview.shop",
+   "at": [
+    1057,
+    193
+   ],
+   "w": 150,
+   "h": 60,
+   "portrait": {
+    "at": [
+     300,
+     577
+    ],
+    "w": 150,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview:carrier",
+   "label": "Carrier",
+   "colour": 8,
+   "size": 20,
+   "at": [
+    1353,
+    196
+   ],
+   "w": 150,
+   "h": 60,
+   "portrait": {
+    "at": [
+     300,
+     746
+    ],
+    "w": 150,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview.shop.customer-facing.storefront",
+   "label": "Storefront",
+   "colour": 7,
+   "size": 20,
+   "parent": "yaml.overview.shop",
+   "at": [
+    539,
+    173
+   ],
+   "w": 163,
+   "h": 60,
+   "portrait": {
+    "at": [
+     241,
+     333
+    ],
+    "w": 163,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview.shop.back-office.orders",
+   "label": "Orders",
+   "colour": 7,
+   "size": 20,
+   "parent": "yaml.overview.shop",
+   "at": [
+    800,
+    183
+   ],
+   "w": 150,
+   "h": 60,
+   "portrait": {
+    "at": [
+     275,
+     455
+    ],
+    "w": 150,
+    "h": 60
+   }
+  },
+  {
+   "id": "yaml.overview.shop:back-office:inventory",
+   "label": "Inventory",
+   "colour": 5,
+   "size": 20,
+   "parent": "yaml.overview.shop",
+   "at": [
+    1056,
+    113
+   ],
+   "w": 152,
+   "h": 60,
+   "portrait": {
+    "at": [
+     128,
+     577
+    ],
+    "w": 152,
+    "h": 60
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "yaml.overview:customer->yaml.overview.shop:customer-facing:gateway",
+   "from": "yaml.overview:customer",
+   "to": "yaml.overview.shop:customer-facing:gateway",
+   "label": "shops",
+   "points": [
+    [
+     162,
+     203
+    ],
+    [
+     291,
+     203
+    ]
+   ],
+   "label_at": [
+    213,
+    223
+   ],
+   "portrait": {
+    "points": [
+     [
+      322,
+      72
+     ],
+     [
+      322,
+      146
+     ],
+     [
+      322,
+      211
+     ]
+    ],
+    "label_at": [
+     289,
+     109
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop.back-office.payments->yaml.overview:card-processor",
+   "from": "yaml.overview.shop.back-office.payments",
+   "to": "yaml.overview:card-processor",
+   "label": "charges",
+   "points": [
+    [
+     950,
+     102
+    ],
+    [
+     1353,
+     102
+    ]
+   ],
+   "label_at": [
+    1294,
+    82
+   ],
+   "portrait": {
+    "points": [
+     [
+      117,
+      515
+     ],
+     [
+      117,
+      746
+     ]
+    ],
+    "label_at": [
+     76,
+     709
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop:back-office:shipping->yaml.overview:carrier",
+   "from": "yaml.overview.shop:back-office:shipping",
+   "to": "yaml.overview:carrier",
+   "label": "books",
+   "points": [
+    [
+     1207,
+     223
+    ],
+    [
+     1337,
+     223
+    ],
+    [
+     1337,
+     226
+    ],
+    [
+     1353,
+     226
+    ]
+   ],
+   "label_at": [
+    1294,
+    243
+   ],
+   "portrait": {
+    "points": [
+     [
+      375,
+      637
+     ],
+     [
+      375,
+      672
+     ],
+     [
+      375,
+      746
+     ]
+    ],
+    "label_at": [
+     409,
+     709
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop:customer-facing:gateway->yaml.overview.shop.customer-facing.storefront",
+   "from": "yaml.overview.shop:customer-facing:gateway",
+   "to": "yaml.overview.shop.customer-facing.storefront",
+   "label": "routes",
+   "points": [
+    [
+     441,
+     203
+    ],
+    [
+     539,
+     203
+    ]
+   ],
+   "label_at": [
+    490,
+    217
+   ],
+   "portrait": {
+    "points": [
+     [
+      322,
+      271
+     ],
+     [
+      322,
+      333
+     ]
+    ],
+    "label_at": [
+     291,
+     302
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.payments",
+   "from": "yaml.overview.shop.customer-facing.storefront",
+   "to": "yaml.overview.shop.back-office.payments",
+   "label": "pay",
+   "points": [
+    [
+     702,
+     193
+    ],
+    [
+     712,
+     193
+    ],
+    [
+     712,
+     102
+    ],
+    [
+     800,
+     102
+    ]
+   ],
+   "label_at": [
+    751,
+    88
+   ],
+   "portrait": {
+    "points": [
+     [
+      295,
+      393
+     ],
+     [
+      295,
+      403
+     ],
+     [
+      117,
+      403
+     ],
+     [
+      117,
+      455
+     ]
+    ],
+    "label_at": [
+     98,
+     424
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.orders",
+   "from": "yaml.overview.shop.customer-facing.storefront",
+   "to": "yaml.overview.shop.back-office.orders",
+   "label": "placed",
+   "points": [
+    [
+     702,
+     213
+    ],
+    [
+     800,
+     213
+    ]
+   ],
+   "label_at": [
+    751,
+    227
+   ],
+   "portrait": {
+    "points": [
+     [
+      350,
+      393
+     ],
+     [
+      350,
+      455
+     ]
+    ],
+    "label_at": [
+     382,
+     424
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:inventory",
+   "from": "yaml.overview.shop.back-office.orders",
+   "to": "yaml.overview.shop:back-office:inventory",
+   "label": "reserve",
+   "points": [
+    [
+     950,
+     203
+    ],
+    [
+     960,
+     203
+    ],
+    [
+     960,
+     143
+    ],
+    [
+     1056,
+     143
+    ]
+   ],
+   "label_at": [
+    1003,
+    157
+   ],
+   "portrait": {
+    "points": [
+     [
+      325,
+      515
+     ],
+     [
+      325,
+      525
+     ],
+     [
+      204,
+      525
+     ],
+     [
+      204,
+      577
+     ]
+    ],
+    "label_at": [
+     169,
+     546
+    ]
+   }
+  },
+  {
+   "id": "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:shipping",
+   "from": "yaml.overview.shop.back-office.orders",
+   "to": "yaml.overview.shop:back-office:shipping",
+   "label": "ship",
+   "points": [
+    [
+     950,
+     223
+    ],
+    [
+     1057,
+     223
+    ]
+   ],
+   "label_at": [
+    1003,
+    237
+   ],
+   "portrait": {
+    "points": [
+     [
+      375,
+      515
+     ],
+     [
+      375,
+      577
+     ]
+    ],
+    "label_at": [
+     352,
+     546
+    ]
+   }
+  }
+ ],
+ "slides": [
+  {
+   "title": "The shop in its world",
+   "text": "Customers reach the shop; it leans on a card processor and a carrier.",
+   "use": "all",
+   "focus": [
+    "yaml.overview.shop",
+    "yaml.overview:customer",
+    "yaml.overview.shop:customer-facing:gateway",
+    "yaml.overview.shop.back-office.payments",
+    "yaml.overview:card-processor",
+    "yaml.overview.shop:back-office:shipping",
+    "yaml.overview:carrier",
+    "yaml.overview.shop.customer-facing.storefront",
+    "yaml.overview.shop.back-office.orders",
+    "yaml.overview.shop:back-office:inventory",
+    "yaml.overview:customer->yaml.overview.shop:customer-facing:gateway",
+    "yaml.overview.shop.back-office.payments->yaml.overview:card-processor",
+    "yaml.overview.shop:back-office:shipping->yaml.overview:carrier",
+    "yaml.overview.shop:customer-facing:gateway->yaml.overview.shop.customer-facing.storefront",
+    "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.payments",
+    "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.orders",
+    "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:inventory",
+    "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:shipping"
+   ],
+   "transition": "none",
+   "builds": [
+    {
+     "mark": [
+      "yaml.overview:customer->yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview:customer",
+      "yaml.overview.shop:customer-facing:gateway"
+     ],
+     "focus": [
+      "yaml.overview:customer",
+      "yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop.customer-facing.storefront"
+     ],
+     "text": "Customers shop over HTTPS."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop.back-office.payments->yaml.overview:card-processor",
+      "yaml.overview.shop.back-office.payments",
+      "yaml.overview:card-processor"
+     ],
+     "focus": [
+      "yaml.overview.shop.back-office.payments",
+      "yaml.overview:card-processor",
+      "yaml.overview.shop.customer-facing.storefront"
+     ],
+     "text": "The shop charges cards through the processor."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop:back-office:shipping->yaml.overview:carrier",
+      "yaml.overview.shop:back-office:shipping",
+      "yaml.overview:carrier"
+     ],
+     "focus": [
+      "yaml.overview.shop:back-office:shipping",
+      "yaml.overview:carrier",
+      "yaml.overview.shop.back-office.orders"
+     ],
+     "text": "It books parcels with the carrier."
+    }
+   ]
+  },
+  {
+   "title": "The front door",
+   "text": "Every request passes the gateway before the storefront sees it.",
+   "use": "all",
+   "focus": [
+    "yaml.overview:customer->yaml.overview.shop:customer-facing:gateway",
+    "yaml.overview.shop:customer-facing:gateway",
+    "yaml.overview.shop:customer-facing:gateway->yaml.overview.shop.customer-facing.storefront",
+    "yaml.overview.shop.customer-facing.storefront"
+   ],
+   "transition": "none",
+   "builds": [
+    {
+     "mark": [
+      "yaml.overview:customer->yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop:customer-facing:gateway"
+     ],
+     "focus": [
+      "yaml.overview:customer",
+      "yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop.customer-facing.storefront"
+     ],
+     "text": "Traffic enters at the gateway."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop:customer-facing:gateway->yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop.customer-facing.storefront"
+     ],
+     "focus": [
+      "yaml.overview:customer",
+      "yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.payments",
+      "yaml.overview.shop.back-office.orders"
+     ],
+     "text": "The gateway routes it to the storefront."
+    }
+   ]
+  },
+  {
+   "title": "An order is placed",
+   "text": "The storefront hands an order to the back office, which takes payment and ships.",
+   "use": "all",
+   "focus": [
+    "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.payments",
+    "yaml.overview.shop.customer-facing.storefront",
+    "yaml.overview.shop.back-office.payments",
+    "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.orders",
+    "yaml.overview.shop.back-office.orders",
+    "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:inventory",
+    "yaml.overview.shop:back-office:inventory",
+    "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:shipping",
+    "yaml.overview.shop:back-office:shipping"
+   ],
+   "transition": "none",
+   "builds": [
+    {
+     "mark": [
+      "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.payments",
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.payments"
+     ],
+     "focus": [
+      "yaml.overview.shop.back-office.payments",
+      "yaml.overview:card-processor",
+      "yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.orders"
+     ],
+     "text": "Payments takes the money."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop.customer-facing.storefront->yaml.overview.shop.back-office.orders",
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.orders"
+     ],
+     "focus": [
+      "yaml.overview.shop:customer-facing:gateway",
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.payments",
+      "yaml.overview.shop.back-office.orders",
+      "yaml.overview.shop:back-office:inventory",
+      "yaml.overview.shop:back-office:shipping"
+     ],
+     "text": "Orders keeps the order."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:inventory",
+      "yaml.overview.shop.back-office.orders",
+      "yaml.overview.shop:back-office:inventory"
+     ],
+     "focus": [
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.orders",
+      "yaml.overview.shop:back-office:inventory",
+      "yaml.overview.shop:back-office:shipping"
+     ],
+     "text": "Inventory reserves the stock."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop.back-office.orders->yaml.overview.shop:back-office:shipping",
+      "yaml.overview.shop.back-office.orders",
+      "yaml.overview.shop:back-office:shipping"
+     ],
+     "focus": [
+      "yaml.overview.shop:back-office:shipping",
+      "yaml.overview:carrier",
+      "yaml.overview.shop.customer-facing.storefront",
+      "yaml.overview.shop.back-office.orders",
+      "yaml.overview.shop:back-office:inventory"
+     ],
+     "text": "Shipping books the parcel."
+    }
+   ]
+  },
+  {
+   "title": "The saga, in order",
+   "text": "The same checkout as messages between the parts, one turn at a time.",
+   "nodes": [
+    {
+     "id": "@owner:yaml.overview.shop",
+     "label": "Shop",
+     "at": [
+      -228,
+      -240
+     ],
+     "w": 648,
+     "h": 84,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -228,
+       -240
+      ],
+      "w": 648,
+      "h": 84
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "label": "Checkout saga",
+     "role": "sequence",
+     "hue": 310,
+     "at": [
+      -432,
+      -240
+     ],
+     "w": 864,
+     "h": 480,
+     "portrait": {
+      "at": [
+       -432,
+       -240
+      ],
+      "w": 864,
+      "h": 480
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:authorize",
+     "label": "Authorize",
+     "role": "block",
+     "at": [
+      120,
+      -24
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       120,
+       -24
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order",
+     "label": "Confirm order",
+     "role": "block",
+     "at": [
+      -48,
+      168
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -48,
+       168
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:customer",
+     "label": "Customer",
+     "role": "actor",
+     "kind": "actor",
+     "at": [
+      -384,
+      -216
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -384,
+       -216
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:gateway",
+     "label": "Gateway",
+     "role": "context",
+     "kind": "API gateway",
+     "at": [
+      -216,
+      -216
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       -216,
+       -216
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:inventory",
+     "label": "Inventory",
+     "role": "block",
+     "kind": "service",
+     "at": [
+      288,
+      -216
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       288,
+       -216
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:payments",
+     "label": "Payments",
+     "role": "context",
+     "kind": "Circuit breaker",
+     "at": [
+      120,
+      -216
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       120,
+       -216
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:reserve-stock",
+     "label": "Reserve stock",
+     "role": "block",
+     "at": [
+      288,
+      72
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       288,
+       72
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout",
+     "label": "Route checkout",
+     "role": "block",
+     "at": [
+      -216,
+      -120
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -216,
+       -120
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga",
+     "label": "Start saga",
+     "role": "block",
+     "at": [
+      -48,
+      -24
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -48,
+       -24
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:storefront",
+     "label": "Storefront",
+     "role": "context",
+     "kind": "service",
+     "at": [
+      -48,
+      -216
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       -48,
+       -216
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:submit-cart",
+     "label": "Submit cart",
+     "role": "block",
+     "at": [
+      -384,
+      -120
+     ],
+     "w": 120,
+     "h": 48,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -384,
+       -120
+      ],
+      "w": 120,
+      "h": 48
+     }
+    },
+    {
+     "id": "@life:1:top",
+     "label": "",
+     "at": [
+      -324,
+      -168
+     ],
+     "w": 1,
+     "h": 1,
+     "parent": "yaml.overview.shop.how-it-runs.1-checkout-saga",
+     "portrait": {
+      "at": [
+       -324,
+       -168
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:1:foot",
+     "label": "",
+     "at": [
+      -324,
+      240
+     ],
+     "w": 1,
+     "h": 1,
+     "portrait": {
+      "at": [
+       -324,
+       240
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:2:top",
+     "label": "",
+     "at": [
+      -156,
+      -168
+     ],
+     "w": 1,
+     "h": 1,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       -156,
+       -168
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:2:foot",
+     "label": "",
+     "at": [
+      -156,
+      240
+     ],
+     "w": 1,
+     "h": 1,
+     "portrait": {
+      "at": [
+       -156,
+       240
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:3:top",
+     "label": "",
+     "at": [
+      12,
+      -168
+     ],
+     "w": 1,
+     "h": 1,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       12,
+       -168
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:3:foot",
+     "label": "",
+     "at": [
+      12,
+      240
+     ],
+     "w": 1,
+     "h": 1,
+     "portrait": {
+      "at": [
+       12,
+       240
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:4:top",
+     "label": "",
+     "at": [
+      180,
+      -168
+     ],
+     "w": 1,
+     "h": 1,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       180,
+       -168
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:4:foot",
+     "label": "",
+     "at": [
+      180,
+      240
+     ],
+     "w": 1,
+     "h": 1,
+     "portrait": {
+      "at": [
+       180,
+       240
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:5:top",
+     "label": "",
+     "at": [
+      348,
+      -168
+     ],
+     "w": 1,
+     "h": 1,
+     "parent": "@owner:yaml.overview.shop",
+     "portrait": {
+      "at": [
+       348,
+       -168
+      ],
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "@life:5:foot",
+     "label": "",
+     "at": [
+      348,
+      240
+     ],
+     "w": 1,
+     "h": 1,
+     "portrait": {
+      "at": [
+       348,
+       240
+      ],
+      "w": 1,
+      "h": 1
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "@life:1:top->@life:1:foot",
+     "from": "@life:1:top",
+     "to": "@life:1:foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dashed",
+     "points": [
+      [
+       -324,
+       -168
+      ],
+      [
+       -324,
+       240
+      ]
+     ],
+     "portrait": {
+      "points": [
+       [
+        -324,
+        -168
+       ],
+       [
+        -324,
+        240
+       ]
+      ]
+     }
+    },
+    {
+     "id": "@life:2:top->@life:2:foot",
+     "from": "@life:2:top",
+     "to": "@life:2:foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dashed",
+     "points": [
+      [
+       -156,
+       -168
+      ],
+      [
+       -156,
+       240
+      ]
+     ],
+     "portrait": {
+      "points": [
+       [
+        -156,
+        -168
+       ],
+       [
+        -156,
+        240
+       ]
+      ]
+     }
+    },
+    {
+     "id": "@life:3:top->@life:3:foot",
+     "from": "@life:3:top",
+     "to": "@life:3:foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dashed",
+     "points": [
+      [
+       12,
+       -168
+      ],
+      [
+       12,
+       240
+      ]
+     ],
+     "portrait": {
+      "points": [
+       [
+        12,
+        -168
+       ],
+       [
+        12,
+        240
+       ]
+      ]
+     }
+    },
+    {
+     "id": "@life:4:top->@life:4:foot",
+     "from": "@life:4:top",
+     "to": "@life:4:foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dashed",
+     "points": [
+      [
+       180,
+       -168
+      ],
+      [
+       180,
+       240
+      ]
+     ],
+     "portrait": {
+      "points": [
+       [
+        180,
+        -168
+       ],
+       [
+        180,
+        240
+       ]
+      ]
+     }
+    },
+    {
+     "id": "@life:5:top->@life:5:foot",
+     "from": "@life:5:top",
+     "to": "@life:5:foot",
+     "heads": [
+      "none",
+      "none"
+     ],
+     "dash": "dashed",
+     "points": [
+      [
+       348,
+       -168
+      ],
+      [
+       348,
+       240
+      ]
+     ],
+     "portrait": {
+      "points": [
+       [
+        348,
+        -168
+       ],
+       [
+        348,
+        240
+       ]
+      ]
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:submit-cart->yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout",
+     "from": "yaml.overview.shop.how-it-runs.1-checkout-saga:submit-cart",
+     "to": "yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout",
+     "label": "checkout",
+     "type": "message",
+     "heads": [
+      "dot",
+      "arrow"
+     ],
+     "points": [
+      [
+       -264,
+       -96
+      ],
+      [
+       -216,
+       -96
+      ]
+     ],
+     "label_at": [
+      -240,
+      -104
+     ],
+     "portrait": {
+      "points": [
+       [
+        -264,
+        -96
+       ],
+       [
+        -216,
+        -96
+       ]
+      ],
+      "label_at": [
+       -240,
+       -104
+      ]
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout->yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga",
+     "from": "yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout",
+     "to": "yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga",
+     "label": "start",
+     "type": "message",
+     "heads": [
+      "dot",
+      "arrow"
+     ],
+     "points": [
+      [
+       -156,
+       -5
+      ],
+      [
+       -48,
+       -5
+      ]
+     ],
+     "label_at": [
+      -102,
+      -13
+     ],
+     "portrait": {
+      "points": [
+       [
+        -156,
+        -5
+       ],
+       [
+        -48,
+        -5
+       ]
+      ],
+      "label_at": [
+       -102,
+       -13
+      ]
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga->yaml.overview.shop.how-it-runs.1-checkout-saga:authorize",
+     "from": "yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga",
+     "to": "yaml.overview.shop.how-it-runs.1-checkout-saga:authorize",
+     "label": "charge",
+     "type": "message",
+     "heads": [
+      "dot",
+      "arrow"
+     ],
+     "points": [
+      [
+       72,
+       5
+      ],
+      [
+       120,
+       5
+      ]
+     ],
+     "label_at": [
+      96,
+      -3
+     ],
+     "portrait": {
+      "points": [
+       [
+        72,
+        5
+       ],
+       [
+        120,
+        5
+       ]
+      ],
+      "label_at": [
+       96,
+       -3
+      ]
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:authorize->yaml.overview.shop.how-it-runs.1-checkout-saga:reserve-stock",
+     "from": "yaml.overview.shop.how-it-runs.1-checkout-saga:authorize",
+     "to": "yaml.overview.shop.how-it-runs.1-checkout-saga:reserve-stock",
+     "label": "reserve",
+     "type": "message",
+     "heads": [
+      "dot",
+      "arrow"
+     ],
+     "points": [
+      [
+       180,
+       96
+      ],
+      [
+       288,
+       96
+      ]
+     ],
+     "label_at": [
+      234,
+      88
+     ],
+     "portrait": {
+      "points": [
+       [
+        180,
+        96
+       ],
+       [
+        288,
+        96
+       ]
+      ],
+      "label_at": [
+       234,
+       88
+      ]
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order->yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order",
+     "from": "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order",
+     "to": "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order",
+     "label": "log step",
+     "type": "message",
+     "heads": [
+      "none",
+      "arrow"
+     ],
+     "points": [
+      [
+       72,
+       172
+      ],
+      [
+       132,
+       172
+      ],
+      [
+       132,
+       184
+      ],
+      [
+       72,
+       184
+      ]
+     ],
+     "label_at": [
+      102,
+      164
+     ],
+     "portrait": {
+      "points": [
+       [
+        72,
+        172
+       ],
+       [
+        132,
+        172
+       ],
+       [
+        132,
+        184
+       ],
+       [
+        72,
+        184
+       ]
+      ],
+      "label_at": [
+       102,
+       164
+      ]
+     }
+    },
+    {
+     "id": "yaml.overview.shop.how-it-runs.1-checkout-saga:reserve-stock->yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order",
+     "from": "yaml.overview.shop.how-it-runs.1-checkout-saga:reserve-stock",
+     "to": "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order",
+     "label": "reserved",
+     "type": "reply",
+     "heads": [
+      "dot",
+      "arrow"
+     ],
+     "dash": "dashed",
+     "points": [
+      [
+       348,
+       192
+      ],
+      [
+       72,
+       192
+      ]
+     ],
+     "label_at": [
+      210,
+      184
+     ],
+     "portrait": {
+      "points": [
+       [
+        348,
+        192
+       ],
+       [
+        72,
+        192
+       ]
+      ],
+      "label_at": [
+       210,
+       184
+      ]
+     }
+    }
+   ],
+   "builds": [
+    {
+     "mark": [
+      "yaml.overview.shop.how-it-runs.1-checkout-saga:submit-cart->yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout"
+     ],
+     "text": "The customer submits the cart to the gateway."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga->yaml.overview.shop.how-it-runs.1-checkout-saga:authorize"
+     ],
+     "text": "The storefront starts the saga and asks for the charge."
+    },
+    {
+     "mark": [
+      "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order"
+     ],
+     "text": "The storefront confirms the order once stock is reserved."
+    }
+   ],
+   "focus": [
+    "yaml.overview.shop.how-it-runs.1-checkout-saga:submit-cart",
+    "yaml.overview.shop.how-it-runs.1-checkout-saga:route-checkout",
+    "yaml.overview.shop.how-it-runs.1-checkout-saga:start-saga",
+    "yaml.overview.shop.how-it-runs.1-checkout-saga:authorize",
+    "yaml.overview.shop.how-it-runs.1-checkout-saga:confirm-order"
+   ],
+   "transition": "fade"
+  }
+ ]
+}

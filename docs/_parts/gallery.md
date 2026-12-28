@@ -1,11 +1,11 @@
-## Made with these tools [#gallery]
+## See them at work [#gallery]
 
-The apps themselves, and research projects that publish their studies with mndsite.
+Each tool runs in the browser, on its own site. Two research projects publish their studies with them too.
 
-[Open the gallery](/gallery/)
+[See the projects](/projects/) [See the studies](/studies/)
 
 ```section
 kind: gallery
-folder: [/projects/, /gallery/]
-limit: 4
+folder: /projects/
+limit: 3
 ```
