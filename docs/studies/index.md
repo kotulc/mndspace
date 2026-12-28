@@ -12,12 +12,12 @@ layout: landing
   text: How far can one kind of node get by learning only from its own error?
   url: https://kotulc.github.io/model-arlu/
   image: /_assets/gallery/model-arlu.jpg
-  links: [{ title: About it, url: /studies/model-arlu/ }]
+  links: [{ title: About, url: /studies/model-arlu/ }]
 - title: DRL Similarity
   text: What does a Frogger agent learn to see as its play improves?
   url: https://kotulc.github.io/drl-similarity/
   image: /_assets/gallery/drl-similarity.jpg
-  links: [{ title: About it, url: /studies/drl-similarity/ }]
+  links: [{ title: About, url: /studies/drl-similarity/ }]
 ```
 
 <div className="site-app-words">
