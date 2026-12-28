@@ -10,23 +10,14 @@ layout: landing
 ```stage
 - title: Model-ARLU
   text: How far can one kind of node get by learning only from its own error?
-  url: https://kotulc.github.io/model-arlu/
   image: /_assets/gallery/model-arlu.jpg
-  links: [{ title: About, url: /studies/model-arlu/ }]
+  open: https://kotulc.github.io/model-arlu/dashboards/cell/
+  learn: /studies/model-arlu/
+  docs: https://kotulc.github.io/model-arlu/
 - title: DRL Similarity
   text: What does a Frogger agent learn to see as its play improves?
-  url: https://kotulc.github.io/drl-similarity/
   image: /_assets/gallery/drl-similarity.jpg
-  links: [{ title: About, url: /studies/drl-similarity/ }]
+  open: https://kotulc.github.io/drl-similarity/episode-similarity/
+  learn: /studies/drl-similarity/
+  docs: https://kotulc.github.io/drl-similarity/
 ```
-
-<div className="site-app-words">
-
-## Presentations
-
-```stack
-deck: /_assets/decks/model-arlu.deck.yaml
-text: How one neuron learns on a budget
-```
-
-</div>

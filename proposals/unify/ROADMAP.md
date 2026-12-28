@@ -25,21 +25,21 @@ keyboard, and is checked in Safari as well as Chromium.
 | **Icon navbar** | Brand, search and icons only, with a docs icon on each project. A project opens on its app |
 | **Stage** | Projects or pages one at a time, large |
 | **Stack** | A deck, or a folder of pages, closed as a pile of cards that opens full screen |
+| **Search and tags** | The search box answers under itself on any page. Tags are chosen in it (`#` lists them) or from chips, and combine |
+| **Plots and figures** | A slide draws a plot from a small table or a CSV file, or shows a picture with notes on it |
 
 ## Next
 
-In order. The first three wait on the system card content, so the format is settled on real cards.
+In order. The first two wait on the system card content, so the format is settled on real cards.
 
 1. **System cards.** One format all the projects read: a name, a type, a required one-sentence summary, sections and links.
    A check that names what is missing.
-2. **Plot and image visuals** in mndmap: a plot from a small table, an image with a caption.
-3. **A model-arlu deck** made of real cards, as the test of 1 and 2.
-4. **Stacks everywhere.** MndFlow shows a model's stories as stacks, in place of its in-editor tours. The cards view opens
-   any folder as a stack.
-5. **Embedded players replaced by stacks**, since a player inside a page is often blank and awkward to use.
-6. **Deck templates.** Ordered slides with their visuals chosen, and cards left to fill in.
-7. **Site identity.** Each site publishes its name, line, icon and preview picture, so a stage fills itself in.
-8. **The `mnd` command.** `init`, `add`, `dev` and `publish`, from the prototype.
+2. **A model-arlu deck** made of real cards, as the test of 1 and of plots and figures.
+3. **Stacks everywhere.** MndFlow shows a model's stories as stacks, in place of its in-editor tours.
+4. **Embedded players replaced by stacks**, since a player inside a page is often blank and awkward to use.
+5. **Deck templates.** Ordered slides with their visuals chosen, and cards left to fill in.
+6. **Site identity.** Each site publishes its name, line, icon and preview picture, so a stage fills itself in.
+7. **The `mnd` command.** `init`, `add`, `dev` and `publish`, from the prototype.
 
 ## Later
 

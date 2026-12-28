@@ -10,28 +10,19 @@ layout: landing
 ```stage
 - title: MndFlow
   text: Model a system as blocks and relations, and look at it from any side
-  url: https://kotulc.github.io/mndflow/
   image: /_assets/gallery/mndflow.jpg
-  links: [{ title: About, url: /projects/mndflow/ }]
+  open: https://kotulc.github.io/mndflow/app/
+  learn: /projects/mndflow/
+  docs: https://kotulc.github.io/mndflow/overview/
 - title: MndMap
   text: Turn cards and pages into a presentation that moves
-  url: https://kotulc.github.io/mndmap/
   image: /_assets/gallery/mndmap.jpg
-  links: [{ title: About, url: /projects/mndmap/ }]
+  open: https://kotulc.github.io/mndmap/play/
+  learn: /projects/mndmap/
+  docs: https://kotulc.github.io/mndmap/overview/
 - title: MndSite
   text: Turn a folder of Markdown into a site, with search and cards built in
-  url: https://kotulc.github.io/mndsite/
   image: /_assets/gallery/mndsite.jpg
-  links: [{ title: About, url: /projects/mndsite/ }]
+  learn: /projects/mndsite/
+  docs: https://kotulc.github.io/mndsite/
 ```
-
-<div className="site-app-words">
-
-## How they fit together
-
-```stack
-deck: /_assets/decks/suite.md
-text: What each tool does, and how an idea travels through them
-```
-
-</div>
