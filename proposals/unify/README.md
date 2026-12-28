@@ -28,8 +28,8 @@ projects share, and their order, are in [the roadmap](ROADMAP.md).
 - Plots and images are the next visuals.
 - Every card has a one-sentence summary.
 - The next example deck is about model-arlu, with real content.
-- Projects are shown on a stage, with the ribbon following. Studies have their own, apart from the projects.
-- MndSpace in the ribbon is always the marketing page.
+- Projects are shown on a stage. Studies have their own, apart from the projects.
+- The ribbon moves between the sections of one site and never leaves it. A docs icon in each project's navbar opens its docs.
 - Names are written MndSpace, MndFlow, MndMap and MndSite. Commands and repositories stay in lower case.
 - The navbar holds the brand, search and icons. Text links go in the ribbon.
 
@@ -145,7 +145,7 @@ From this list the prototype joins six sites, three local and three live:
 
 - **the real home page at the root**, with the three tools on a stage at `/projects/` and the research on its own at
   `/studies/`. Decks sit under them as stacks that open full screen. Both are blocks any mndsite page can use
-- **one banner:** every local site gets the home's theme, and each site's config lists the same ribbon
+- **one banner:** every local site gets the home's theme and search
 - **one search** over all of them, in mndsite's existing search bar ([screenshot](images/space-search.png))
 
 Every site already publishes its pages, links and search text, and mndsite's "search all sites" button accepts any
@@ -173,8 +173,9 @@ The commands I would ship, as one `mnd` tool:
 ![The ribbon under the navbar](images/ribbon.png)
 
 The ribbon is in mndsite as an option, on the `app-chrome` branch. `display.ribbon: pages` shows a site's
-main sections. A list of links shows anything else, and the space uses it for its projects. The header keeps the brand,
-search and icons. On an app's page the ribbon also carries the app's title and controls.
+main sections. A list of links shows a chosen few. It never leads to another site. The header keeps the brand,
+search and icons. With `ribbon: app` it carries an app's title and controls and
+no links, as in MndFlow and MndMap, lined up under the brand and the icons.
 
 ### Themes and templates
 

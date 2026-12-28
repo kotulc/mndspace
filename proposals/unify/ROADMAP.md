@@ -20,10 +20,10 @@ keyboard, and is checked in Safari as well as Chromium.
 
 | Feature | What it does |
 |---|---|
-| **Ribbon** | One centred row of projects or sections, the same on every site |
+| **Ribbon** | One centred row of the site's own sections. It never leads to another site |
 | **App bar in the ribbon** | An app gives its title and controls to the ribbon, so an app page has no second bar. MndMap and MndFlow both do |
-| **Icon navbar** | Brand, search and icons only. Docs are an icon; a project opens on its app |
-| **Stage** | Projects or pages one at a time, large. The ribbon follows it and steers it |
+| **Icon navbar** | Brand, search and icons only, with a docs icon on each project. A project opens on its app |
+| **Stage** | Projects or pages one at a time, large |
 | **Stack** | A deck, or a folder of pages, closed as a pile of cards that opens full screen |
 
 ## Next

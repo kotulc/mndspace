@@ -44,10 +44,10 @@ function project(item) {
     const live = slashed(entry);
     return { name: slug(live.split("/").at(-2).replace(/\.\w+$/, "")), live, at: live, ...said };
   }
-  const folder = resolve(HERE, entry);
+  const folder = entry === "mndsite" ? MNDSITE : resolve(HERE, entry);
   if (!existsSync(folder)) throw new Error(`${entry}: no such folder`);
   const own = join(folder, "mndsite.yaml");
-  const name = slug(basename(folder));
+  const name = said.name ?? slug(basename(folder));
   const config = existsSync(own) ? yaml.load(readFileSync(own, "utf8"))
     : { title: name, content: existsSync(join(folder, "docs")) ? "./docs" : "." };
   return { name, folder, config, at: `${HOME}/${name}/`, live: config.rss?.site_url ? slashed(config.rss.site_url) : pages_of(config.repo_url),

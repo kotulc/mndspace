@@ -27,12 +27,11 @@ display:
   crumbs: false
   header: [date, facets]
   ribbon:
-    - { title: MndSpace, url: / }
+    - { title: About, url: / }
     - { title: Projects, url: /projects/ }
-    - { title: MndFlow, url: "https://kotulc.github.io/mndflow/" }
-    - { title: MndMap, url: "https://kotulc.github.io/mndmap/" }
-    - { title: MndSite, url: "https://kotulc.github.io/mndsite/" }
     - { title: Studies, url: /studies/ }
+    - { title: Docs, url: /how-it-fits/ }
+    - { title: Blog, url: /blog/ }
   navbar:
     - browse
     - feed
