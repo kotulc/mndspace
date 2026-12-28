@@ -2,3 +2,4 @@ dist/
 .mndsite*/
 node_modules/
 .DS_Store
+.mnd/

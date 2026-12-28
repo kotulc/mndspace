@@ -11,8 +11,9 @@ components: ./site/components
 assets: ./site/assets
 
 nav_order:
-  "": [projects, how-it-fits, studies, blog, this-site]
+  "": [projects, network, how-it-fits, studies, blog, this-site]
   projects: [mndflow, mndmap, mndsite]
+  network: [join, run-your-own]
   studies: [model-arlu, drl-similarity]
   this-site: [configure, how-it-was-made]
 
@@ -30,6 +31,7 @@ display:
     - { title: About, url: / }
     - { title: Projects, url: /projects/ }
     - { title: Studies, url: /studies/ }
+    - { title: Network, url: /network/ }
     - { title: Docs, url: /how-it-fits/ }
     - { title: Blog, url: /blog/ }
   navbar:
