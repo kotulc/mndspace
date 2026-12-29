@@ -1,18 +1,20 @@
 #!/usr/bin/env node
 /** **A space from a list**: builds every folder in `mnd.yaml` into one site each, with the home's look, and
  *  serves them with the index (mndfeed) at one address. A project's own files are only read; what is
- *  written goes in `.mnd/`, ignored by Git. */
+ *  written goes in `.mnd/`, ignored by Git. The commands for system cards are in `cards.mjs`. */
 import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import * as cards from "./cards.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Beside this repository while both are worked on, else as installed
 const beside = join(REPO, "../mndfeed/src/index.mjs");
-const { COMMANDS, load_config, read_yaml, run, start, WORK } = await import(existsSync(beside) && existsSync(join(REPO, "../mndfeed/node_modules")) ? beside : "mndfeed");
+const kit = await import(existsSync(beside) && existsSync(join(REPO, "../mndfeed/node_modules")) ? beside : "mndfeed");
+const { COMMANDS, load_config, read_yaml, run, start, WORK } = kit;
 
 const NPM = process.platform === "win32" ? "npm.cmd" : "npm";
 const AT_ONCE = 2;
@@ -64,6 +66,8 @@ async function engine(dir) {
 // ── Building ──
 
 const PATHS = { content: "./docs", components: "none", assets: "none" };
+/** Pages about a folder, which are no site by themselves. */
+const ABOUT = /^(readme|agents|claude|license|changelog)\.mdx?$/i;
 const SKIP = new Set(["node_modules", ".git", ".next", ".mnd", ".mndsite", "dist"]);
 
 /** A folder's config, or one made for a folder of Markdown; null for a site that is served as it stands. */
@@ -71,9 +75,11 @@ function settings({ folder, name }) {
   const file = join(folder, "mndsite.yaml");
   if (existsSync(file)) return read_yaml(readFileSync(file, "utf8")) ?? {};
   if (existsSync(join(folder, "index.html"))) return null;
-  const content = existsSync(join(folder, "docs")) ? "./docs" : ".";
-  if (!readdirSync(join(folder, content)).some((f) => /\.mdx?$/.test(f))) throw new Error(`${folder} has no mndsite.yaml, no index.html and no Markdown pages`);
   const title = name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const content = existsSync(join(folder, "docs")) ? "./docs" : ".";
+  // Cards alone are a site: it opens on the system
+  if (existsSync(join(folder, "cards")) && !readdirSync(join(folder, content)).some((f) => /\.mdx?$/.test(f) && !ABOUT.test(f))) return { title, content: null, landing_page: "/system/" };
+  if (!readdirSync(join(folder, content)).some((f) => /\.mdx?$/.test(f))) throw new Error(`${folder} has no mndsite.yaml, no index.html and no Markdown pages`);
   return { title, content };
 }
 
@@ -91,13 +97,25 @@ function age(places) {
   return `${files} ${newest}`;
 }
 
+/** Where a folder's cards are, whole; none when it has none. */
+function cards_in(folder, said) {
+  if (said.cards === undefined) return existsSync(join(folder, "cards")) ? join(folder, "cards") : "none";
+  if (!said.cards || said.cards === "none") return "none";
+  const whole = (from) => [from].flat().map((f) => resolve(folder, f));
+  return typeof said.cards === "object" && !Array.isArray(said.cards) ? { ...said.cards, from: whole(said.cards.from ?? "./cards") } : whole(said.cards);
+}
+const files_of = (c) => c === "none" ? [] : [c.from ?? c].flat();
+
 /** What a site is made from: its own files, and mndsite's, so a new mndsite builds it again. */
 function stamp(dir, folder, said, more) {
-  const own = Object.entries(PATHS).filter(([key, usual]) => (said[key] ?? usual) !== "none").map(([key, usual]) => resolve(folder, said[key] ?? usual));
+  const own = Object.entries(PATHS).filter(([key, usual]) => said[key] !== null && (said[key] ?? usual) !== "none").map(([key, usual]) => resolve(folder, said[key] ?? usual));
   const mndsite = engine_here(dir);
-  const made_by = mndsite ? age(["scripts", "styles", "package.json", ...readdirSync(join(mndsite, "components")).filter((f) => f !== "custom").map((f) => `components/${f}`)].map((f) => join(mndsite, f))) : "";
-  return [age([...own, join(folder, "mndsite.yaml")]), made_by, more].join(" ");
+  const made_by = mndsite ? age(["scripts", "styles", "vendor", "package.json", ...readdirSync(join(mndsite, "components")).filter((f) => f !== "custom").map((f) => `components/${f}`)].map((f) => join(mndsite, f))) : "";
+  return [age([...own, ...files_of(cards_in(folder, said)), join(folder, "mndsite.yaml")]), made_by, more].join(" ");
 }
+
+/** What each site was made from when its build last failed: the same is not tried twice while we run. */
+const failed_on = new Map();
 
 async function build_site(space, site, { fresh, look }) {
   const said = settings(site);
@@ -108,8 +126,10 @@ async function build_site(space, site, { fresh, look }) {
   const mark = join(work, "stamp");
   const about = JSON.stringify([space.url, look, home]);
   if (!fresh && existsSync(join(out, "index.html")) && existsSync(mark) && readFileSync(mark, "utf8") === stamp(space.dir, folder, said, about)) return false;
+  if (failed_on.get(name) === stamp(space.dir, folder, said, about)) return false;
 
   const mndsite = await space.engine();
+  if (files_of(cards_in(folder, said)).length && !existsSync(join(mndsite, "scripts/system.js"))) throw new Error(`Its cards need a newer MndSite than the one in ${mndsite}. Update it, or name another with MNDSITE`);
   const from = Date.now();
   // An app the site holds is built into its assets by the project's own script
   const scripts = existsSync(join(folder, "package.json")) ? JSON.parse(readFileSync(join(folder, "package.json"), "utf8")).scripts ?? {} : {};
@@ -118,11 +138,13 @@ async function build_site(space, site, { fresh, look }) {
     else say(`${name}: its app is left as it was. To build it, run npm install in ${folder}`);
   }
   const made = stamp(space.dir, folder, said, about);
-  const paths = Object.fromEntries(Object.entries(PATHS).map(([key, usual]) => [key, (said[key] ?? usual) === "none" ? "none" : resolve(folder, said[key] ?? usual)]));
+  failed_on.set(name, made);
+  const paths = Object.fromEntries(Object.entries(PATHS).map(([key, usual]) => [key, (said[key] ?? usual) === "none" ? "none" : said[key] === null ? null : resolve(folder, said[key] ?? usual)]));
+  if (said.content === null) mkdirSync(paths.content = join(work, "docs"), { recursive: true });
   const map = said.theme?.colormap;
   const colormap = map && map !== "none" && (typeof map === "string" ? resolve(folder, map) : { ...map, file: resolve(folder, map.file) });
   const config = {
-    ...said, ...paths, title: site.title ?? said.title, network: "/",
+    ...said, ...paths, cards: cards_in(folder, said), title: site.title ?? said.title, network: "/",
     ...(site.description && { description: site.description }),
     search: said.search === "none" || said.search === false ? "none" : undefined,
     rss: said.rss ? { site_url: site.address } : undefined,
@@ -133,12 +155,17 @@ async function build_site(space, site, { fresh, look }) {
   writeFileSync(file, JSON.stringify(config, null, 1));   // JSON is YAML
   const next = join(work, "out");
   rmSync(next, { recursive: true, force: true });
+  // What the cards need is said by itself, without the rest of the build's output
+  const { system } = cards_in(folder, said) === join(folder, "cards") ? cards.system_in(folder, kit) : {};
+  const wrong = system?.notes.filter((n) => n.level === "error") ?? [];
+  if (system?.cards.length && wrong.length) throw new Error(`Its cards need a change first:\n${wrong.map((n) => `  ${kit.noted({ ...n, file: n.file && `cards/${n.file}` })}`).join("\n")}`);
   await command(process.execPath, [join(mndsite, "scripts/cli.js"), "build", "--config", file, "--output", next], { env: { ...process.env, BASE_PATH: home ? "" : `/${name}`, NEXT_TELEMETRY_DISABLED: "1" } });
   // Swapped in whole, so a reader never meets half a site
   mkdirSync(dirname(out), { recursive: true });
   rmSync(out, { recursive: true, force: true });
   renameSync(next, out);
   writeFileSync(mark, made);
+  failed_on.delete(name);
   say(`built ${name} in ${Math.round((Date.now() - from) / 1000)}s`);
   return true;
 }
@@ -183,7 +210,7 @@ function init(to = ".") {
     }
   };
   copy("");
-  console.log(`\n  Next:\n${to === "." ? "" : `    cd ${relative(process.cwd(), dir) || basename(dir)}\n`}    npm install\n    npm start\n`);
+  console.log(`\n  Write your cards in cards/, one file each. An agent can do it: it reads AGENTS.md.\n\n  Next:\n${to === "." ? "" : `    cd ${relative(process.cwd(), dir) || basename(dir)}\n`}    npm install\n    npm start\n`);
 }
 
 const MINE = {
@@ -191,6 +218,12 @@ const MINE = {
   start: ["[--fresh]", "Build what changed, then serve the whole space"],
   dev: ["", "The same, and build again whenever a file changes"],
   build: ["[--fresh]", "Build the sites without serving them"],
+  card: ['"<name>" [--description …]', "Make a system card"],
+  check: ["[--json]", "Check the cards, and say what to fix"],
+  deck: ["", "Draft the presentation, to change it by hand"],
+  looks: ["", "List the colors and icons a card can have"],
+  relations: ["[names]", "List how cards can relate, or choose which are used"],
+  guide: ["", "Show how to write cards, for a person or an agent"],
 };
 
 async function main([name, ...rest]) {
@@ -205,8 +238,19 @@ async function main([name, ...rest]) {
     return;
   }
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: {
-    dir: { type: "string", default: "." }, port: { type: "string" }, fresh: { type: "boolean" }, built: { type: "boolean" } } });
+    dir: { type: "string", default: "." }, port: { type: "string" }, fresh: { type: "boolean" }, built: { type: "boolean" }, ...cards.OPTIONS } });
   if (name === "init") return init(positionals[0]);
+  if (name === "guide") return cards.guide();
+  if (name === "relations") return cards.relations(positionals, values, values.dir, kit);
+  if (name === "looks") return cards.looks(values, kit);
+  if (name === "card") return cards.make(positionals.join(" "), values, values.dir, kit);
+  if (name === "deck") return cards.draft(values, values.dir, kit);
+  if (name === "check") {
+    const listed = existsSync(join(values.dir, "mnd.yaml")) ? load_config(values.dir).sites.filter((s) => s.folder).map((s) => ({ name: s.name, dir: s.folder })) : [];
+    const here = resolve(values.dir);
+    if (!cards.check([...(listed.some((p) => p.dir === here) ? [] : [{ name: basename(here), dir: here }]), ...listed], values, kit, engine_here(here))) process.exitCode = 1;
+    return;
+  }
   if (!existsSync(join(values.dir, "mnd.yaml"))) throw new Error("There is no mnd.yaml in this folder. Start a space with: mnd init");
   if (name === "build") return void await build(values.dir, { ...values, strict: true });
   let served;

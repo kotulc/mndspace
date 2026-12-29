@@ -24,7 +24,7 @@ stage:
 mnd is a family of open-source tools for understanding complex systems. Model one, present it,
 publish it. Everything you write stays plain text.
 
-[See the projects](/projects/) [How they fit together](/how-it-fits/)
+[See the gallery](/projects/) [How they fit together](/concepts/)
 
 ```section
 shape: loose
@@ -80,12 +80,38 @@ the page. The output is static files that any host can serve.
 shape: page
 ```
 
+## MndFeed finds it again
+
+Sites that join a network stay where they are, and keep their owners. One search covers them all, one feed
+says what is new, and one diagram shows how they relate.
+
+[About mndfeed](/projects/mndfeed/) [Add your site](/network/join/) [GitHub](https://github.com/kotulc/mndfeed)
+
+```section
+shape: model
+nodes:
+  Your site: [0, 0]
+  A project: [0, 1]
+  A study: [0, 2]
+  Index: [1, 1]
+  Search: [2, 0]
+  Feed: [2, 1]
+  Diagram: [2, 2]
+edges:
+  - Your site -> Index
+  - A project -> Index
+  - A study -> Index
+  - Index -> Search
+  - Index -> Feed
+  - Index -> Diagram
+```
+
 ## They share one space
 
 The same blocks made every drawing on the way down. The tools work like that too: each stands alone,
 and what you make in one carries into the next.
 
-[How they fit together](/how-it-fits/) [How this page was made](/this-site/how-it-was-made/)
+[How they fit together](/concepts/) [How this page was made](/this-site/how-it-was-made/)
 
 ```section
 shape: pixels

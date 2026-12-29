@@ -1,0 +1,24 @@
+# How every card, line, deck and page in this space looks. All of it is optional.
+#   a color:  cyan, red, purple, yellow, green, pink, blue, orange, or an exact one: hue 200
+#   an icon:  npm run mnd looks   lists them
+
+# What gives a card its color: type, tag, card (each its own) or none
+color by: card
+
+# One card's own color, icon, or both, by its name. This wins over the types and tags below
+cards:
+  MndSpace: green
+  MndFeed: cyan
+  MndFlow: red
+  MndMap: purple
+  MndSite: yellow
+
+tags:
+  visual: purple
+  network: cyan
+  publishing: green
+
+# What a card shows under its name and icon. Its page and the side panel always show everything
+show: [type, status, description, tags, parts]
+
+# How cards relate, and in what colors, is in relations.md

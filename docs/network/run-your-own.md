@@ -21,6 +21,11 @@ npm start
 Open `http://localhost:4200`. The first start also shows a **key**, which signs you in to manage the space at
 `http://localhost:4200/-/admin`.
 
+## Say how it works
+
+The new folder has three starter [system cards](/network/system-cards/) in `cards/`. Change them to your own, and the diagram,
+the presentation and the pages follow.
+
 ## Add projects
 
 ```bash
@@ -28,13 +33,15 @@ npm run mnd add ../my-project                    # a folder on this machine
 npm run mnd add https://example.org/my-project/  # a site that is already online
 ```
 
-A folder can be an MndSite project, a folder of Markdown, or a site that is already built. The list is in `mnd.yaml`,
+A folder can be an MndSite project, a folder of Markdown, a folder with only a `cards` folder in it, or a
+site that is already built. The list is in `mnd.yaml`,
 which you can also edit by hand.
 
 | Command | Does |
 |---|---|
 | `npm start` | Builds what changed and serves the space |
 | `npm run dev` | The same, and builds again when you change a file |
+| `npm run mnd check` | Checks every card, and says what to fix |
 | `npm run mnd list` | Shows every site and who is waiting to join |
 | `npm run mnd approve <name>` | Lets a waiting site in |
 | `npm run mnd remove <name>` | Takes a site out |

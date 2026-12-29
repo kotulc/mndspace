@@ -10,7 +10,7 @@
 
 .home {
   --display: "Archivo Display", var(--mnd-sans);
-  --gutter: max(1.5rem, (100vw - 80rem) / 2);
+  --gutter: var(--frame-inset, 1.5rem);   /* the site's own edges: styles/frame.css in mndsite */
   --bar: var(--nextra-navbar-height, 4rem);
   color: var(--mnd-ink);
   font-size: 1.0625rem;

@@ -5,11 +5,13 @@ description: Everything I make, in one place
 
 content: ./docs
 output: ./dist
+cards: { from: ./cards, name: Introduction }
 
 display:
   crumbs: false
   ribbon:
     - { title: Home, url: / }
+    - { title: Overview, url: /system/, pages: [system, components] }
     - { title: Charts, url: /charts/ }
     - { title: Updates, url: /updates/ }
 

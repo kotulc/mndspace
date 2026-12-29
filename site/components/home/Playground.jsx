@@ -47,7 +47,7 @@ export default function Playground({ src, start = 1 }) {
           spellCheck="false" autoCapitalize="off" autoCorrect="off" aria-describedby="deck-problems" />
         <p id="deck-problems" role="status" className={css.problems}>{problems[0]}</p>
       </div>
-      <div className={`site-deck ${css.player}`}>{deck && <Player deck={deck} start={start} embed />}</div>
+      <div className={`site-deck ${css.player}`}>{deck && <Player deck={deck} start={start} playing={false} embed />}</div>
     </div>
   )
 }

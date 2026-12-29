@@ -17,7 +17,7 @@ Everything you read on this site is Markdown, and most of what you see can be ch
 | Words, sections and shapes on the home page | `docs/index.md` and `docs/_parts/` |
 | Colors, corners, starting theme, navbar | `mndsite.yaml` |
 | The deck people can edit | `docs/_assets/decks/thought.md` |
-| Projects, studies and blog | The files in those folders of `docs/` |
+| Applications, studies and posts | The files in `docs/projects/`, `docs/studies/` and `docs/blog/` |
 
 ## Sections [#sections]
 
@@ -124,8 +124,10 @@ the theme picker all follow. Quote colors that start with `#`. You can set `grou
 - **A blog post** is a file in `docs/blog/` with a `title`, a `description` and a `date`.
 - **A study** is a file in `docs/studies/` with a `title`, a `description` and a `cover` image kept
   in `docs/_assets/gallery/`. A page in `docs/projects/` joins the home page's pictures when it has a `cover`.
-- **The stages** on the Projects and Studies pages are the `stage` blocks in each folder's `index.md`.
-- **The order** of pages in a folder is `nav_order` in `mndsite.yaml`.
+- **The gallery** is `docs/projects/index.md`, with a `stage` block for the applications and one for the studies.
+- **The groups** in the ribbon are `display.ribbon` in `mndsite.yaml`. The list beside a page shows its own group. `pages` puts
+  pages from any folder in one, as **Gallery** and **Docs** do.
+- **The order** of pages in a folder is `nav_order` in the same file.
 - `status: draft` keeps any page unpublished.
 
 ## When something is wrong [#problems]

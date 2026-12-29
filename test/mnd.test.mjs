@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const MND = fileURLToPath(new URL("../bin/mnd.mjs", import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), "mnd-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
+const tried = (cwd, ...args) => spawnSync(process.execPath, [MND, ...args], { cwd, encoding: "utf8" });
 const mnd = (cwd, ...args) => execFileSync(process.execPath, [MND, ...args], { cwd, encoding: "utf8" });
 
 
@@ -49,4 +50,49 @@ test("a mistake is told in words", () => {
   assert.equal(failed.status, 1);
   assert.equal(failed.stderr.trim(), "There is no mnd.yaml in this folder. Start a space with: mnd init");
   assert.equal(spawnSync(process.execPath, [MND, "nonsense"], { cwd: dir }).status, 1);
+});
+
+test("the starter cards need nothing fixed", () => {
+  mnd(dir, "init", "fresh");
+  const got = JSON.parse(mnd(join(dir, "fresh"), "check", "--json"));
+  assert.deepEqual([got.ok, got.errors, got.advice], [true, [], []]);
+  assert.match(mnd(join(dir, "fresh"), "check"), /3 cards, 3 lines between them\. Ready to publish/);
+  assert.match(mnd(dir, "guide"), /^# Writing system cards/);
+});
+
+test("relations are listed, picked from the common ones, and added to", () => {
+  const at = join(dir, "related");
+  mkdirSync(at);
+  assert.match(mnd(at, "relations"), /no relations\.md here[\s\S]*depends on/);
+  mnd(at, "relations", "embeds, watches over");
+  const file = readFileSync(join(at, "cards/relations.md"), "utf8");
+  assert.match(file, /## embeds\n\ndescription: Shows[^\n]*\ncolor: purple[\s\S]*## watches over/);
+  // What its author wrote stays, and one already there is not added twice
+  writeFileSync(join(at, "cards/relations.md"), file.replace("Say what it means, in one sentence", "Keeps an eye on it"));
+  const got = JSON.parse(mnd(at, "relations", "embeds, builds", "--json"));
+  assert.deepEqual(got.relations.map((r) => [r.name, r.text]), [["embeds", "Shows or holds the other inside itself"], ["watches over", "Keeps an eye on it"], ["builds", "Makes the other, or what it is made of"]]);
+});
+
+test("a card is made from the command line, checked at once, and a slip is caught", () => {
+  const at = join(dir, "made");
+  mkdirSync(at);
+  assert.match(tried(at, "check").stderr, /There are no cards yet\. Make one with/);
+  mnd(at, "card", "Order Desk", "--description", "Takes orders.", "--outputs", "orders", "--in", "Shop", "--uses", "Bank", "--uses", "Mail");
+  assert.equal(readFileSync(join(at, "cards/order-desk.md"), "utf8"), "# Order Desk\n\ndescription: Takes orders.\noutputs: orders\nuses: Bank, Mail\npart of: Shop\n");
+  assert.match(tried(at, "card", "Order Desk").stderr, /already\. Edit it/);
+  const failed = tried(at, "check", "--json");
+  assert.equal(failed.status, 1);
+  assert.match(JSON.parse(failed.stdout).errors[0].text, /part of "Shop", and there is no such card/);
+  mnd(at, "card", "Shop", "--description", "Sells.");
+  const got = JSON.parse(mnd(at, "check", "--json"));
+  assert.deepEqual(got.cards.map((c) => [c.id, c.in]), [["order-desk", "shop"], ["shop", undefined]]);
+  assert.deepEqual(got.outside, ["Bank", "Mail"]);
+});
+
+test("a deck is drafted once, and kept", () => {
+  const at = join(dir, "made");
+  mnd(at, "deck");
+  assert.match(readFileSync(join(at, "cards/deck.md"), "utf8"), /layout: links/);
+  assert.match(tried(at, "deck").stderr, /already/);
+  assert.equal(JSON.parse(mnd(at, "check", "--json")).cards.length, 2);
 });

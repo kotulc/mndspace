@@ -2,10 +2,10 @@
 
 Each tool runs in the browser, on its own site. Two research projects publish their studies with them too.
 
-[See the projects](/projects/) [See the studies](/studies/)
+[See the gallery](/projects/) [See the studies](/projects/#studies)
 
 ```section
 kind: gallery
 folder: /projects/
-limit: 3
+limit: 4
 ```

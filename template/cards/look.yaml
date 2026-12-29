@@ -1,0 +1,18 @@
+# The look of your cards, in every diagram, presentation and page. All of it is optional.
+#   color by: type, tag, card or none
+#   colors:   cyan, red, purple, yellow, green, pink, blue, orange
+#   icons:    npm run mnd looks
+color by: type
+
+types:
+  person: orange person
+  website: cyan web
+  service: blue bolt
+  store: green database
+
+# One card's own look, by its name:
+# cards:
+#   Checkout: green store
+
+# What a card shows under its name and icon: any of type, status, description, tags, parts
+# show: [type, description]
