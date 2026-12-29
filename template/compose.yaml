@@ -1,0 +1,12 @@
+# docker compose up --build -d
+services:
+  space:
+    build: .
+    ports: ["4200:4200"]
+    volumes: ["data:/data"]
+    environment:
+      # Your public address, once you have one. Others join by naming it
+      MND_URL: ${MND_URL:-http://localhost:4200}
+    restart: unless-stopped
+volumes:
+  data:

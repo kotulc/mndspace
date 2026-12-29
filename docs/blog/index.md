@@ -1,7 +1,7 @@
 ---
-title: All posts
-folder_title: Blog
-description: Notes on building the mnd projects
+title: Everything new
+folder_title: Feed
+description: Notes on building mndspace, and what changed on every site in it
 ---
 
-# Blog
+# Feed

@@ -1,0 +1,17 @@
+# Your space. Every setting: https://github.com/kotulc/mndfeed/blob/main/docs/settings.md
+title: My space
+description: Everything I make, in one place
+
+# The site at the front: this folder's docs/
+home: .
+
+# Your projects. Each is a folder on this machine, or the address of a site that is already online.
+# Add one with: npm run mnd add ../my-project
+#          or: npm run mnd add https://example.org/my-project/
+projects: []
+
+# Who else may join: approve (you say yes to each), open (anyone who names this space), or closed
+join: approve
+
+# Who may read it: public, or private (only people with the reader key)
+access: public

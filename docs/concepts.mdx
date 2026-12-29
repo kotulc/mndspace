@@ -1,0 +1,57 @@
+---
+title: Concepts
+description: What goes into mndspace, what each component passes on, and what comes out
+---
+
+# Concepts
+
+import Deck from '@site/Deck'
+
+You bring three things: a config, docs and assets. MndSpace turns them into published sites, and brings those sites
+together in one search and one feed.
+
+```cards
+show: flow
+title: How mndspace works
+```
+
+This drawing is made from the [system cards](/system/). Each card says what goes in and what comes out. Where one card's
+output has the same name as another's input, the two are joined.
+
+## The steps
+
+| Step | Component | Takes | Gives |
+|---|---|---|---|
+| Draw | [MndFlow](/projects/mndflow/) | Docs (system cards and models), config (colors and icons) | Diagrams |
+| Tell | [MndMap](/projects/mndmap/) | Docs (pages and system cards) | Presentations |
+| Publish | [MndSite](/projects/mndsite/) | Docs, assets, config, diagrams, presentations | Published sites |
+| Gather | [MndFeed](/projects/mndfeed/) | Published sites, config (which sites are members) | Project activity, search results |
+
+MndSpace holds all four. Its own site is published the same way as every other, and its [feed](/blog/) shows what the
+other sites publish.
+
+## What passes between them
+
+| From | To | What moves | As |
+|---|---|---|---|
+| You | All of them | System cards | `cards/*.md` |
+| MndFlow | MndMap and MndSite | The cards, joined into one system | `system.json` |
+| MndMap | MndSite | A presentation, played in a page | A Markdown deck |
+| MndSite | MndFeed | What a site holds, and where | `mnd.json` |
+| MndFeed | MndSpace | Search results, project activity, every site's system | `/api/search`, `/api/activity`, `/api/system` |
+
+## What they agree on
+
+- **Text and files.** Models, decks and pages are files you can read, compare and keep in Git.
+- **Each works alone.** Only a network needs a server, and it is a small one.
+- **One look.** A block, a slide and a page's card share one design, so a drawing looks at home in each tool.
+- **Movement explains.** Things move to show where they went.
+
+## One idea, carried along
+
+<Deck src="/_assets/decks/suite.md" />
+
+## What they make
+
+The [studies](/studies) are two research projects that publish with mndsite, each with its own dashboards.
+This site is a third example. [How it was made](/this-site/how-it-was-made) goes through it.

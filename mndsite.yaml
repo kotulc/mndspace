@@ -7,19 +7,23 @@ repo_url: https://github.com/kotulc/mndspace
 
 content: ./docs
 output: ./dist
+cards: { from: ./cards, name: Introduction }
 components: ./site/components
 assets: ./site/assets
 
 nav_order:
-  "": [projects, how-it-fits, studies, blog, this-site]
-  projects: [mndflow, mndmap, mndsite]
+  "": [system, components, projects, studies, concepts, docs, network, blog, this-site]
+  projects: [mndflow, mndmap, mndsite, mndfeed]
+  docs: [mndflow, mndmap, mndsite, mndfeed, model-arlu, drl-similarity]
+  network: [system-cards, join, run-your-own]
   studies: [model-arlu, drl-similarity]
   this-site: [configure, how-it-was-made]
 
-# The blog: every dated page under blog/
+# The feed: every dated page under blog/, and what is new on the network's other sites
 feed:
   path: /blog/
   include: [blog/]
+  network: true
 rss:
   site_url: https://mndspace.io/
 
@@ -28,15 +32,16 @@ display:
   header: [date, facets]
   ribbon:
     - { title: About, url: / }
-    - { title: Projects, url: /projects/ }
-    - { title: Studies, url: /studies/ }
-    - { title: Docs, url: /how-it-fits/ }
-    - { title: Blog, url: /blog/ }
+    - { title: Overview, url: /system/, pages: [system, components] }
+    # The tools and the studies, on one page
+    - { title: Gallery, url: /projects/, pages: [projects, studies] }
+    # A group's pages can be listed, wherever they are kept
+    - { title: Docs, url: /concepts/, pages: [concepts, docs, network, this-site] }
+    - { title: Feed, url: /blog/ }
   navbar:
-    - browse
-    - feed
-    - github
     - theme
+    - github
+    - feed
 
 theme:
   default: dark

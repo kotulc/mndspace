@@ -1,5 +1,5 @@
 ---
-title: drl-similarity
+title: DRL-Similarity
 description: What does a Frogger agent learn to see as its play improves?
 cover:
   url: /_assets/gallery/drl-similarity.jpg
@@ -10,7 +10,7 @@ related:
     url: https://kotulc.github.io/drl-similarity/
 ---
 
-# drl-similarity
+# DRL-Similarity
 
 **drl-similarity studies how an agent's inner picture of a game changes as it gets better at playing.**
 It replays the same short clips of Atari Frogger through checkpoints of one training run and compares

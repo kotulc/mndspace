@@ -1,0 +1,12 @@
+# Render (render.com): New > Blueprint, and choose this repository.
+services:
+  - type: web
+    name: my-space
+    runtime: docker
+    plan: starter            # the smallest plan with a disk, which keeps who joined between versions
+    healthCheckPath: /health
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      # Sign in at /-/admin with this. Render shows it under Environment
+      - { key: MND_ADMIN_KEY, generateValue: true }
+      - { key: MND_READER_KEY, generateValue: true }

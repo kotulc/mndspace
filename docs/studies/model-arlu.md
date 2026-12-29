@@ -1,5 +1,5 @@
 ---
-title: model-arlu
+title: Model-ARLU
 description: How far can one kind of node get by learning only from its own error?
 cover:
   url: /_assets/gallery/model-arlu.jpg
@@ -10,7 +10,7 @@ related:
     url: https://kotulc.github.io/model-arlu/
 ---
 
-# model-arlu
+# Model-ARLU
 
 ```stack
 deck: /_assets/decks/model-arlu.deck.yaml

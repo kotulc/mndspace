@@ -1,0 +1,25 @@
+# The look of your home page, shared with every project folder in the space.
+# Every setting: https://kotulc.github.io/mndsite/configuration/
+title: My space
+description: Everything I make, in one place
+
+content: ./docs
+output: ./dist
+cards: { from: ./cards, name: Introduction }
+
+display:
+  crumbs: false
+  ribbon:
+    - { title: Home, url: / }
+    - { title: Overview, url: /system/, pages: [system, components] }
+    - { title: Charts, url: /charts/ }
+    - { title: Updates, url: /updates/ }
+
+feed:
+  path: /updates/
+  include: [updates/]
+
+theme:
+  default: dark
+  navbar: background
+  footer: background

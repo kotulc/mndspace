@@ -1,0 +1,19 @@
+# The MndSpace network: this site, the projects and the studies, under one search.
+# npm run space builds the folders and serves it all at http://localhost:4200
+title: MndSpace
+description: Tools that turn a complex system into a model, a presentation and a site
+
+home: .
+
+# Each folder is used where it is on this machine; elsewhere, the live site is
+projects:
+  - { at: ../mndflow, live: https://kotulc.github.io/mndflow/ }
+  - { at: ../mndmap, live: https://kotulc.github.io/mndmap/ }
+  - https://kotulc.github.io/mndsite/
+studies:
+  - https://kotulc.github.io/model-arlu/
+  - https://kotulc.github.io/drl-similarity/
+
+join: approve
+# Sites under this address are yours, so they join without waiting
+trust: https://kotulc.github.io/

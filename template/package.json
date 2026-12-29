@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "description": "A space: one home and one search for all your projects",
+  "scripts": {
+    "start": "mnd start",
+    "dev": "mnd dev",
+    "mnd": "mnd"
+  },
+  "dependencies": {
+    "mndspace": "github:kotulc/mndspace"
+  }
+}
