@@ -1,0 +1,76 @@
+---
+title: Diagrams
+description: Seven drawings of one set of cards
+---
+
+import Tour from '@site/tour/Tour'
+
+# Diagrams
+
+Nobody draws these. They follow from <a href="/_assets/tour/shop.md">eight short cards</a> about a made-up shop. A `cards` block on any page names the one to show.
+
+<Tour show="cards" cards="/_assets/tour/shop.md">
+
+## Flow
+
+What goes in, what each part passes on, and what comes out.
+
+```yaml filename="cards"
+show: flow
+```
+
+## Links
+
+How the parts relate.
+
+```yaml filename="cards"
+show: links
+```
+
+## Around
+
+One card, and everything it works with.
+
+```yaml filename="cards"
+show: around
+of: Checkout
+```
+
+## Map
+
+What holds what, larger where there is more.
+
+```yaml filename="cards"
+show: map
+```
+
+## Board
+
+The cards in columns, by `status`, `type` or `tag`.
+
+```yaml filename="cards"
+show: board
+by: status
+```
+
+## Compare
+
+A few cards, asked the same questions.
+
+```yaml filename="cards"
+show: compare
+cards: [Checkout, Payments, Warehouse]
+```
+
+## Profile
+
+All that one card says.
+
+```yaml filename="cards"
+show: profile
+cards: [Checkout]
+```
+
+</Tour>
+
+[System cards](/configure/system-cards/) says how to write your own.

@@ -1,0 +1,66 @@
+---
+title: Colors
+description: Color by type, tag or card, and icons
+---
+
+import Tour from '@site/tour/Tour'
+
+# Colors
+
+`look.yaml`, beside the cards, sets how they look in every diagram, deck and page.
+
+<Tour show="cards" cards="/_assets/tour/shop.md">
+
+## By card
+
+Each card has a color of its own.
+
+```yaml filename="look.yaml"
+color by: card
+```
+
+## By type
+
+Cards of one type share a color.
+
+```yaml filename="look.yaml"
+color by: type
+```
+
+## By tag
+
+A color for each tag you name.
+
+```yaml filename="look.yaml"
+color by: tag
+tags:
+  money: purple
+  goods: orange
+  customer: cyan
+```
+
+## None
+
+No colors, for when they would say nothing.
+
+```yaml filename="look.yaml"
+color by: none
+```
+
+## One by one
+
+A color, an icon or both, for a whole type or for one card. `hue` gives an exact color. A card's own setting wins.
+
+```yaml filename="look.yaml"
+color by: type
+types:
+  service: blue
+  database: hue 150
+cards:
+  Warehouse: orange truck
+  Payments: red lock
+```
+
+</Tour>
+
+`npm run mnd looks` lists every color and icon.

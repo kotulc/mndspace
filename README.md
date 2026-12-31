@@ -18,14 +18,14 @@ npm run preview    # serve dist/
 ## Edit it
 
 The words, sections, shapes and colors are all text. The full guide is
-[docs/this-site/configure.md](docs/this-site/configure.md).
+[docs/customize/settings.md](docs/customize/settings.md).
 
 | To change | Edit |
 |---|---|
 | The home page's sections, their order and shapes | `docs/index.md`, `docs/_parts/` |
 | Colors, corners, starting theme, navbar, page order | `mndsite.yaml` |
 | The deck visitors can edit | `docs/_assets/decks/thought.md` |
-| A project, study or post | A Markdown file in `docs/projects/`, `docs/studies/` or `docs/blog/` |
+| A project, study or post | A Markdown file in `docs/projects/` or `docs/blog/` |
 
 On the home page each `##` is a section, and a fenced block holds its settings:
 
@@ -47,7 +47,7 @@ A mistake stops the build and names the section it is in.
 
 ## How it works
 
-[docs/this-site/how-it-was-made.md](docs/this-site/how-it-was-made.md) tells the whole story. In the code:
+[docs/advanced/how-it-was-made.md](docs/advanced/how-it-was-made.md) tells the whole story. In the code:
 
 | Path | Holds |
 |---|---|

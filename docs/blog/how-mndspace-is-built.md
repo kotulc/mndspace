@@ -22,13 +22,13 @@ a slide, a page and, last, the mnd mark. No block is added or removed along the 
 a shape has no use for them.
 
 The idea comes from mndmap, where a block that stays between two slides moves to its new place. The home
-page applies it to the whole story. [How it was made](/this-site/how-it-was-made) explains the drawing,
+page applies it to the whole story. [How it was made](/advanced/how-it-was-made) explains the drawing,
 including the first version that looked like confetti.
 
 ## A page you can edit as text
 
 The home page is a Markdown file. Each heading starts a section, and a few lines of settings say which shape
-the blocks should take. You can even draw a shape by typing it. [Configure it](/this-site/configure) lists
+the blocks should take. You can even draw a shape by typing it. [Configure it](/customize/settings) lists
 everything that can change.
 
 Visitors can edit something too. Further down is a text box beside a deck, and mndmap reads the text again as

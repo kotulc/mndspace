@@ -1,0 +1,159 @@
+---
+title: Evidence
+description: Plots from a table, and pictures with notes
+---
+
+import Tour from '@site/tour/Tour'
+
+# Evidence
+
+A `plot` draws the table in its section. A `figure` shows the picture in its section. The page keeps both for its readers.
+
+<Tour show="slides">
+
+## Line
+
+The usual plot when the first column is numbers or dates.
+
+````md
+## When links mislead
+
+Sorting papers, as random links are added.
+
+```mndmap
+layout: plot
+label: Papers sorted right
+```
+
+| Random links for each real one | Every link the same | By shared words |
+|---|---|---|
+| 0 | 0.788 | 0.691 |
+| 1 | 0.624 | 0.686 |
+| 2 | 0.539 | 0.689 |
+| 4 | 0.372 | 0.673 |
+````
+
+## Bars
+
+The usual plot when the first column is names.
+
+````md
+## What each part is for
+
+How far a score falls without it.
+
+```mndmap
+layout: plot
+label: Score lost
+```
+
+| Part | Score lost |
+|---|---|
+| Copies | 0.50 |
+| Match | 0.49 |
+| Telling and doubt | 0.36 |
+| More rounds | 0.26 |
+````
+
+## Scatter
+
+Dots alone. `y` picks the columns to draw.
+
+````md
+## When links mislead
+
+Each mean, as a dot.
+
+```mndmap
+layout: plot
+kind: scatter
+y: [By shared words]
+range: [0.6, 0.8]
+```
+
+| Random links for each real one | Every link the same | By shared words |
+|---|---|---|
+| 0 | 0.788 | 0.691 |
+| 1 | 0.624 | 0.686 |
+| 2 | 0.539 | 0.689 |
+| 4 | 0.372 | 0.673 |
+````
+
+## Rules
+
+A value to compare with.
+
+````md
+## When links mislead
+
+Below the line, links do harm.
+
+```mndmap
+layout: plot
+label: Papers sorted right
+rules:
+  - { at: 0.59, label: Using no links }
+```
+
+| Random links for each real one | Every link the same | By shared words |
+|---|---|---|
+| 0 | 0.788 | 0.691 |
+| 1 | 0.624 | 0.686 |
+| 2 | 0.539 | 0.689 |
+| 4 | 0.372 | 0.673 |
+````
+
+## A step at a time
+
+`show` draws a line in, and `mark` picks a line or a row out.
+
+````md
+## When links mislead
+
+Trusting every link is best while all are true.
+
+```mndmap
+layout: plot
+label: Papers sorted right
+builds:
+  - show: [by-shared-words]
+    text: Weighing links by shared words holds up.
+  - mark: [2]
+    text: With two random links for each real one, it is 0.15 ahead.
+```
+
+| Random links for each real one | Every link the same | By shared words |
+|---|---|---|
+| 0 | 0.788 | 0.691 |
+| 1 | 0.624 | 0.686 |
+| 2 | 0.539 | 0.689 |
+| 4 | 0.372 | 0.673 |
+````
+
+## Figure
+
+Notes on a picture. `at` is a place on it, in hundredths across and down.
+
+````md
+## Around the player
+
+One bar, the slides, and the one picked.
+
+![The player with a deck open](../decks/mndmap/player.png)
+
+```mndmap
+layout: figure
+notes:
+  - { at: [20, 10.5], label: The deck's name }
+  - { at: [10, 26], label: Every slide }
+  - { at: [45, 41], label: The slide picked }
+builds:
+  - show: [1]
+  - show: [2]
+  - show: [3]
+```
+````
+
+</Tour>
+
+The numbers are from [Model-ARLU](https://github.com/kotulc/model-arlu): accuracy on the Cora papers, the mean of four runs, and what recall, look-ups and mazes lose without a part.

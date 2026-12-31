@@ -19,6 +19,6 @@ tags:
   publishing: green
 
 # What a card shows under its name and icon. Its page and the side panel always show everything
-show: [type, status, description, tags, parts]
+show: [type, description, tags, parts]
 
 # How cards relate, and in what colors, is in relations.md

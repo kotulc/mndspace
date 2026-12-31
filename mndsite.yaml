@@ -7,17 +7,32 @@ repo_url: https://github.com/kotulc/mndspace
 
 content: ./docs
 output: ./dist
-cards: { from: ./cards, name: Introduction }
+# The diagrams are explored in MndFlow, which is an app and a site of its own
+cards: { from: ./cards, explorer: "https://kotulc.github.io/mndflow/" }
 components: ./site/components
 assets: ./site/assets
 
 nav_order:
-  "": [system, components, projects, studies, concepts, docs, network, blog, this-site]
+  "": [tour, get-started, configure, customize, advanced, projects, gallery, blog]
+  tour: [mndspace, mndmap, mndflow]
+  tour/mndspace: [scenes, sections, showcase, colors, feed]
+  tour/mndmap: [arrangements, drawings, motion, evidence, on-a-page]
+  tour/mndflow: [diagrams, colors, card-faces, relations, app]
+  get-started: [concepts, network]
+  configure: [system-cards, join]
+  customize: [this-site, settings]
+  advanced: [run-your-own, on-github-pages, how-it-was-made]
   projects: [mndflow, mndmap, mndsite, mndfeed]
-  docs: [mndflow, mndmap, mndsite, mndfeed, model-arlu, drl-similarity]
-  network: [system-cards, join, run-your-own]
-  studies: [model-arlu, drl-similarity]
-  this-site: [configure, how-it-was-made]
+
+# The studies are in a network of their own now: https://kotulc.github.io/
+moved:
+  /system/explore/: https://kotulc.github.io/mndflow/
+  /projects/model-arlu/: https://kotulc.github.io/projects/model-arlu/
+  /studies/model-arlu/: https://kotulc.github.io/projects/model-arlu/
+  /docs/model-arlu/: https://kotulc.github.io/projects/model-arlu/
+  /projects/drl-similarity/: https://kotulc.github.io/projects/drl-similarity/
+  /studies/drl-similarity/: https://kotulc.github.io/projects/drl-similarity/
+  /docs/drl-similarity/: https://kotulc.github.io/projects/drl-similarity/
 
 # The feed: every dated page under blog/, and what is new on the network's other sites
 feed:
@@ -28,20 +43,19 @@ rss:
   site_url: https://mndspace.io/
 
 display:
-  crumbs: false
   header: [date, facets]
   ribbon:
     - { title: About, url: / }
-    - { title: Overview, url: /system/, pages: [system, components] }
-    # The tools and the studies, on one page
-    - { title: Gallery, url: /projects/, pages: [projects, studies] }
-    # A group's pages can be listed, wherever they are kept
-    - { title: Docs, url: /concepts/, pages: [concepts, docs, network, this-site] }
+    - { title: Tour, url: /tour/ }
+    # The tools, and sites made with them, on one page
+    - { title: Gallery, url: /gallery/ }
+    - { title: Docs, url: /get-started/concepts/, pages: all }
     - { title: Feed, url: /blog/ }
   navbar:
-    - theme
     - github
+    - { title: Docs, url: /get-started/concepts/, icon: docs }
     - feed
+    - theme
 
 theme:
   default: dark

@@ -1,0 +1,75 @@
+---
+title: Feed
+description: News, projects and charts from every site
+---
+
+import Tour from '@site/tour/Tour'
+
+# Feed
+
+A `network` block lists what is on every site that joined, on any page. It asks when a reader opens the page, so it is never out of date.
+
+<Tour>
+
+## News
+
+What each site added, changed or posted.
+
+```network source
+title: What's new
+show: activity
+limit: 5
+```
+
+## Projects
+
+The sites themselves. `kind` keeps to a `project`, a `study` or a `site`.
+
+```network source
+title: Projects
+show: projects
+kind: project
+```
+
+## Charts
+
+Decks that sites show. With `play`, a page of your own site plays them.
+
+```network source
+title: Charts
+show: charts
+limit: 6
+```
+
+## The Feed page
+
+A site has a [Feed](/blog/) of its own. It picks the folders, and `network` adds news from the other sites.
+
+```yaml filename="mndsite.yaml"
+feed:
+  path: /blog/
+  include: [blog/]
+  network: true
+rss:
+  site_url: https://mndspace.io/     # writes rss.xml and feed.json
+```
+
+## A post
+
+Any page with a `date` in those folders. A `cover` gives its card a picture.
+
+```md filename="docs/blog/hello.md"
+---
+title: Hello
+description: The first post
+date: 2026-12-29
+tags: [news]
+cover:
+  url: /_assets/hello.jpg
+  alt: What it shows
+---
+```
+
+</Tour>
+
+A site joins with one line: [Add your site](/configure/join/).

@@ -1,0 +1,76 @@
+---
+title: Colors
+description: Themes, accents, surfaces and corners
+---
+
+import Tour from '@site/tour/Tour'
+
+# Colors
+
+`theme` in `mndsite.yaml` colors the pages, the decks and the diagrams at once. While a step is open, this whole page wears it.
+
+<Tour show="tokens">
+
+## As it is
+
+This site's own settings. Change the theme with the button in the bar at the top, and each step follows.
+
+```yaml
+theme:
+  default: dark              # dark, light, modern or neo
+```
+
+## Accent
+
+Links, buttons, and whatever is picked.
+
+```yaml
+theme:
+  tokens:
+    all: { accent: "#e0669b", accent-strong: "#c94f86" }
+```
+
+## Surfaces
+
+The page, and what sits a step off it. Borders and fills are worked out from these.
+
+```yaml
+theme:
+  tokens:
+    dark: { ground: "#10151f", surface: "#182031" }
+    light: { ground: "#fbf8f1", surface: "#f3eee2" }
+    modern: { ground: "#10151f", surface: "#182031" }
+    neo: { ground: "#10151f", surface: "#182031" }
+```
+
+## Corners
+
+Three sizes: for chips, for cards, and for large frames.
+
+```yaml
+theme:
+  tokens:
+    all: { radius-sm: 8px, radius: 14px, radius-lg: 20px }
+```
+
+## Identity
+
+The eight colors that tell cards apart, in every diagram and deck.
+
+```yaml
+theme:
+  tokens:
+    all:
+      id-1: "#5b8def"
+      id-2: "#7a7ff0"
+      id-3: "#9a72e6"
+      id-4: "#b868d2"
+      id-5: "#cf63b4"
+      id-6: "#dc6692"
+      id-7: "#df7170"
+      id-8: "#d98352"
+```
+
+</Tour>
+
+MndSite has [named accents, fonts and colormaps](https://kotulc.github.io/mndsite/configure/configuration/#theme) too.

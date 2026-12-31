@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const MND = fileURLToPath(new URL("../bin/mnd.mjs", import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), "mnd-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
+const drawer = [process.env.MNDSITE, fileURLToPath(new URL("../../mndsite", import.meta.url))].find((at) => at && existsSync(join(at, "node_modules/mndmap/dist/lib/mndmap.js")));
 const tried = (cwd, ...args) => spawnSync(process.execPath, [MND, ...args], { cwd, encoding: "utf8" });
 const mnd = (cwd, ...args) => execFileSync(process.execPath, [MND, ...args], { cwd, encoding: "utf8" });
 
@@ -52,6 +53,21 @@ test("a mistake is told in words", () => {
   assert.equal(spawnSync(process.execPath, [MND, "nonsense"], { cwd: dir }).status, 1);
 });
 
+test("a network is written as files, for a host with no server", { skip: !drawer && "needs a MndSite with its packages" }, () => {
+  const at = join(dir, "files");
+  mkdirSync(join(at, "docs"), { recursive: true });
+  writeFileSync(join(at, "mnd.yaml"), "title: Mine\nhome: { at: ., name: me }\n");
+  writeFileSync(join(at, "mndsite.yaml"), "title: Me\n");
+  writeFileSync(join(at, "docs/index.md"), "# Me\n\nA sentence about herons.\n");
+  assert.match(tried(at, "publish").stderr, /needs "url"/);
+  writeFileSync(join(at, "mnd.yaml"), "title: Mine\nurl: https://me.example.org/\nhome: { at: ., name: me }\n");
+  mnd(at, "publish", "--out", "out");
+  const found = JSON.parse(readFileSync(join(at, "out/api/search"), "utf8"));
+  assert.equal(found.all, true);
+  assert.match(JSON.stringify(found.results), /me\.example\.org.*herons/);
+  assert.ok(existsSync(join(at, "out/index.html")));
+});
+
 test("the starter cards need nothing fixed", () => {
   mnd(dir, "init", "fresh");
   const got = JSON.parse(mnd(join(dir, "fresh"), "check", "--json"));
@@ -89,10 +105,31 @@ test("a card is made from the command line, checked at once, and a slip is caugh
   assert.deepEqual(got.outside, ["Bank", "Mail"]);
 });
 
+test("the system is read as data, whole or a card at a time", () => {
+  const at = join(dir, "made");
+  mnd(at, "card", "Packing", "--description", "Packs them.", "--inputs", "orders", "--in", "Shop");
+  const all = JSON.parse(mnd(at, "read"));
+  assert.deepEqual([all.cards.length, all.flow], [5, [{ from: "order-desk", to: "packing", passes: "orders" }]]);
+  const one = JSON.parse(mnd(at, "read", "order desk"));
+  assert.deepEqual([one.card.outputs, one.card.in, one.next.map((c) => c.id).sort()], [["orders"], "shop", ["bank", "mail", "packing", "shop"]]);
+  assert.match(tried(at, "read", "Nobody").stderr, /no card called "Nobody"\. There are Order Desk, Packing, Shop/);
+});
+
+test("a diagram is saved as a picture that stands alone", { skip: !drawer && "needs a MndSite with its packages" }, () => {
+  const at = join(dir, "made");
+  assert.match(mnd(at, "draw"), /Drew the flow of made in made-flow\.svg/);
+  const svg = readFileSync(join(at, "made-flow.svg"), "utf8");
+  assert.match(svg, /^<svg [^>]*--mm-ink:#[\s\S]*Order Desk[\s\S]*Packing[\s\S]*<\/svg>\n$/);
+  assert.deepEqual(JSON.parse(mnd(at, "draw", "Shop", "--view", "map", "--theme", "dark", "--out", "a/b.svg", "--json")), { file: "a/b.svg", view: "map", card: "shop" });
+  assert.match(tried(at, "draw", "--view", "connections").stderr, /Say whose connections/);
+  assert.match(tried(at, "draw", "Packing", "--view", "map").stderr, /holds no other cards/);
+  assert.match(tried(at, "draw", "--view", "cloud").stderr, /--view is one of flow, relations, connections, map/);
+});
+
 test("a deck is drafted once, and kept", () => {
   const at = join(dir, "made");
   mnd(at, "deck");
-  assert.match(readFileSync(join(at, "cards/deck.md"), "utf8"), /layout: links/);
+  assert.match(readFileSync(join(at, "docs/_assets/system.md"), "utf8"), /system: \.\.\/system\.json[\s\S]*layout: links/);
   assert.match(tried(at, "deck").stderr, /already/);
-  assert.equal(JSON.parse(mnd(at, "check", "--json")).cards.length, 2);
+  assert.equal(JSON.parse(mnd(at, "check", "--json")).cards.length, 3);
 });

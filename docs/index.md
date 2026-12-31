@@ -24,7 +24,7 @@ stage:
 mnd is a family of open-source tools for understanding complex systems. Model one, present it,
 publish it. Everything you write stays plain text.
 
-[See the gallery](/projects/) [How they fit together](/concepts/)
+[See the gallery](/gallery/) [How they fit together](/get-started/concepts/)
 
 ```section
 shape: loose
@@ -32,8 +32,8 @@ shape: loose
 
 ## MndFlow draws the system
 
-Say what the parts are and how they relate. mndflow lays them out, and you look at the same model
-from any side. It is all JSON, so an agent can build a model that you explore.
+Say what the parts are and how they relate, in a card for each. MndFlow works out the diagrams, and you walk from
+part to part and from one diagram to the next.
 
 [About mndflow](/projects/mndflow/) [GitHub](https://github.com/kotulc/mndflow)
 
@@ -85,14 +85,14 @@ shape: page
 Sites that join a network stay where they are, and keep their owners. One search covers them all, one feed
 says what is new, and one diagram shows how they relate.
 
-[About mndfeed](/projects/mndfeed/) [Add your site](/network/join/) [GitHub](https://github.com/kotulc/mndfeed)
+[About mndfeed](/projects/mndfeed/) [Add your site](/configure/join/) [GitHub](https://github.com/kotulc/mndfeed)
 
 ```section
 shape: model
 nodes:
   Your site: [0, 0]
   A project: [0, 1]
-  A study: [0, 2]
+  A shop: [0, 2]
   Index: [1, 1]
   Search: [2, 0]
   Feed: [2, 1]
@@ -100,7 +100,7 @@ nodes:
 edges:
   - Your site -> Index
   - A project -> Index
-  - A study -> Index
+  - A shop -> Index
   - Index -> Search
   - Index -> Feed
   - Index -> Diagram
@@ -111,7 +111,7 @@ edges:
 The same blocks made every drawing on the way down. The tools work like that too: each stands alone,
 and what you make in one carries into the next.
 
-[How they fit together](/concepts/) [How this page was made](/this-site/how-it-was-made/)
+[How they fit together](/get-started/concepts/) [How this page was made](/advanced/how-it-was-made/)
 
 ```section
 shape: pixels
@@ -119,8 +119,8 @@ pixels: |
   XX.....XX
   XXX...XXX
   XXXX.XXXX
-  XX.X*X.XX
-  XX..*..XX
+  XX.XXX.XX
+  XX..X..XX
   XX.....XX
   XX.....XX
   XX.....XX

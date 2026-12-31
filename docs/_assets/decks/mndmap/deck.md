@@ -174,7 +174,7 @@ builds:
 One file, wherever your readers are.
 
 ```mndmap
-link: { title: Open the player, url: "https://kotulc.github.io/mndmap/play/" }
+link: { title: Open MndMap, url: "https://kotulc.github.io/mndmap/" }
 nodes:
   - { id: page, label: Your page, role: folder, icon: content_text, colour: 1 }
   - { id: player, label: The player, colour: 5, body: "In a browser, nothing to install" }

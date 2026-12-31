@@ -1,0 +1,232 @@
+---
+title: Arrangements
+description: Nine ways to lay out the same kind of cards
+---
+
+import Tour from '@site/tour/Tour'
+
+# Arrangements
+
+A slide lists cards and names a `layout`. The first five steps use the same four card files, and change little but that one word.
+
+<Tour show="slides">
+
+## Grid
+
+Things of equal rank.
+
+````md
+## A day at the bakery
+
+Four jobs, none above another.
+
+```mndmap
+layout: grid
+cards: [forecast, bake, sell, count]
+```
+````
+
+## Steps
+
+Things in an order.
+
+````md
+## A day at the bakery
+
+Four jobs, one after the other.
+
+```mndmap
+layout: steps
+cards: [forecast, bake, sell, count]
+```
+````
+
+## Cycle
+
+Steps that lead back to the first. It takes three to eight cards.
+
+````md
+## A day at the bakery
+
+What is counted sets the next forecast.
+
+```mndmap
+layout: cycle
+cards: [forecast, bake, sell, count]
+```
+````
+
+## Layers
+
+Things that rest on each other, the first on top.
+
+````md
+## A day at the bakery
+
+Each rests on the one under it.
+
+```mndmap
+layout: layers
+cards: [forecast, bake, sell, count]
+```
+````
+
+## Compare
+
+The same questions asked of each. The rows are the `##` sections the cards share.
+
+````md
+## A day at the bakery
+
+What each needs, and what can go wrong.
+
+```mndmap
+layout: compare
+cards: [forecast, bake, sell, count]
+```
+````
+
+## Timeline
+
+Things at their times. Each name opens with one.
+
+````md
+## Eight weeks
+
+Start to end.
+
+```mndmap
+layout: timeline
+```
+
+### Week 1: Count
+
+A sheet of paper by the till.
+
+### Week 4: Second bake
+
+Half in the morning, half at noon.
+
+### Week 8: Forecast
+
+A spreadsheet, not a guess.
+````
+
+## Matrix
+
+Cards as columns, and what you ask of them as rows. A short list becomes chips.
+
+````md
+## What each step takes
+
+A blank is worth a question too.
+
+```mndmap
+layout: matrix
+rows: [Needs, Risk, Makes]
+```
+
+### :green: Forecast
+
+#### Needs
+
+- Sales sheet
+- Weather
+
+#### Risk
+
+A bad guess wastes flour.
+
+#### Makes
+
+- Bake list
+
+### :red: Bake
+
+#### Needs
+
+- Bake list
+- Flour
+- Oven
+
+#### Makes
+
+- Bread
+
+### :blue: Sell
+
+#### Needs
+
+- Bread
+
+#### Risk
+
+A queue at noon.
+
+#### Makes
+
+- Sales sheet
+````
+
+## Quadrants
+
+Four parts, by two questions: a matrix with `axes`.
+
+````md
+## Which ideas come first
+
+What each saves, against the work it takes.
+
+```mndmap
+layout: matrix
+axes:
+  across: [Little work, Much work]
+  up: [Saves little, Saves much]
+```
+
+### :green: Do now
+
+Count at closing
+
+### :blue: Plan for
+
+A forecast
+
+### Maybe
+
+Smaller loaves
+
+### :red: Leave
+
+New ovens
+````
+
+## Numbers
+
+A figure each. Those in one unit get bars.
+
+````md
+## A week's bread
+
+Before anything changed.
+
+```mndmap
+layout: numbers
+```
+
+### Baked
+
+**1,200 kg**
+
+### Sold
+
+**960 kg**
+
+### Thrown away
+
+**240 kg**
+````
+
+</Tour>
+
+The bakery is made up. [Cards and visuals](https://kotulc.github.io/mndmap/configure/visuals/) has the rest.

@@ -1,0 +1,78 @@
+---
+title: Relations
+description: The lines between cards, in your own words
+---
+
+import Tour from '@site/tour/Tour'
+
+# Relations
+
+`relations.md`, beside the cards, defines how they may relate. Each heading is a relation, and a card uses it as a line, such as `depends on: Payments`.
+
+<Tour show="cards" cards="/_assets/tour/shop.md">
+
+## Without a file
+
+A standard set, with the usual words and colors.
+
+```yaml filename="cards"
+show: links
+```
+
+## Your own
+
+Name them, say what each means, and pick a color.
+
+```md filename="relations.md"
+# Relations
+
+## depends on
+
+description: Cannot do its work without the other.
+color: red
+
+## uses
+
+description: Reads or writes it, and can wait.
+color: cyan
+```
+
+## Other words
+
+`also` gathers different words under one relation.
+
+```md filename="relations.md"
+# Relations
+
+## needs
+
+description: Stops when the other stops.
+color: purple
+also: uses, depends on
+```
+
+## Found, not said
+
+`found in` draws lines no card had to state, here from inputs and outputs.
+
+```md filename="relations.md"
+# Relations
+
+## depends on
+
+color: red
+
+## uses
+
+color: cyan
+
+## passes work to
+
+description: Its output is what the other takes in.
+color: green
+found in: inputs and outputs
+```
+
+</Tour>
+
+`npm run mnd relations` lists common ones to start from.
