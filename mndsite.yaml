@@ -11,6 +11,7 @@ output: ./dist
 cards: { from: ./cards, explorer: "https://kotulc.github.io/mndflow/" }
 components: ./site/components
 assets: ./site/assets
+styles: ./site/styles    # The front page's headings
 
 nav_order:
   "": [tour, get-started, configure, customize, advanced, projects, gallery, blog]

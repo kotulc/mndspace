@@ -35,10 +35,10 @@ On the home page each `##` is a section, and a fenced block holds its settings:
 A few words beside it.
 
 ```section
-shape: pixels
-pixels: |
+show: pixels
+drawing: |
   X.X
-  .*.
+  .9.
   X.X
 ```
 ````
@@ -51,10 +51,8 @@ A mistake stops the build and names the section it is in.
 
 | Path | Holds |
 |---|---|
-| `site/components/home/Landing.jsx` | Draws the Markdown sections; the kinds of band |
-| `site/components/home/Voyage.jsx` | The canvas: scroll position to blocks, edges and frames |
-| `site/components/home/formations.js` | Where every block stands in each shape |
-| `site/components/home/` | Also the editable deck (`Playground`), `Themes`, `Posts` and the styles |
+| `site/components/home/` | The editable deck (`Playground`), `Themes`, `Posts` and their styles |
+| `site/styles/` | The front page's headings |
 | `site/components/gallery/` | Pages with a `cover`, as pictures |
 | `site/components/Deck.jsx` | An mndmap deck in a page |
 

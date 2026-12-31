@@ -15,7 +15,7 @@ set of blocks in every frame, and your scroll position tells it which shape they
 
 ## Blocks that keep their identity [#identity]
 
-There are 48 blocks. Block 12 on the first screen is still block 12 in the last one. Each shape is a function
+There is one set of blocks. Block 12 on the first screen is still block 12 in the last one. Each shape is a function
 that answers one question for every block: where do you stand, how big are you, how bright?
 
 That is why the movement makes sense to the eye. A block isn't faded out and replaced by another. It goes
@@ -42,7 +42,7 @@ The blocks were fine; the rules they followed were wrong. These replaced them:
 |---|---|
 | Tilted, rounded squares | Square corners, never rotated |
 | Placed anywhere | Placed on a 24-pixel lattice |
-| Four bright colors | Shades of the text color, and one accent |
+| Four bright colors | Shades of one accent |
 | Drifting on curves | Stepping one cell at a time |
 | Flying in arcs | Moving along one axis, then the other |
 
@@ -53,12 +53,12 @@ Lines follow the same rules, so they turn at right angles like the traces on a c
 1. The home page is [a Markdown file](https://github.com/kotulc/mndspace/blob/main/docs/index.md). Each
    section carries a few lines of settings.
 2. [mndsite](/projects/mndsite) splits it at the headings and hands each section's words and settings to a
-   component.
-3. Sections with a shape share one canvas. The others become ordinary bands.
+   template.
+3. The template decides how you go from one section to the next. The bar at the foot of the page changes it, with the same words.
 4. The words are real HTML in the exported page, so search engines and screen readers get all of them.
 
-The drawing itself needs no animation library. It is under 700 lines of JavaScript in
-[two files](https://github.com/kotulc/mndspace/tree/main/site/components/home).
+The drawing itself needs no animation library. It began here, and is now part of MndSite, so any site can have a page like it.
+[Landing pages](https://kotulc.github.io/mndsite/customize/landing/) lists every setting.
 
 ## The smaller touches [#touches]
 

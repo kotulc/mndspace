@@ -1,121 +1,11 @@
-/* The home page. Colours are the suite's --mnd-* tokens, so every theme carries over; the display
-   face is Archivo, whose width axis lets the headline open out as it arrives. */
-@font-face {
-  font-family: "Archivo Display";
-  src: url("./archivo.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
-
+/* What stands under the words of the front page's wide sections. Colours are the suite's --mnd-* tokens, so every theme carries over. */
 .home {
-  --display: "Archivo Display", var(--mnd-sans);
-  --gutter: var(--frame-inset, 1.5rem);   /* the site's own edges: styles/frame.css in mndsite */
-  --bar: var(--nextra-navbar-height, 4rem);
   color: var(--mnd-ink);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
 
-.home :is(h1, h2) {
-  font-family: var(--display);
-  font-weight: 760;
-  font-stretch: 112%;
-  letter-spacing: -.025em;
-  text-wrap: balance;
-}
-
-.band h2 { scroll-margin-top: 3rem; }
-.home h2 { font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem); line-height: 1.08; }
-
-/* The stage stays; the steps scroll over it */
-.voyage { position: relative; }
-.stage { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); }
-.alone, .alone .stage { position: relative; top: 0; height: 100%; }
-.stage canvas { display: block; width: 100%; height: 100%; }
-.pause { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; pointer-events: auto; }
-.steps { position: relative; margin-top: calc(-100svh + var(--bar)); pointer-events: none; }
-
-.step {
-  display: flex;
-  align-items: center;
-  min-height: 150svh;
-  padding-inline: var(--gutter);
-}
-
-.step:first-child { min-height: calc(100svh - var(--bar)); }
-.step:last-child { min-height: 130svh; }
-.step > * { pointer-events: auto; }
-
-.hero { width: min(100%, 42rem); padding-block: 3rem; }
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(2.6rem, 1.1rem + 5.4vw, 5.5rem);
-  font-weight: 820;
-  max-width: 9.5em;
-  line-height: .98;
-  letter-spacing: -.04em;
-}
-
-.hero p { max-width: 34rem; margin-top: 1.75rem; color: var(--mnd-dim); font-size: 1.1875rem; }
-
-/* A link in a sentence, and a paragraph of nothing but links (Landing.jsx): a row of them; in the
-   opening, of buttons */
-.home p:not(.links) > a { color: var(--mnd-accent); text-decoration: underline; text-underline-offset: .2em; }
-
-.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.hero .links { gap: .75rem; }
-
-.hero .links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding-inline: 1.25rem;
-  border: 1px solid var(--mnd-stroke);
-  border-radius: var(--mnd-radius);
-  background: var(--mnd-ground);
-  color: var(--mnd-ink);
-  font-size: 1rem;
-  font-weight: 600;
-  transition: background .15s, border-color .15s;
-}
-
-.hero .links a:hover { background: var(--mnd-raised); }
-.hero .links a:first-child { border-color: var(--mnd-ink); background: var(--mnd-ink); color: var(--mnd-ground); }
-.hero .links a:first-child:hover { border-color: var(--mnd-accent-strong); background: var(--mnd-accent-strong); }
-
-.words { width: min(100%, 27rem); }
-.words p { margin-top: 1rem; color: var(--mnd-dim); }
-
-:is(.words, .lead) .links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  color: var(--mnd-accent);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: .25em;
-  transition: text-decoration-color .15s;
-}
-
-:is(.words, .lead) .links a:hover { text-decoration-color: currentColor; }
-
 .home :is(a, button, textarea):focus-visible { outline: 2px solid var(--mnd-accent); outline-offset: 3px; border-radius: var(--mnd-radius-sm); }
-
-/* The bands under the stage */
-.band {
-  position: relative;
-  padding: clamp(4rem, 9vw, 7.5rem) var(--gutter);
-  border-top: 1px solid var(--mnd-line);
-  background: var(--mnd-ground);
-}
-
-.lead { margin-bottom: 2.5rem; }
-.lead:last-child { margin-bottom: 0; }
-.lead p { max-width: 38rem; margin-top: 1rem; color: var(--mnd-dim); }
-.lead :is(ul, ol) { margin: 1rem 0 0 1.25rem; color: var(--mnd-dim); list-style: revert; }
 
 .playground { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem; height: 34rem; }
 .waiting { height: 34rem; }
@@ -162,16 +52,6 @@
 .problems:empty { display: none; }
 .playground .player { height: 100%; max-height: none; margin: 0; aspect-ratio: auto; }
 
-/* A table in a band: rows told apart by a rule, the first column naming each */
-.lead:has(table) { max-width: none; }
-.lead table { display: block; width: 100%; margin-top: 2.5rem; border-bottom: 1px solid var(--mnd-line); }
-.lead thead:not(:has(th:not(:empty))) { display: none; }
-.lead :is(tbody, thead) { display: block; }
-.lead tr { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 11rem) minmax(0, 1fr); gap: .25rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--mnd-line); }
-.lead :is(td, th) { padding: 0; color: var(--mnd-dim); text-align: start; }
-.lead :is(td, th):first-child { color: var(--mnd-ink); font-weight: 600; }
-.lead td a { color: var(--mnd-accent); font-weight: 600; }
-
 /* The themes, each button a small picture of its own */
 .themes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .themes > p { flex-basis: 100%; color: var(--mnd-dim); }
@@ -209,32 +89,15 @@
 
 .posts li:last-child a { border-bottom: 1px solid var(--mnd-line); }
 .posts time { grid-row: span 2; color: var(--mnd-dim); }
-.posts strong { font-family: var(--display); font-size: 1.375rem; font-stretch: 108%; line-height: 1.25; transition: color .15s; }
+.posts strong { font-family: var(--landing-face); font-size: 1.375rem; font-stretch: 108%; line-height: 1.25; transition: color .15s; }
 .posts a:hover strong { color: var(--mnd-accent); }
 .posts span { color: var(--mnd-dim); }
 
-/* Upright: the drawing above, the words under it, on their own ground as they pass over it */
 @media (max-width: 899px) {
-  .pause { top: .5rem; right: .5rem; bottom: auto; background: var(--mnd-ground); }
-  .step { align-items: center; }
-  .step:first-child { padding-top: 24svh; }
-  .hero { padding-block: 0; }
-  .hero p { margin-top: 1.25rem; font-size: 1.0625rem; }
-  .words { width: 100%; max-width: 36rem; margin-inline: auto; padding: 1.25rem; border: 1px solid var(--mnd-line); border-radius: var(--mnd-radius-lg); background: var(--mnd-ground); }
   .playground { grid-template-columns: minmax(0, 1fr); height: auto; }
   .editor { height: 24rem; }
   .playground .player { height: 28rem; }
   .waiting { height: 53rem; }
-  .lead tr, .posts a { grid-template-columns: minmax(0, 1fr); }
+  .posts a { grid-template-columns: minmax(0, 1fr); }
   .posts time { grid-row: auto; }
-}
-
-/* The headline opens from narrow to wide, once */
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 { animation: open .9s cubic-bezier(.2, .8, .2, 1) both; }
-}
-
-@keyframes open {
-  from { font-stretch: 62%; font-weight: 300; }
-  to { font-stretch: 112%; font-weight: 820; }
 }

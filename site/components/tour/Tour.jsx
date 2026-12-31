@@ -5,7 +5,7 @@
  *   slides   a step's Markdown, played as a deck
  *   cards    the system cards of `cards` (a Markdown file), with the files a step gives in place of theirs,
  *            each fence named by `filename` (look.yaml, relations.md), drawn as the fence named `cards` says
- *   scenes   each step's YAML as a scene of the home page's stage, one becoming the next
+ *   scenes   each step's YAML as an illustration of the front page, one becoming the next
  *   tokens   the theme's tokens in a step's YAML, worn by the page while the step is open
  *   app      the diagram explorer, at the address a step gives
  *
@@ -14,7 +14,7 @@
 import { Children, isValidElement, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { load } from 'js-yaml'
-import Voyage from '../home/Voyage'
+import Scenes from '@mndsite/scenes'
 import css from './tour.module.css'
 
 // The player and what reads cards load after the page, in the browser alone
@@ -49,7 +49,7 @@ function steps_of(children) {
 
 function Live({ show, step, at, steps, cards }) {
   const scenes = useMemo(() => show === 'scenes' ? steps.map(s => ({ ...load(s.code[0].text), title: s.name })) : null, [show])
-  if (show === 'scenes') return <Voyage scenes={scenes} at={at} />
+  if (show === 'scenes') return <Scenes scenes={scenes} at={at} look="lines" />
   if (show === 'tokens') return <Worn text={step.code[0]?.text ?? ''} />
   if (show === 'app') return <Explorer at={step.code[0].text.trim()} />
   return <Played key={step.id} step={step} cards={show === 'cards' ? cards : undefined} />
