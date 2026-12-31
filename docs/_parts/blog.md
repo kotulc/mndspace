@@ -2,8 +2,8 @@
 
 [All posts](/blog/)
 
+<Posts folder="/blog/" limit={3} />
+
 ```section
-kind: posts
-folder: /blog/
-limit: 3
+wide: true
 ```

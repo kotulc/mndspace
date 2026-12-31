@@ -1,0 +1,17 @@
+/* The front page's headings are in Archivo, whose width can be animated: the first opens from narrow to wide, once */
+@font-face {
+  font-family: "Archivo Display";
+  src: url("./archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root { --landing-face: "Archivo Display", var(--mnd-sans); }
+[data-template] :is(h1, h2) { font-stretch: 112%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-template] h1 { animation: open .9s cubic-bezier(.2, .8, .2, 1) both; }
+}
+
+@keyframes open { from { font-stretch: 62%; font-weight: 300; } }

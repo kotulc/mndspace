@@ -32,9 +32,6 @@
 
 .step > h2:first-child { margin-top: 1.25rem; padding: 0; border: 0; font-size: 1.375rem; }
 
-/* The home page's parts, which bring no space of their own */
-.part { margin-block: 1.25rem; }
-
 .sample { display: grid; grid-template-columns: minmax(0, 24rem); place-content: center; gap: 1.5rem; height: 100%; padding: 1.5rem; background: var(--mnd-ground); }
 .sample p { margin-top: .5rem; color: var(--mnd-dim); }
 .sample :global(.mnd-card) { padding: 1.25rem; }

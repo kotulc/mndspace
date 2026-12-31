@@ -1,7 +1,7 @@
 ---
 title: Configure it
 moved_from: /this-site/configure/
-description: Change the home page's words, sections, shapes and colors without touching code
+description: Change the home page's words, sections, drawings and colors without touching code
 tags: [configuration, markdown]
 related:
   - title: How it was made
@@ -15,7 +15,7 @@ Everything you read on this site is Markdown, and most of what you see can be ch
 
 | To change | Edit |
 |---|---|
-| Words, sections and shapes on the home page | `docs/index.md` and `docs/_parts/` |
+| Words, sections, drawings and motion of the home page | `docs/index.md` and `docs/_parts/` |
 | Colors, corners, starting theme, navbar | `mndsite.yaml` |
 | The deck people can edit | `docs/_assets/decks/thought.md` |
 | Applications and posts | The files in `docs/projects/` and `docs/blog/` |
@@ -32,7 +32,7 @@ Point it at a folder of Markdown and get a site.
 [About mndsite](/projects/mndsite/)
 
 ```section
-shape: page
+show: page
 ```
 ````
 
@@ -43,69 +43,36 @@ shape: page
 - **Make a row of links** by writing a paragraph that holds only links. In the opening section they become
   buttons, the first one filled.
 
-A section with a `shape` is a scene on the moving stage. Any other section is a plain band, and its `kind`
-adds something under the words.
+`show` names a drawing, and the settings beside it are that drawing's: a `flow` takes `nodes` and `edges`, a `chart` takes `bars`.
+[Scenes](/tour/mndspace/scenes/) steps through six of them, and [MndSite's docs](https://kotulc.github.io/mndsite/customize/landing/#illustrations) have all thirteen.
 
-[The tour](/tour/mndspace/sections/) shows each one.
+The last sections are `wide: true`. They stand still, under all that moves, and hold a table or a component:
 
-| `kind` | Shows | Settings |
+| Component | Shows | Settings |
 |---|---|---|
-| none | The words alone; a table becomes rows | |
-| `deck` | A deck beside its text, to edit | `deck`, `start` |
-| `gallery` | Pages with a `cover`, as pictures, from one folder or a list of them | `folder`, `limit` |
-| `posts` | A folder's latest dated pages | `folder`, `limit` |
-| `themes` | The theme picker | `label` |
+| `<Playground>` | A deck beside its text, to edit | `src`, `start` |
+| `<Gallery>` | Pages with a `cover`, as pictures, from one folder or a list of them | `folder`, `limit` |
+| `<Posts>` | A folder's latest dated pages | `folder`, `limit` |
+| `<Themes>` | The theme picker | `label` |
 
-## Shapes [#shapes]
+[Sections](/tour/mndspace/sections/) shows each one with its line. A file that uses one imports it at the top, as those in
+`docs/_parts/` do.
 
-[The tour](/tour/mndspace/scenes/) steps through them.
+## How it moves [#stage]
 
-| `shape` | Draws | Settings |
+These go under `landing` at the top of `docs/index.md`:
+
+| Key | Now | Changes |
 |---|---|---|
-| `loose` | Scattered blocks, thinning toward the words | |
-| `model` | Named cards joined by arrows | `nodes`, `edges`, `mark` |
-| `slide` | Up to four cards on a slide | `nodes`, `mark` |
-| `page` | A web page | |
-| `grid` | Blocks answering their neighbors | `columns` |
-| `pixels` | Anything you can type | `pixels`, `frame` |
+| `template` | `morph` | How a reader goes from one section to the next: `morph`, `thread`, `journey`, `map`, `matrix`, `depth`, `statement` or `notebook` |
+| `switch` | `true` | The bar at the foot of the page. A list, `[morph, notebook]`, offers only those, and `false` takes the bar away |
+| `colors` | `accent` | `accent`, `mono`, `identity`, `plasma`, `viridis`, `ember`, or a list of your own |
+| `look` | `lines` | `lines`: outlined cards, loose blocks with lines between them, and the accent for what is lit. `blocks`: all of it filled in the colors |
+| `backdrop` | `lattice` | `none`, `lattice`, `grid` or `field` |
+| `type` | `plain` | The headings: `plain` for this site's own face, `mono` or `serif` |
+| `pace` | `1` | How much scrolling a section takes, from `0.5` to `3` |
 
-A model gives each node a column and a row. Halves are fine:
-
-```yaml
-shape: model
-nodes:
-  Idea: [0, 0.5]
-  Draft: [1, 0]
-  Review: [1, 1]
-edges:
-  - Idea -> Draft
-  - Draft -> Review
-mark: Draft          # outlined in the accent
-```
-
-A name used in two scenes is the same block in both, so it moves from one place to the other.
-
-With `pixels` you draw in text. A dot is empty, `*` is in the accent, and any other character is a block:
-
-```yaml
-shape: pixels
-frame: false
-pixels: |
-  ..X..
-  .XXX.
-  XX*XX
-```
-
-## The stage [#stage]
-
-These go under `stage` at the top of `docs/index.md`:
-
-| Key | Default | Changes |
-|---|---|---|
-| `blocks` | `48` | How many blocks there are. Scenes that need more get them, up to 400 |
-| `palette` | `accent` | `accent` for one color, `identity` for the four hues of the diagrams |
-| `drift` | `true` | Whether loose blocks step about by themselves |
-| `lattice` | `true` | The crosses, and the cells that light up under the pointer |
+The quickest way to choose is on the page itself. Try things with the bar, open **Settings**, and copy the YAML it shows into the file.
 
 ## Colors [#colors]
 
@@ -143,11 +110,11 @@ the theme picker all follow. Quote colors that start with `#`. You can set `grou
 A mistake stops the build with the section's name in the message, so a broken page is never published:
 
 ```text
-the section 'mndflow draws the system': shape model edge 'Orders -> Shiping' names no node 'Shiping'
+index.md: 'MndFlow draws the system': a section block shows flow, which has the edge 'Orders -> Shiping', and no node 'Shiping'
 ```
 
 ## What still takes code [#code]
 
-- **A new shape** is one function in `site/components/home/formations.js`, added to its `SHAPES` list.
-- **A new kind of section** is one entry in `KINDS`, in `site/components/home/Landing.jsx`.
-- **Spacing and type** on the home page are in `site/components/home/home.module.css`.
+- **A new drawing or template** goes in MndSite, in `components/landing/`, so that every site has it.
+- **A new component** for a wide section goes in `site/components/`, and is imported by the page that uses it.
+- **The headings' face** is in `site/styles/landing.css`.

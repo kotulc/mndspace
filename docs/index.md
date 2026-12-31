@@ -2,7 +2,14 @@
 title: Home
 description: Open-source tools that turn a complex system into a model, a presentation and a site
 layout: landing
-sections: home/Landing
+landing:
+  template: morph      # morph, thread, journey, map, matrix, depth, statement or notebook
+  switch: true         # the bar at the foot, to try the others and the settings below; false takes it away
+  colors: accent       # accent, mono, identity, plasma, viridis, ember, or your own: ["#6a1b9a", "#f7b14a"]
+  look: lines          # lines, or blocks for ones filled in the colors
+  backdrop: lattice    # none, lattice, grid or field
+  type: plain          # plain, mono or serif
+  pace: 1              # how much scrolling a section takes: 0.5 quick, 3 slow
 
 # The sections of this file come first, then these files', in this order
 parts:
@@ -10,13 +17,6 @@ parts:
   - _parts/gallery.md
   - _parts/made.md
   - _parts/blog.md
-
-# The moving stage behind the sections that have a `shape`
-stage:
-  blocks: 48
-  palette: accent      # accent, or identity for the four hues of the diagrams
-  drift: true          # loose blocks step about by themselves
-  lattice: true        # the crosses, and the cells that light under the pointer
 ---
 
 # Space for a thought to take shape.
@@ -27,7 +27,7 @@ publish it. Everything you write stays plain text.
 [See the gallery](/gallery/) [How they fit together](/get-started/concepts/)
 
 ```section
-shape: loose
+show: loose
 ```
 
 ## MndFlow draws the system
@@ -38,7 +38,7 @@ part to part and from one diagram to the next.
 [About mndflow](/projects/mndflow/) [GitHub](https://github.com/kotulc/mndflow)
 
 ```section
-shape: model
+show: flow
 nodes:
   Customer: [0, 0]
   Gateway: [0, 1]
@@ -64,8 +64,8 @@ stays between slides moves to its new place, so nobody loses the thread.
 [About mndmap](/projects/mndmap/) [Edit a deck below](#try) [GitHub](https://github.com/kotulc/mndmap)
 
 ```section
-shape: slide
-nodes: [Customer, Gateway, Storefront]
+show: slide
+cards: [Customer, Gateway, Storefront]
 mark: Gateway
 ```
 
@@ -77,7 +77,7 @@ the page. The output is static files that any host can serve.
 [About mndsite](/projects/mndsite/) [GitHub](https://github.com/kotulc/mndsite)
 
 ```section
-shape: page
+show: page
 ```
 
 ## MndFeed finds it again
@@ -88,7 +88,7 @@ says what is new, and one diagram shows how they relate.
 [About mndfeed](/projects/mndfeed/) [Add your site](/configure/join/) [GitHub](https://github.com/kotulc/mndfeed)
 
 ```section
-shape: model
+show: flow
 nodes:
   Your site: [0, 0]
   A project: [0, 1]
@@ -114,8 +114,8 @@ and what you make in one carries into the next.
 [How they fit together](/get-started/concepts/) [How this page was made](/advanced/how-it-was-made/)
 
 ```section
-shape: pixels
-pixels: |
+show: pixels
+drawing: |
   XX.....XX
   XXX...XXX
   XXXX.XXXX

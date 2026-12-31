@@ -7,7 +7,7 @@ import Tour from '@site/tour/Tour'
 
 # Scenes
 
-A landing page's section can have a `shape`. As a reader scrolls, one set of blocks moves from each shape to the next. Here a step stands in for the scroll.
+A landing page's section says what it shows. As a reader scrolls, one set of blocks moves from each drawing to the next. Here a step stands in for the scroll.
 
 <Tour show="scenes">
 
@@ -16,15 +16,15 @@ A landing page's section can have a `shape`. As a reader scrolls, one set of blo
 Scattered blocks, for an opening. Some of them step about by themselves.
 
 ```yaml
-shape: loose
+show: loose
 ```
 
-## Model
+## Flow
 
 Named cards joined by arrows. Each has a column and a row, and halves are fine.
 
 ```yaml
-shape: model
+show: flow
 nodes:
   Customer: [0, 0]
   Gateway: [0, 1]
@@ -40,11 +40,11 @@ edges:
 
 ## Slide
 
-Up to four cards on a slide. A name used in two scenes is the same block in both, so it moves across.
+Up to four cards on a slide.
 
 ```yaml
-shape: slide
-nodes: [Customer, Gateway, Orders]
+show: slide
+cards: [Customer, Gateway, Orders]
 mark: Gateway
 ```
 
@@ -53,35 +53,35 @@ mark: Gateway
 A web page, with its sidebar and its contents.
 
 ```yaml
-shape: page
+show: page
 ```
 
-## Grid
+## Matrix
 
-Blocks that answer their neighbors.
+Cells of changing values, with the sum of each row and column.
 
 ```yaml
-shape: grid
-columns: 8
+show: matrix
+columns: 14
+rows: 9
 ```
 
 ## Pixels
 
-Anything you can type. A dot is empty, and `*` is in the accent.
+Anything you can type. A dot is empty, `0` to `9` is a fixed place along the colors, and any other letter keeps changing.
 
 ```yaml
-shape: pixels
-frame: false
-pixels: |
+show: pixels
+drawing: |
   ...X...
   ..XXX..
-  .XX*XX.
-  XX***XX
-  .XX*XX.
+  .XX9XX.
+  XX999XX
+  .XX9XX.
   ..XXX..
   ...X...
 ```
 
 </Tour>
 
-[Configure it](/customize/settings/#shapes) lists every setting, and the ones for the whole stage.
+MndSite has [seven more](https://kotulc.github.io/mndsite/customize/landing/#illustrations), with every setting.
