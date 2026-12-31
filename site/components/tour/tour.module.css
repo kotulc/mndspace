@@ -1,0 +1,51 @@
+/* A page of the tour: the steps' names, what the open one shows, then its words and its code. */
+.tour { margin-top: 1.5rem; scroll-margin-top: calc(var(--nextra-navbar-height, 4rem) + 4rem); }
+
+.bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+.names { display: flex; flex-wrap: wrap; gap: .25rem; }
+
+.names button {
+  min-height: 2rem;
+  padding: .25rem .75rem;
+  border-radius: var(--mnd-radius-sm);
+  background: var(--mnd-fill);
+  color: var(--mnd-dim);
+  font-size: .875rem;
+  transition: background .15s, color .15s;
+}
+
+.names button:hover { color: var(--mnd-ink); }
+.names button[aria-pressed="true"] { background: var(--mnd-ink); color: var(--mnd-ground); }
+
+.turn { display: flex; flex: none; align-items: center; gap: .25rem; color: var(--mnd-dim); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.turn span { min-width: 3rem; text-align: center; }
+.turn button { width: 2rem; height: 2rem; border-radius: var(--mnd-radius-sm); background: var(--mnd-fill); color: var(--mnd-ink); }
+.turn button:hover:not(:disabled) { background: var(--mnd-raised); }
+.turn button:disabled { opacity: .35; }
+.tour button:focus-visible { outline: 2px solid var(--mnd-accent); outline-offset: 2px; }
+
+/* One size for every step, so nothing under it moves */
+.live { position: relative; height: clamp(20rem, 58vh, 30rem); overflow: hidden; border: 1px solid var(--mnd-line); border-radius: var(--mnd-radius-lg); }
+.live[data-show="app"] { height: clamp(26rem, 68vh, 38rem); }
+.live iframe { display: block; width: 100%; height: 100%; border: 0; }
+.live :not(:modal) > :global(.mm-player) { --mm-ground: var(--mnd-ground); }
+
+.step > h2:first-child { margin-top: 1.25rem; padding: 0; border: 0; font-size: 1.375rem; }
+
+/* The home page's parts, which bring no space of their own */
+.part { margin-block: 1.25rem; }
+
+.sample { display: grid; grid-template-columns: minmax(0, 24rem); place-content: center; gap: 1.5rem; height: 100%; padding: 1.5rem; background: var(--mnd-ground); }
+.sample p { margin-top: .5rem; color: var(--mnd-dim); }
+.sample :global(.mnd-card) { padding: 1.25rem; }
+.sample a { color: var(--mnd-accent); text-decoration: underline; text-underline-offset: .2em; }
+.ids { display: flex; gap: .375rem; }
+.ids i { flex: 1; height: 1.75rem; border-radius: var(--mnd-radius-sm); }
+.press { display: flex; gap: .5rem; }
+.press button { min-height: 2.5rem; padding-inline: 1.25rem; border: 1px solid var(--mnd-stroke); border-radius: var(--mnd-radius); font-weight: 600; }
+.press .first { border-color: var(--mnd-accent); background: var(--mnd-accent); color: var(--mnd-ground); }
+
+@media (max-width: 639px) {
+  .bar { flex-direction: column-reverse; }
+  .live { height: 26rem; }
+}

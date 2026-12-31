@@ -7,6 +7,8 @@
  * Children are the scenes' words, in the order of `scenes`. The drawing is decoration: everything
  * it says, the words say. It rests off screen, in a hidden tab, when paused, and for a reader who
  * asks for less motion (shapes then change at once and nothing moves by itself).
+ *
+ * With `at`, a scene's place in `scenes`, it is a drawing alone that fills its holder, and goes to that scene.
  */
 import { Children, useEffect, useMemo, useRef, useState } from 'react'
 import { PITCH, drifts, formations, plan } from './formations'
@@ -86,19 +88,26 @@ function along(points, t) {
 }
 
 
-export default function Voyage({ scenes, options = {}, children }) {
+export default function Voyage({ scenes, options = {}, at: held, children }) {
   const { blocks: asked, palette: paint = 'accent', drift = true, lattice = true } = options
   const cast = useMemo(() => plan(scenes, asked), [scenes, asked])
   const host = useRef(null)
   const canvas = useRef(null)
   const still = useRef(false)
   const wake = useRef(() => {})
+  const alone = held !== undefined
+  const goal_at = useRef(held)
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     still.current = paused
     wake.current()
   }, [paused])
+
+  useEffect(() => {
+    goal_at.current = held
+    wake.current()
+  }, [held])
 
   useEffect(() => {
     const surface = canvas.current
@@ -110,7 +119,8 @@ export default function Voyage({ scenes, options = {}, children }) {
     let colours = palette(host.current)
     let width = 0
     let height = 0
-    let at = reached(steps)
+    const where = () => alone ? goal_at.current : reached(steps)
+    let at = where()
     let clock = 0
     let last = 0
     let frame = 0
@@ -124,7 +134,7 @@ export default function Voyage({ scenes, options = {}, children }) {
       surface.width = Math.round(width * ratio)
       surface.height = Math.round(height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      places = formations(cast, width, height)
+      places = formations(cast, width, height, alone)
       wake.current()
     }
 
@@ -286,8 +296,8 @@ export default function Voyage({ scenes, options = {}, children }) {
       const lapse = Math.min(now - last, 50)
       last = now
       if (!calm) clock += lapse
-      const goal = reached(steps)
-      at = calm ? (reduced.matches ? Math.round(goal) : goal) : at + (goal - at) * (1 - Math.exp(-lapse / 110))
+      const goal = where()
+      at = calm ? (reduced.matches ? Math.round(goal) : goal) : at + (goal - at) * (1 - Math.exp(-lapse / (alone ? 260 : 110)))
       if (Math.abs(goal - at) < .0005) at = goal
 
       const from = Math.max(0, Math.min(Math.floor(at), places.length - 2))
@@ -342,7 +352,7 @@ export default function Voyage({ scenes, options = {}, children }) {
   }, [cast, scenes, paint, drift, lattice])
 
   return (
-    <div ref={host} className={css.voyage}>
+    <div ref={host} className={`${css.voyage} ${alone ? css.alone : ''}`}>
       <div className={css.stage}>
         <canvas ref={canvas} aria-hidden="true" />
         <button type="button" className={`mnd-tool ${css.pause}`} aria-pressed={paused}
@@ -353,9 +363,9 @@ export default function Voyage({ scenes, options = {}, children }) {
           </svg>
         </button>
       </div>
-      <div className={css.steps}>
+      {!alone && <div className={css.steps}>
         {Children.map(children, step => <section data-step="" className={css.step}>{step}</section>)}
-      </div>
+      </div>}
     </div>
   )
 }

@@ -9,7 +9,7 @@ Write your own welcome here, in `docs/index.md`. The rest fills itself in.
 
 ## How it works
 
-This drawing is made from the cards in `cards/`. Press it to open it, or read [every card](/system/).
+This drawing is made from the cards in `cards/`. Press it to move around in it.
 
 ```cards
 show: links

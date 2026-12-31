@@ -1,0 +1,56 @@
+---
+title: Showcase
+description: Carousels of projects, and of a folder's pages
+---
+
+import Tour from '@site/tour/Tour'
+
+# Showcase
+
+A `stage` block shows projects or pages one at a time. Swipe, use the arrows, or press a neighbor to bring it on.
+
+<Tour>
+
+## A list
+
+Name each one, with a picture and a line.
+
+```stage source
+- title: MndFlow
+  text: Explore a system through its diagrams
+  image: /_assets/gallery/mndflow.jpg
+  learn: /projects/mndflow/
+- title: MndMap
+  text: Turn cards and pages into a presentation that moves
+  image: /_assets/gallery/mndmap.jpg
+  learn: /projects/mndmap/
+```
+
+## Buttons
+
+`open` leads to the app, `learn` to a page about it, and `docs` to its own docs. The picture opens the first one given.
+
+```stage source
+- title: MndMap
+  text: Three ways in
+  image: /_assets/gallery/mndmap.jpg
+  open: https://kotulc.github.io/mndmap/
+  learn: /projects/mndmap/
+  docs: https://kotulc.github.io/mndmap/
+- title: MndFeed
+  text: One way in
+  image: /_assets/gallery/mndfeed.jpg
+  learn: /projects/mndfeed/
+```
+
+## A folder
+
+Every page of a folder, each with its own `cover`, title and description. A new page joins by itself.
+
+```stage source
+pages: /docs/
+```
+
+</Tour>
+
+On a [landing page](/gallery/) a stage has the whole width.

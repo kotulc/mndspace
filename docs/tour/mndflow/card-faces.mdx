@@ -1,0 +1,92 @@
+---
+title: Card faces
+description: How much a card says in a drawing
+---
+
+import Tour from '@site/tour/Tour'
+
+# Card faces
+
+A card always shows its name and its icon. `show` in `look.yaml` adds the rest. A card's own page says everything, whatever you choose.
+
+<Tour show="cards" cards="/_assets/tour/shop.md">
+
+## Name alone
+
+For a large system, or a small screen.
+
+```yaml filename="look.yaml"
+color by: card
+show: []
+```
+
+```yaml filename="cards"
+show: grid
+```
+
+## Type and status
+
+What it is, and where its work stands.
+
+```yaml filename="look.yaml"
+color by: card
+show: [type, status]
+```
+
+```yaml filename="cards"
+show: grid
+```
+
+## Description
+
+What it does, in its own words.
+
+```yaml filename="look.yaml"
+color by: card
+show: [type, status, description]
+```
+
+```yaml filename="cards"
+show: grid
+```
+
+## Tags
+
+The words it is found by.
+
+```yaml filename="look.yaml"
+color by: card
+show: [type, status, tags]
+```
+
+```yaml filename="cards"
+show: grid
+```
+
+## Parts
+
+The cards inside it.
+
+```yaml filename="look.yaml"
+color by: card
+show: [type, parts]
+```
+
+```yaml filename="cards"
+show: links
+```
+
+## Everything
+
+For a few cards that have room.
+
+```yaml filename="look.yaml"
+color by: card
+show: [type, status, description, tags, parts]
+```
+
+```yaml filename="cards"
+show: grid
+```
+
+</Tour>

@@ -1,11 +1,11 @@
 ## See them at work [#gallery]
 
-Each tool runs in the browser, on its own site. Two research projects publish their studies with them too.
+Each tool runs in the browser, on its own site. Two older sites were converted to them, and are shown before and after.
 
-[See the gallery](/projects/) [See the studies](/projects/#studies)
+[See the gallery](/gallery/) [See the examples](/gallery/#examples)
 
 ```section
 kind: gallery
-folder: /projects/
+folder: /docs/
 limit: 4
 ```

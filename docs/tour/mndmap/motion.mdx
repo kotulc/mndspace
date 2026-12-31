@@ -1,0 +1,245 @@
+---
+title: Motion
+description: What appears, what lights up, and how slides change
+---
+
+import Tour from '@site/tour/Tour'
+
+# Motion
+
+`builds` tell a slide one point at a time. `transition` says how it gives way to the next. These play by themselves. Use the arrows on the slide to go at your own pace.
+
+<Tour show="slides">
+
+## Show
+
+What a build shows is hidden until then.
+
+````md
+## A sale
+
+It starts in the shop.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop }
+  - { id: bank, label: Bank }
+  - { id: van, label: Van }
+edges:
+  - { from: shop, to: bank }
+  - { from: shop, to: van }
+builds:
+  - show: [bank, shop->bank]
+    text: The bank is asked first.
+  - show: [van, shop->van]
+    text: Then the van is sent.
+```
+````
+
+## Mark
+
+Everything is there, and one thing is lit.
+
+````md
+## A sale
+
+Three parts.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop }
+  - { id: bank, label: Bank }
+  - { id: van, label: Van }
+edges:
+  - { from: shop, to: bank }
+  - { from: shop, to: van }
+builds:
+  - mark: [bank]
+    text: The bank can say no.
+  - mark: [van]
+    text: The van can be late.
+```
+````
+
+## Focus
+
+The camera goes closer.
+
+````md
+## A sale
+
+Six parts.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop }
+  - { id: till, label: Till }
+  - { id: bank, label: Bank }
+  - { id: store, label: Warehouse }
+  - { id: van, label: Van }
+  - { id: door, label: Front door }
+edges:
+  - { from: shop, to: till }
+  - { from: till, to: bank }
+  - { from: bank, to: store }
+  - { from: store, to: van }
+  - { from: van, to: door }
+builds:
+  - focus: [bank]
+    text: Closer to the bank.
+  - focus: [shop, till, bank, store, van, door]
+    text: And back to all of it.
+```
+````
+
+## Shift
+
+The usual way from slide to slide: the two pass as one strip.
+
+````md
+---
+title: A sale
+transition: shift
+---
+
+## Before
+
+The shop does it all.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: van, label: Van }]
+edges: [{ from: shop, to: van }]
+```
+
+## After
+
+A warehouse stands between them.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: hub, label: Warehouse }, { id: van, label: Van }]
+edges: [{ from: shop, to: hub }, { from: hub, to: van }]
+```
+````
+
+## Fade
+
+One slide into the other.
+
+````md
+---
+title: A sale
+transition: fade
+---
+
+## Before
+
+The shop does it all.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: van, label: Van }]
+edges: [{ from: shop, to: van }]
+```
+
+## After
+
+A warehouse stands between them.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: hub, label: Warehouse }, { id: van, label: Van }]
+edges: [{ from: shop, to: hub }, { from: hub, to: van }]
+```
+````
+
+## Zoom
+
+The next one grows in.
+
+````md
+---
+title: A sale
+transition: zoom
+---
+
+## Before
+
+The shop does it all.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: van, label: Van }]
+edges: [{ from: shop, to: van }]
+```
+
+## After
+
+A warehouse stands between them.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: hub, label: Warehouse }, { id: van, label: Van }]
+edges: [{ from: shop, to: hub }, { from: hub, to: van }]
+```
+````
+
+## Morph
+
+What both slides share glides to its new place.
+
+````md
+---
+title: A sale
+transition: morph
+---
+
+## Before
+
+The shop does it all.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: van, label: Van }]
+edges: [{ from: shop, to: van }]
+```
+
+## After
+
+A warehouse stands between them.
+
+```mndmap
+nodes: [{ id: shop, label: Shop }, { id: hub, label: Warehouse }, { id: van, label: Van }]
+edges: [{ from: shop, to: hub }, { from: hub, to: van }]
+```
+````
+
+## Pace
+
+Seconds between builds while it plays. With `0` it waits for a key.
+
+````md
+---
+title: A sale
+pace: 4
+---
+
+## A sale
+
+Four seconds for each.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop }
+  - { id: bank, label: Bank }
+  - { id: van, label: Van }
+edges:
+  - { from: shop, to: bank }
+  - { from: shop, to: van }
+builds:
+  - mark: [shop]
+    text: One.
+  - mark: [bank]
+    text: Two.
+  - mark: [van]
+    text: Three.
+```
+````
+
+</Tour>
+
+A reader who asks for less motion sees each change at once, and nothing plays by itself.

@@ -1,0 +1,55 @@
+---
+title: On a page
+description: A deck closed as a stack, or a folder shown as one
+---
+
+import Tour from '@site/tour/Tour'
+
+# On a page
+
+A `stack` block puts a deck in any page, closed. Press it and it plays over the whole window. Esc brings the page back.
+
+<Tour>
+
+## A deck
+
+Its first drawing is on the face.
+
+```stack source
+deck: /_assets/decks/mndmap/deck.md
+```
+
+## Its own words
+
+A title, a line, a picture for the face, and the slide it opens at.
+
+```stack source
+deck: /_assets/decks/mndmap/deck.md
+title: MndMap, from the middle
+text: Opens at the third slide
+cover: /_assets/gallery/mndmap.jpg
+start: 3
+```
+
+## A folder
+
+A folder of pages is a stack too: a slide for each page.
+
+```stack source
+pages: /projects/
+title: The projects
+text: Every tool, as cards
+```
+
+## Side by side
+
+A list puts several in a row.
+
+```stack source
+- deck: /_assets/decks/mndsite.md
+- deck: /_assets/decks/suite.md
+```
+
+</Tour>
+
+[Presentations](https://kotulc.github.io/mndsite/customize/presentations/) also shows how to play a deck in the page itself.

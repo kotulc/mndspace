@@ -1,0 +1,65 @@
+---
+title: Sections
+description: What goes under the words of a landing page
+---
+
+import Tour from '@site/tour/Tour'
+import Gallery from '@site/gallery/Gallery'
+import { Playground, Posts, Themes } from '@site/tour/Bands'
+
+# Sections
+
+A section without a `shape` is a plain band. Its `kind` says what goes under its words.
+
+<Tour>
+
+## Gallery
+
+Pages that have a `cover`, as pictures, from one folder or a list of them.
+
+<Gallery folder="/docs/" limit={4} />
+
+```yaml
+kind: gallery
+folder: /docs/
+limit: 4
+```
+
+## Posts
+
+A folder's latest dated pages.
+
+<Posts folder="/blog/" limit={2} />
+
+```yaml
+kind: posts
+folder: /blog/
+limit: 2
+```
+
+## Deck
+
+A deck beside its own text. Readers can change it here, and nothing is saved.
+
+<Playground src="/_assets/decks/thought.md" start={2} />
+
+```yaml
+kind: deck
+deck: /_assets/decks/thought.md
+start: 2
+```
+
+## Themes
+
+The theme picker. It works on this page too.
+
+<Themes label="Pick one" />
+
+```yaml
+kind: themes
+label: Pick one
+```
+
+</Tour>
+
+The [home page](/) uses the first three. [Configure it](/customize/settings/#sections) has the rest.

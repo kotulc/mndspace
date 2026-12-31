@@ -1,16 +1,19 @@
 # Writing system cards
 
-This folder publishes a system from cards. A card is a short Markdown file in `cards/`. From the cards alone come a
-diagram, a presentation, a page for each card, and search. Write cards; do not write the diagram or the pages.
+This folder describes a system in cards. A card is a short Markdown file in `cards/`. The diagrams are made from the cards
+alone. Write cards; do not draw the diagrams.
 
 ## Steps
 
 1. Make one file in `cards/` for each part of the system. Start with 3 to 9.
 2. Run `npm run -s mnd check`. Fix everything under **To fix**. Do what **Could say more** says where you know the answer.
 3. Repeat until it says **Ready to publish**.
-4. Run `npm start`, and open `http://localhost:4200/system/`.
+4. Run `npm start`, and open `http://localhost:4200/cards/`.
 
 Add `--json` to `check` to get `{ ok, errors, advice, cards, lines }`. The command fails while there are errors.
+
+To learn what a system is made of, run `npm run -s mnd read`. It prints every card, how they relate (`lines`) and what
+passes between them (`flow`) as JSON. `npm run -s mnd read "Checkout"` prints one card and the cards next to it.
 
 ## A card
 
@@ -105,8 +108,15 @@ show: [type, description]      # what a card shows under its name: also status, 
 
 ## The presentation
 
-It is made for you. To change it, run `npm run -s mnd deck` and edit `cards/deck.md`. Each slide is a `##` heading, a line of
-text, and one block:
+`npm run -s mnd deck` drafts one in `docs/_assets/system.md`. Show it on a page with a `stack` block:
+
+````md
+```stack
+deck: /_assets/system.md
+```
+````
+
+Then edit the file. Each slide is a `##` heading, a line of text, and one block:
 
 ````md
 ## How a sale is made
@@ -132,9 +142,22 @@ cards: [checkout, payments, ledger]
 | `layers` | One on top of another |
 | `grid`, `cards`, `numbers` | Cards side by side |
 
+## A picture
+
+`npm run -s mnd draw` saves a diagram as an SVG file, for a document or a pull request:
+
+```bash
+npm run -s mnd draw                                        # the flow through the whole system
+npm run -s mnd draw "Checkout" -- --view connections       # one card and all it works with
+npm run -s mnd draw -- --view relations --out docs/relations.svg
+```
+
+`--view` is `flow`, `relations`, `connections` (of one card) or `map`. `--theme dark` draws it on a dark ground.
+
 ## On a page
 
-The same drawings go in any page in `docs/`. Here the block is called `cards`, and `layout` is called `show`:
+The same drawings go in any page in `docs/`, and only there: the cards make no pages. `card: Checkout` in a page's frontmatter
+says the page is about that card. Here the block is called `cards`, and `layout` is called `show`:
 
 ````md
 ```cards

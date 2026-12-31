@@ -1,0 +1,87 @@
+---
+title: Scenes
+description: The six drawings a home page can move between
+---
+
+import Tour from '@site/tour/Tour'
+
+# Scenes
+
+A landing page's section can have a `shape`. As a reader scrolls, one set of blocks moves from each shape to the next. Here a step stands in for the scroll.
+
+<Tour show="scenes">
+
+## Loose
+
+Scattered blocks, for an opening. Some of them step about by themselves.
+
+```yaml
+shape: loose
+```
+
+## Model
+
+Named cards joined by arrows. Each has a column and a row, and halves are fine.
+
+```yaml
+shape: model
+nodes:
+  Customer: [0, 0]
+  Gateway: [0, 1]
+  Payments: [1, 0]
+  Orders: [1, 1]
+  Shipping: [2, 0.5]
+edges:
+  - Customer -> Gateway
+  - Gateway -> Orders
+  - Payments -> Orders
+  - Orders -> Shipping
+```
+
+## Slide
+
+Up to four cards on a slide. A name used in two scenes is the same block in both, so it moves across.
+
+```yaml
+shape: slide
+nodes: [Customer, Gateway, Orders]
+mark: Gateway
+```
+
+## Page
+
+A web page, with its sidebar and its contents.
+
+```yaml
+shape: page
+```
+
+## Grid
+
+Blocks that answer their neighbors.
+
+```yaml
+shape: grid
+columns: 8
+```
+
+## Pixels
+
+Anything you can type. A dot is empty, and `*` is in the accent.
+
+```yaml
+shape: pixels
+frame: false
+pixels: |
+  ...X...
+  ..XXX..
+  .XX*XX.
+  XX***XX
+  .XX*XX.
+  ..XXX..
+  ...X...
+```
+
+</Tour>
+
+[Configure it](/customize/settings/#shapes) lists every setting, and the ones for the whole stage.

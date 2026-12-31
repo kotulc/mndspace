@@ -1,6 +1,6 @@
 /**
  * The shapes the home page's blocks can take. A scene is a section's settings (`shape` and what
- * that shape reads, see docs/this-site/configure.md); a formation is where its blocks stand:
+ * that shape reads, see docs/customize/settings.md); a formation is where its blocks stand:
  *
  *   { blocks, edges, frames }
  *
@@ -110,23 +110,24 @@ export function plan(sections, asked) {
 }
 
 
-export function formations({ scenes, count, names }, width, height) {
-  /** Every scene's formation on a stage of this size. */
+export function formations({ scenes, count, names }, width, height, alone = false) {
+  /** Every scene's formation on a stage of this size, in the middle of it where it stands `alone`, without words. */
   const at = Object.fromEntries(names.map((name, i) => [name, i]))
   return scenes.map(scene => {
     const own = named(scene).map(name => at[name])
     const rest = Array.from({ length: count }, (_, i) => i).filter(i => !own.includes(i))
-    const formation = SHAPES[scene.shape].place({ scene, count, at, own, rest, width, height, room: room(width, height) })
+    const formation = SHAPES[scene.shape].place({ scene, count, at, own, rest, width, height, alone, room: room(width, height, alone) })
     // A block a shape has no use for waits, unseen, in the middle of the drawing
-    const { x, y } = room(width, height)
+    const { x, y } = room(width, height, alone)
     for (let i = 0; i < count; i++) formation.blocks[i] ??= { x, y, w: 4, h: 4, tone: 0, hot: 0, fade: 0 }
     return formation
   })
 }
 
 
-function room(width, height) {
+function room(width, height, alone) {
   /** The part of the stage the drawings use: beside the words, or above them on an upright one. */
+  if (alone) return { x: width / 2, y: height / 2, w: Math.min(width - 48, 640), h: height * .8 }
   if (width < 900) {
     const w = Math.min(width - 40, 560)
     return { x: width / 2, y: height * .25, w, h: Math.min(height * .37, w * .9) }
@@ -136,7 +137,7 @@ function room(width, height) {
 }
 
 
-function loose({ count, width, height }) {
+function loose({ count, width, height, alone }) {
   /** Memory before it means anything: blocks on the lattice in runs, thinning toward the words. */
   const next = random(7)
   const upright = width < 900
@@ -146,7 +147,7 @@ function loose({ count, width, height }) {
   const blocks = []
   const free = (x, y, w, h) => {
     if (x < 1 || y < 1 || x + w > across || y + h > down) return false
-    const words = upright ? y + h > down * .36 : x < across * .56
+    const words = !alone && (upright ? y + h > down * .36 : x < across * .56)
     if (words) return false
     for (let i = -1; i <= w; i++) for (let j = 0; j < h; j++) if (taken.has(`${x + i},${y + j}`)) return false
     return true

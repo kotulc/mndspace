@@ -1,7 +1,7 @@
 # docker compose up --build -d
 services:
   space:
-    build: .
+    build: { context: ., args: { MND_URL: "${MND_URL:-http://localhost:4200}" } }
     ports: ["4200:4200"]
     volumes: ["data:/data"]
     environment:

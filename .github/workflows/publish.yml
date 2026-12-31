@@ -1,0 +1,44 @@
+# Publish a network's home site and its search to GitHub Pages, as files: no server. Called from the home site's own
+# repository, which holds `mnd.yaml` and a `package.json` with mndspace in it (docs/advanced/on-github-pages.md).
+name: Publish a network
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+
+      # What the last run read, which is how this one knows what is new
+      - uses: actions/cache@v4
+        with:
+          path: .mnd/published.db
+          key: network-${{ github.run_id }}
+          restore-keys: network-
+
+      - run: npm install --no-audit --no-fund
+      - uses: actions/configure-pages@v5
+      - run: npx mnd publish --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

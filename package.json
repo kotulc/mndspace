@@ -10,6 +10,7 @@
     "space": "node bin/mnd.mjs dev",
     "start": "node bin/mnd.mjs start",
     "mnd": "node bin/mnd.mjs",
+    "hosted": "node bin/hosted.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "engines": {

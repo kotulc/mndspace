@@ -1,0 +1,120 @@
+---
+title: Drawings
+description: Boxes and lines, with direction, color, status and groups
+---
+
+import Tour from '@site/tour/Tour'
+
+# Drawings
+
+Name the boxes and the lines, and MndMap places them. Give a box a place of its own only where you want to.
+
+<Tour show="slides">
+
+## Boxes and lines
+
+The least a drawing needs.
+
+````md
+## A sale
+
+One shop, and the two it works with.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop }
+  - { id: bank, label: Bank }
+  - { id: van, label: Van }
+edges:
+  - { from: shop, to: bank, label: charge }
+  - { from: shop, to: van, label: parcel }
+```
+````
+
+## Direction
+
+`right`, `down`, or whichever draws it larger.
+
+````md
+## A sale
+
+The same drawing, from the top.
+
+```mndmap
+layout: down
+nodes:
+  - { id: shop, label: Shop }
+  - { id: bank, label: Bank }
+  - { id: van, label: Van }
+edges:
+  - { from: shop, to: bank, label: charge }
+  - { from: shop, to: van, label: parcel }
+```
+````
+
+## Color and icons
+
+Eight colors that follow the theme, or an exact `hue`.
+
+````md
+## A sale
+
+A color and an icon for each.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop, icon: kind_store, colour: 5 }
+  - { id: bank, label: Bank, icon: about_money, colour: 3 }
+  - { id: van, label: Van, icon: kind_truck, hue: 40 }
+edges:
+  - { from: shop, to: bank, label: charge, colour: 3 }
+  - { from: shop, to: van, label: parcel, hue: 40 }
+```
+````
+
+## Status
+
+Where the work on each one stands.
+
+````md
+## Where it stands
+
+Two work, two wait.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop, kind: site, status: done }
+  - { id: bank, label: Bank, kind: service, status: active }
+  - { id: van, label: Van, kind: service, status: blocked }
+  - { id: app, label: App, kind: app, status: planned }
+edges:
+  - { from: shop, to: bank }
+  - { from: shop, to: van }
+  - { from: app, to: shop, dash: dashed }
+```
+````
+
+## Groups
+
+A box with others inside it.
+
+````md
+## Inside the shop
+
+The van is somebody else's.
+
+```mndmap
+nodes:
+  - { id: shop, label: Shop, colour: 5 }
+  - { id: till, label: Till, parent: shop }
+  - { id: stock, label: Stock, parent: shop }
+  - { id: van, label: Van, colour: 3 }
+edges:
+  - { from: till, to: stock, label: sold }
+  - { from: stock, to: van, label: parcel }
+```
+````
+
+</Tour>
+
+[Deck format](https://kotulc.github.io/mndmap/configure/format/) lists every key.
