@@ -8,6 +8,7 @@ color by: card
 # One card's own color, icon, or both, by its name. This wins over the types and tags below
 cards:
   MndSpace: green
+  MndHub: blue
   MndFeed: cyan
   MndFlow: red
   MndMap: purple

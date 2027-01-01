@@ -27,12 +27,12 @@ layout: landing
   image: /_assets/gallery/mndsite.jpg
   learn: /projects/mndsite/
   docs: https://kotulc.github.io/mndsite/
-- title: MndFeed
-  text: Join separate sites into one search, one feed and one diagram
+- title: MndHub
+  text: Bring separate sites into one search, one feed and one map, as plain files
   image: /_assets/gallery/mndfeed.jpg
   open: /get-started/network/
-  learn: /projects/mndfeed/
-  docs: https://github.com/kotulc/mndfeed/tree/main/docs
+  learn: /projects/mndhub/
+  docs: https://github.com/kotulc/mndhub/tree/main/docs
 ```
 
 ## Examples

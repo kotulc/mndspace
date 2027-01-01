@@ -26,9 +26,11 @@ output has the same name as another's input, the two are joined.
 | Draw | [MndFlow](/projects/mndflow/) | Docs (system cards and models), config (colors and icons) | Diagrams |
 | Tell | [MndMap](/projects/mndmap/) | Docs (pages and system cards) | Presentations |
 | Publish | [MndSite](/projects/mndsite/) | Docs, assets, config, diagrams, presentations | Published sites |
-| Gather | [MndFeed](/projects/mndfeed/) | Published sites, config (which sites are members) | Project activity, search results |
+| Gather | [MndHub](/projects/mndhub/) | Published sites, config (which sites are members) | Project activity, search results |
 
-MndSpace holds all four. Its own site is published the same way as every other, and its [feed](/blog/) shows what the
+[MndFeed](/projects/mndfeed/) is for a network that needs more than files: it answers the same questions live.
+
+MndSpace holds them all. Its own site is published the same way as every other, and its [feed](/blog/) shows what the
 other sites publish.
 
 ## How they relate
@@ -45,13 +47,13 @@ title: How they relate
 | You | All of them | System cards | `cards/*.md` |
 | MndFlow | MndMap and MndSite | The cards, joined into one system | `system.json` |
 | MndMap | MndSite | A presentation, played in a page | A Markdown deck |
-| MndSite | MndFeed | What a site holds, and where | `mnd.json` |
-| MndFeed | MndSpace | Search results, project activity, every site's system | `/api/search`, `/api/activity`, `/api/system` |
+| MndSite | MndHub | What a site holds, and where | `mnd.json` |
+| MndHub | MndSpace | Search results, project activity, everything there is and how it relates | `/api/search`, `/api/activity`, `/api/content` |
 
 ## What they agree on
 
 - **Text and files.** Models, decks and pages are files you can read, compare and keep in Git.
-- **Each works alone.** Only a network needs a server, and it is a small one.
+- **Each works alone.** A network is files too. A server is for what files cannot do.
 - **One look.** A block, a slide and a page's card share one design, so a drawing looks at home in each tool.
 - **Movement explains.** Things move to show where they went.
 

@@ -1,26 +1,28 @@
 ---
 title: Add your site
 moved_from: /network/join/
-description: Join a network with one line, and leave by taking it out
+description: Be found in a network, and leave by asking or by taking a line out
 ---
 
 # Add your site
 
-You need the address of the network, such as `https://index.example.org/`. Whoever runs it can tell you.
+A network is a list kept by its hub. To be in it, two things are needed:
 
-## A site made with MndSite
+1. **The hub lists you.** Ask its owner, or send a pull request that adds your address to the hub's `mnd.yaml`:
 
-Add one line to `mndsite.yaml`, then publish as you always do:
+   ```yaml
+   projects:
+     - https://example.org/my-site/
+   ```
 
-```yaml
-network: https://index.example.org/
-```
+2. **You name the hub,** so that your readers can search it too. In your `mndsite.yaml`:
 
-Publishing asks the network to let you in. Its owner may have to approve you first. After that:
+   ```yaml
+   network: https://hub.example.org/
+   hub: { title: The hub, url: "https://hub.example.org/" }
+   ```
 
-- the globe in your search box searches the whole network
-- each time you publish, the network reads your site again
-- a `network` block on any page lists its projects, news or charts
+The first is enough to be found. The second gives your site the globe in the search box, a way back, and `network` blocks:
 
 ````md
 ```network
@@ -37,22 +39,19 @@ limit: 5
 | `kind` | with `projects`: `project`, `study` or `site` |
 | `play` | with `charts`: the page of your site that holds MndMap, such as `/app/` |
 
-## Any other site
+Any site can be listed, whatever it is made with. The hub reads the pages in its sitemap, or the ones its first page links to.
 
-Put this inside the `<head>` of your first page:
+## When your changes show
 
-```html
-<link rel="mnd-network" href="https://index.example.org/">
-```
+Publish as you always do. The hub reads your site the next time it is published itself, usually once a day.
 
-Then open the network's address followed by `/-/`, and send yours under **Add your site**. The network reads the
-pages in your sitemap, or the ones your first page links to.
+## Files the hub shares
 
-## Leaving
-
-Take the line out and publish. The network drops your site the next time it reads it, within about an hour.
+A hub can share files, such as a logo. `npx github:kotulc/mndhub pull` copies them into your `assets`, under `shared/`. Commit them with
+your site, and run it again when you want the newer ones. The hub never changes your repository.
 
 ## What the network reads
 
-Only what you already publish: your pages' titles, summaries, words, tags and links. It keeps a copy of the words
-to search them, and always sends readers to your site.
+Only what you already publish: your pages' titles, summaries, words, tags, links and media. It keeps a copy of the words
+to search them, and always sends readers to your site. If your repository is public and your site names it, its Feed page also shows
+how many commits there were lately.

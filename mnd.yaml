@@ -1,7 +1,9 @@
-# The MndSpace network: this site and the projects, under one search.
-# npm run space builds the folders and serves it all at http://localhost:4200
+# The MndSpace network: this site and the tools, under one search.
+# npm run dev       builds the folders here and serves it all at http://localhost:4200
+# A push publishes it as files, which GitHub Pages serves
 title: MndSpace
 description: Tools that turn a complex system into a model, a presentation and a site
+url: https://mndspace.io/
 
 home: { at: ., name: mndspace }
 
@@ -9,8 +11,4 @@ home: { at: ., name: mndspace }
 projects:
   - { at: ../mndflow, live: https://kotulc.github.io/mndflow/ }
   - { at: ../mndmap, live: https://kotulc.github.io/mndmap/ }
-  - https://kotulc.github.io/mndsite/
-
-join: approve
-# Sites under this address are yours, so they join without waiting
-trust: https://kotulc.github.io/
+  - { at: ../mndsite, live: https://kotulc.github.io/mndsite/ }

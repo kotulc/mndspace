@@ -23,7 +23,7 @@ nav_order:
   configure: [system-cards, join]
   customize: [this-site, settings]
   advanced: [run-your-own, on-github-pages, how-it-was-made]
-  projects: [mndflow, mndmap, mndsite, mndfeed]
+  projects: [mndhub, mndflow, mndmap, mndsite, mndfeed]
 
 # The studies are in a network of their own now: https://kotulc.github.io/
 moved:

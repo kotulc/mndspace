@@ -80,12 +80,12 @@ the page. The output is static files that any host can serve.
 show: page
 ```
 
-## MndFeed finds it again
+## MndHub brings them together
 
-Sites that join a network stay where they are, and keep their owners. One search covers them all, one feed
-says what is new, and one diagram shows how they relate.
+Sites in a network stay where they are, and keep their owners. One search covers them all, one feed
+says what is new, and one map shows how they relate. All of it is files, so there is no server to run.
 
-[About mndfeed](/projects/mndfeed/) [Add your site](/configure/join/) [GitHub](https://github.com/kotulc/mndfeed)
+[About mndhub](/projects/mndhub/) [Add your site](/configure/join/) [GitHub](https://github.com/kotulc/mndhub)
 
 ```section
 show: flow
@@ -93,17 +93,17 @@ nodes:
   Your site: [0, 0]
   A project: [0, 1]
   A shop: [0, 2]
-  Index: [1, 1]
+  Hub: [1, 1]
   Search: [2, 0]
   Feed: [2, 1]
   Diagram: [2, 2]
 edges:
-  - Your site -> Index
-  - A project -> Index
-  - A shop -> Index
-  - Index -> Search
-  - Index -> Feed
-  - Index -> Diagram
+  - Your site -> Hub
+  - A project -> Hub
+  - A shop -> Hub
+  - Hub -> Search
+  - Hub -> Feed
+  - Hub -> Diagram
 ```
 
 ## They share one space

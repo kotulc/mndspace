@@ -1,6 +1,6 @@
 ---
 title: On GitHub Pages
-description: A network with no server, its search and its news written as files
+description: A network with no server, published by a push
 related:
   - title: Run your own
     url: /advanced/run-your-own/
@@ -10,59 +10,38 @@ related:
 
 # On GitHub Pages
 
-A space can be published as files alone. GitHub Pages is free, needs no upkeep, and serves the search, the feed and the diagram of
-all your sites with it.
-
-## Files or a server
-
-| | Files | [A server](/advanced/run-your-own/#put-it-online) |
-|---|---|---|
-| **One search, one feed, one diagram** | Yes | Yes |
-| **What is new on another site shows** | At the next build, once a day unless you change it | Within the hour, or at once when that site publishes |
-| **Who can join** | Sites you list yourself | Anyone you allow |
-| **Private** | No | Yes |
-| **Search** | The whole index is sent to the reader's browser. Fine for some hundreds of pages | Answers one question at a time |
+GitHub Pages is free, needs no upkeep, and serves the search, the feed and the map of all your sites.
 
 ## Set it up
 
-1. Make the space, in the repository that is to be the front: `npx github:kotulc/mndspace init .`
+1. Make the hub, in the repository that is to be the front: `npx github:kotulc/mndhub init .`
 2. In `mnd.yaml`, name the address and the sites. A site must be online already to be read:
 
    ```yaml
    title: My network
    url: https://example.github.io/
-   home: { at: ., name: home }
+   home: .
    projects:
      - https://example.github.io/my-project/
      - { at: ../my-shop, live: https://example.github.io/my-shop/, look: own }
-   join: closed
    ```
 
-3. Add `.github/workflows/pages.yml`:
+3. In the repository's **Settings**, **Pages**, set **Source** to **GitHub Actions**.
+4. Push. `.github/workflows/publish.yml` is there already.
 
-   ```yaml
-   name: Publish
-   on:
-     push: { branches: [main] }
-     schedule: [{ cron: "17 9 * * *" }]
-     workflow_dispatch:
-   jobs:
-     publish:
-       uses: kotulc/mndspace/.github/workflows/publish.yml@main
-       permissions: { contents: read, pages: write, id-token: write }
-   ```
+It is published on each push, and once a day to see what is new on the other sites. GitHub stops a daily run after 60 days with no
+change to the repository; a push, or **Enable workflow** under **Actions**, starts it again.
 
-4. In the repository's **Settings**, **Pages**, set **Source** to **GitHub Actions**.
-5. Push.
+## Another host
 
-## Try it here first
+The workflow only runs one command, so any Git host with a build step and a file host will do:
 
 ```bash
-npm run mnd publish -- --out dist
-npx serve dist
+npm install
+npx mnd publish --out dist
 ```
 
-`npm run dev` still serves the space with everything a server does.
+Keep `.mnd/published.db` between runs. It is how a run knows what is new since the last.
 
 ## Let the other sites search it too
 
@@ -77,4 +56,5 @@ Do this once the network is online.
 
 ## Keep a site's own colors
 
-Folders in a space wear the home site's theme. `look: own`, beside a site in `mnd.yaml`, leaves it its own.
+Here, with `npm run dev`, the sites wear the home site's theme. `look: own`, beside a site in `mnd.yaml`, leaves it its own. Online, every
+site has the look it was published with.

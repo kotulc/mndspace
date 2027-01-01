@@ -1,29 +1,14 @@
 {
   "name": "mndspace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "The hub for the mnd projects, and the mnd command that runs a space like it",
+  "description": "The home of the mnd tools, and an example of a hub made with them",
   "scripts": {
-    "dev": "node ${MNDSITE:-../mndsite}/scripts/cli.js dev",
-    "build": "node ${MNDSITE:-../mndsite}/scripts/cli.js build",
-    "preview": "npx serve dist",
-    "space": "node bin/mnd.mjs dev",
-    "start": "node bin/mnd.mjs start",
-    "mnd": "node bin/mnd.mjs",
-    "hosted": "node bin/hosted.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "dev": "mnd dev",
+    "publish:site": "mnd publish",
+    "mnd": "mnd"
   },
-  "engines": {
-    "node": ">=22.16"
-  },
-  "bin": {
-    "mnd": "bin/mnd.mjs"
-  },
-  "files": [
-    "bin",
-    "template"
-  ],
   "dependencies": {
-    "mndfeed": "github:kotulc/mndfeed"
+    "mndhub": "github:kotulc/mndhub"
   }
 }

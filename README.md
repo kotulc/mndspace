@@ -1,19 +1,19 @@
 # mndspace
 
-The hub for the mnd projects, at [mndspace.io](https://mndspace.io): a home page that rearranges itself as you
+The home of the mnd projects, and an example of a hub made with [mndhub](https://github.com/kotulc/mndhub), at [mndspace.io](https://mndspace.io): a home page that rearranges itself as you
 scroll, a stage of projects, another of studies, and a blog. A static site built with
 [mndsite](https://github.com/kotulc/mndsite), with decks played by [mndmap](https://github.com/kotulc/mndmap).
 
 ## Run it
 
-It needs a mndsite checkout, installed (`npm ci`), beside this folder as `../mndsite`. Set `MNDSITE` to use
-another one.
-
 ```sh
-npm run dev        # http://localhost:3000, rebuilding on save
-npm run build      # the static site, in dist/
-npm run preview    # serve dist/
+npm install
+npm run dev            # this site and the tools beside it, at http://localhost:4200
+npm run publish:site   # what is published, in dist/
 ```
+
+A mndsite checkout beside this folder is used where there is one (`../mndsite`, installed with `npm ci`), or the one `MNDSITE` names.
+Else it is fetched.
 
 ## Edit it
 
@@ -58,4 +58,4 @@ A mistake stops the build and names the section it is in.
 
 ## Publish
 
-`.github/workflows/pages.yml` publishes to GitHub Pages on every push to `main`, building with mndsite's `main`.
+`.github/workflows/pages.yml` publishes this site and the network's search to GitHub Pages, on every push to `main` and once a day.

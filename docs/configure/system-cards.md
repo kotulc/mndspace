@@ -33,7 +33,7 @@ Put one file for each card in a `cards` folder, in a space or in any project. On
 ```bash
 npm run mnd card "Checkout" -- --description "Takes the order and the payment." --relations "depends on Payments"
 npm run mnd check
-npm start
+npm run dev
 ```
 
 | Command | Does |

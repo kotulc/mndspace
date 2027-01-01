@@ -1,9 +1,6 @@
 ---
 title: MndFeed
-description: One search and one feed over many separate sites
-cover:
-  url: /_assets/gallery/mndfeed.jpg
-  alt: The network page, with a card for each member site and what is new on them
+description: The live server of a network, for what files cannot do
 tags: [network, search]
 card: MndFeed
 moved_from: [/components/mndfeed/, /docs/mndfeed/]
@@ -11,20 +8,15 @@ moved_from: [/components/mndfeed/, /docs/mndfeed/]
 
 # MndFeed
 
-**MndFeed reads the sites that join a network and keeps one index of them.** Use it when you have more than one site and want
-them found together. Each site stays where it is, with its own owner.
+**MndFeed answers for a network live.** A network needs no server: [MndHub](/projects/mndhub/) publishes its search and feed as files.
+Add MndFeed when you want what files cannot do.
 
-```app
-open: /get-started/network/
-title: the network
-image: /_assets/gallery/mndfeed.jpg
-```
-
-## What makes it different
-
-- **Joining is one line.** A site names the index in its settings. Taking the line out leaves it.
-- **It reads what a site publishes anyway.** Pages, cards, decks and posts, with nothing to install on the site.
-- **A day's changes are one piece of news.** Publishing ten times in an afternoon adds one line to the feed.
+| | Files, by MndHub | Live, by MndFeed |
+|---|---|---|
+| **What is new on another site shows** | At the next build, usually once a day | Within the hour, or at once when that site tells it |
+| **Who can join** | Sites you list | Anyone you allow |
+| **Private** | No | Yes, with a key |
+| **Search** | In the reader's browser. Fine for some hundreds of pages | One question at a time, over any number |
 
 ## How it fits
 
@@ -36,18 +28,11 @@ title: What MndFeed works with
 
 ## Start
 
-1. To be found here, [add your site](/configure/join/) with one line in its settings.
-2. To have an index of your own, [run your own](/advanced/run-your-own/), on your machine or online.
-3. Search it from any member site, or [see what is new](/blog/) on all of them.
+It reads the same `mnd.yaml` as MndHub. With a copy of [its repository](https://github.com/kotulc/mndfeed), `npm run demo` answers
+for this network on your own machine.
 
-## In the full docs
-
-| | Page | What it covers |
-|---|---|---|
-| **Get started** | [The network](/get-started/network/) | What joining gives, and who is in this one |
-| **Configure** | [Add your site](/configure/join/) | Join with one line |
-|  | [Settings](https://github.com/kotulc/mndfeed/blob/main/docs/settings.md) | Which sites are in it, and who may join |
-| **Advanced** | [Run your own](/advanced/run-your-own/) | An index on your machine or online |
-|  | [What an index answers](https://github.com/kotulc/mndfeed/blob/main/docs/api.md) | Search, activity, and every site's cards as one system |
-|  | [How it is kept safe](https://github.com/kotulc/mndfeed/blob/main/docs/security.md) | What is checked, and what to know before going online |
-|  | [Source](https://github.com/kotulc/mndfeed) | The code |
+| Page | What it covers |
+|---|---|
+| [Settings](https://github.com/kotulc/mndfeed/blob/main/docs/settings.md) | Who may join, who may read, and putting it online |
+| [What it answers](https://github.com/kotulc/mndfeed/blob/main/docs/api.md) | The same answers as a hub's files, and the ping |
+| [How it is kept safe](https://github.com/kotulc/mndfeed/blob/main/docs/security.md) | What is checked, and what to know before going online |
