@@ -5,6 +5,8 @@ icon: /assets/mnd.svg
 icon_mono: true
 repo_url: https://github.com/kotulc/mndspace
 
+hub: { title: Hub, url: /hub/ }  # Every member and what is new on it: the first of the navbar's icons, here and on each of them
+
 content: ./docs
 output: ./dist
 # The diagrams are explored in MndFlow, which is an app and a site of its own
@@ -14,7 +16,7 @@ assets: ./site/assets
 styles: ./site/styles    # The front page's headings
 
 nav_order:
-  "": [tour, get-started, configure, customize, advanced, projects, gallery, blog]
+  "": [tour, get-started, configure, customize, advanced, projects, gallery, hub, blog]
   tour: [mndspace, mndmap, mndflow]
   tour/mndspace: [scenes, sections, showcase, colors, feed]
   tour/mndmap: [arrangements, drawings, motion, evidence, on-a-page]
@@ -51,7 +53,7 @@ display:
     # The tools, and sites made with them, on one page
     - { title: Gallery, url: /gallery/ }
     - { title: Docs, url: /get-started/concepts/, pages: all }
-    - { title: Feed, url: /blog/ }
+    - { title: Posts, url: /blog/ }
   navbar:
     - github
     - { title: Docs, url: /get-started/concepts/, icon: docs }
