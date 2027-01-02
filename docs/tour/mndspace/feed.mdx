@@ -43,10 +43,10 @@ limit: 6
 
 ## The Feed page
 
-A site has a [Feed](/blog/) of its own. It picks the folders, and `network` adds news from the other sites.
+A site has a [Feed](/blog/) of its own. It picks the folders. `network` adds every other site's posts and repository.
 
 ```yaml filename="mndsite.yaml"
-feed:
+posts:
   path: /blog/
   include: [blog/]
   network: true

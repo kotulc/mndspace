@@ -5,7 +5,7 @@ icon: /assets/mnd.svg
 icon_mono: true
 repo_url: https://github.com/kotulc/mndspace
 
-hub: { title: Hub, url: /hub/ }  # Every member and what is new on it: the first of the navbar's icons, here and on each of them
+hub: { title: MndSpace, url: /blog/ }  # The Feed: the first of the navbar's icons, here and on each member
 
 content: ./docs
 output: ./dist
@@ -16,7 +16,7 @@ assets: ./site/assets
 styles: ./site/styles    # The front page's headings
 
 nav_order:
-  "": [tour, get-started, configure, customize, advanced, projects, gallery, hub, blog]
+  "": [tour, get-started, configure, customize, advanced, projects, gallery, blog]
   tour: [mndspace, mndmap, mndflow]
   tour/mndspace: [scenes, sections, showcase, colors, feed]
   tour/mndmap: [arrangements, drawings, motion, evidence, on-a-page]
@@ -37,8 +37,8 @@ moved:
   /studies/drl-similarity/: https://kotulc.github.io/projects/drl-similarity/
   /docs/drl-similarity/: https://kotulc.github.io/projects/drl-similarity/
 
-# The feed: every dated page under blog/, and what is new on the network's other sites
-feed:
+# The posts: every dated page under blog/, and with them the Feed of every site in the network
+posts:
   path: /blog/
   include: [blog/]
   network: true
@@ -53,11 +53,11 @@ display:
     # The tools, and sites made with them, on one page
     - { title: Gallery, url: /gallery/ }
     - { title: Docs, url: /get-started/concepts/, pages: all }
-    - { title: Posts, url: /blog/ }
+    - { title: Feed, url: /blog/ }
   navbar:
     - github
     - { title: Docs, url: /get-started/concepts/, icon: docs }
-    - feed
+    - posts
     - theme
 
 theme:

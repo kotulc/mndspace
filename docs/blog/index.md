@@ -1,6 +1,7 @@
 ---
-title: Recent Posts
-description: Notes on building mndspace, and what changed on every site in it
+title: Feed
+moved_from: /hub/
+description: Posts from every site in MndSpace, and the work in their repositories
 ---
 
-# Recent Posts
+# Feed
